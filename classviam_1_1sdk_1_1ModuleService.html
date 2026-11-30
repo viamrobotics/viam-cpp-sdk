@@ -213,6 +213,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>serve</b> ()</td></tr
 </div><div class="memdoc">
 
 <p>Creates a new <a class="el" href="classviam_1_1sdk_1_1ModuleService.html" title="Defines the gRPC receiving logic for a module. C++ module authors can construct a ModuleService and u...">ModuleService</a>. Socket path and log level will be inferred from passed in command line arguments, and passed in model registrations will be registered and added to module. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>If the <code>VIAM_MODULE_ADDRESS</code> environment variable is set, it is preferred over the command line argument as the socket path. </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">argc</td><td>Number of arguments from command line. </td></tr>
