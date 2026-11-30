@@ -286,26 +286,45 @@ ArmServer::ArmServer(std::shared_ptr<ResourceManager> manager)
     ::grpc::ServerContext* context,
     const ::viam::common::v1::GetKinematicsRequest* request,
     ::viam::common::v1::GetKinematicsResponse* response) noexcept {
-    return make_service_helper<Arm>(
-        "ArmServer::GetKinematics", this, context, request)([&](auto& helper, auto& arm) {
-        const ProtoStruct extra = helper.getExtra();
-        // Base get_kinematics throws k_not_supported since it is deprecated. For implementations
-        // that still override it, raw byte fields go over the wire to serve older viam-server or
-        // older clients that predate `model`.
-        try {
+    return make_service_helper<Arm>("ArmServer::GetKinematics", this, context, request)(
+        [&](auto& helper, auto& arm) -> ::grpc::Status {
+            const ProtoStruct extra = helper.getExtra();
+            // Base get_kinematics throws k_not_supported since it is deprecated. For
+            // implementations that still override it, raw byte fields go over the wire to serve
+            // older viam-server or older clients that predate `model`.
+            bool has_raw_file = false;
+            try {
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-            *response = to_proto(arm->get_kinematics(extra));
+                *response = to_proto(arm->get_kinematics(extra));
 #pragma GCC diagnostic pop
-        } catch (const Exception& xcp) {
-            if (xcp.condition() != ErrorCondition::k_not_supported) {
-                throw;
+                has_raw_file = true;
+            } catch (const Exception& xcp) {
+                if (xcp.condition() != ErrorCondition::k_not_supported) {
+                    throw;
+                }
             }
-        }
-        const kinematics_options options{request->include_collision_meshes(),
-                                         request->include_visual_meshes()};
-        impl::set_response_model(arm->get_kinematic_model(options, extra), arm->name(), response);
-    });
+            const kinematics_options options{request->include_collision_meshes(),
+                                             request->include_visual_meshes()};
+            KinematicModel model;
+            try {
+                model = arm->get_kinematic_model(options, extra);
+            } catch (const Exception& xcp) {
+                if (xcp.condition() != ErrorCondition::k_not_supported) {
+                    throw;
+                }
+                // an implementation that has not moved to the typed model says so with not
+                // supported. If it still serves the raw file we send that alone, since failing
+                // the call here would throw away kinematics the client can use. With neither to
+                // serve we answer unimplemented, which viam-server knows how to fall back from.
+                if (has_raw_file) {
+                    return ::grpc::Status::OK;
+                }
+                return helper.fail(::grpc::UNIMPLEMENTED, xcp.what());
+            }
+            impl::set_response_model(model, arm->name(), response);
+            return ::grpc::Status::OK;
+        });
 }
 
 ::grpc::Status ArmServer::Get3DModels(::grpc::ServerContext* context,
