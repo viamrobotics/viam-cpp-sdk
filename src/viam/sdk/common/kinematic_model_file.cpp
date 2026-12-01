@@ -5,7 +5,6 @@
 #include <cmath>
 #include <cstddef>
 #include <filesystem>
-#include <fstream>
 #include <map>
 #include <optional>
 #include <string>
@@ -21,6 +20,7 @@
 #include <viam/sdk/common/exception.hpp>
 #include <viam/sdk/common/kinematics.hpp>
 #include <viam/sdk/common/private/kinematic_model_validation.hpp>
+#include <viam/sdk/common/private/utils.hpp>
 
 namespace viam {
 namespace sdk {
@@ -31,35 +31,11 @@ namespace {
 using google::protobuf::FieldDescriptor;
 using google::protobuf::Message;
 
-std::string in_quotes(const std::string& s) {
-    return "\"" + s + "\"";
-}
-
 std::string to_lower(std::string s) {
     std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) {
         return static_cast<char>(std::tolower(c));
     });
     return s;
-}
-
-bool read_file(const std::filesystem::path& path, std::string* out) {
-    std::ifstream file(path, std::ios::binary);
-    if (!file) {
-        return false;
-    }
-    // a directory opens fine and only fails once we read from it, which read reports as the bad
-    // bit, where writing the stream buffer out would look the same as an empty file
-    std::string contents;
-    std::vector<char> buffer(1 << 16);
-    while (file.read(buffer.data(), static_cast<std::streamsize>(buffer.size())) ||
-           file.gcount() > 0) {
-        contents.append(buffer.data(), static_cast<std::size_t>(file.gcount()));
-    }
-    if (file.bad()) {
-        return false;
-    }
-    *out = std::move(contents);
-    return true;
 }
 
 // the extension of a mesh path, lowercased and without the dot
@@ -209,12 +185,12 @@ class mesh_loader {
         auto cached = cache_.find(source);
         if (cached == cache_.end()) {
             const std::filesystem::path resolved = dir_ / source;
-            std::string data;
-            if (!read_file(resolved, &data)) {
+            std::optional<std::string> data = read_file(resolved);
+            if (!data) {
                 throw Exception("failed to read mesh " + in_quotes(source) + " at " +
                                 resolved.string());
             }
-            cached = cache_.emplace(source, std::move(data)).first;
+            cached = cache_.emplace(source, std::move(*data)).first;
         }
         mesh->set_mesh(cached->second);
     }
@@ -258,15 +234,15 @@ void load_meshes(common::v1::KinematicModel* model, const std::filesystem::path&
 }  // namespace
 
 common::v1::KinematicModel read_kinematic_model_file_message(const std::filesystem::path& path) {
-    std::string json;
-    if (!read_file(path, &json)) {
+    const std::optional<std::string> json = read_file(path);
+    if (!json) {
         throw Exception("failed to read kinematic model file " + path.string());
     }
     try {
         common::v1::KinematicModel model;
         // the default options refuse a field the message does not have, which is how a typo in
         // a file gets caught
-        const auto status = google::protobuf::util::JsonStringToMessage(json, &model);
+        const auto status = google::protobuf::util::JsonStringToMessage(*json, &model);
         if (!status.ok()) {
             throw Exception("not the proto JSON of a kinematic model: " + status.ToString());
         }

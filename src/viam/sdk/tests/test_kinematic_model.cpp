@@ -3,11 +3,9 @@
 #include <algorithm>
 #include <cmath>
 #include <filesystem>
-#include <fstream>
 #include <limits>
 #include <map>
 #include <optional>
-#include <sstream>
 #include <string>
 #include <variant>
 #include <vector>
@@ -24,6 +22,7 @@
 #include <viam/sdk/common/kinematics.hpp>
 #include <viam/sdk/common/private/kinematic_model_file.hpp>
 #include <viam/sdk/common/private/kinematics_response.hpp>
+#include <viam/sdk/common/private/utils.hpp>
 
 namespace viam {
 namespace sdktests {
@@ -45,17 +44,6 @@ std::vector<std::filesystem::path> fixture_cases() {
     }
     std::sort(cases.begin(), cases.end());
     return cases;
-}
-
-bool read_file(const std::filesystem::path& path, std::string* out) {
-    std::ifstream file(path, std::ios::binary);
-    if (!file) {
-        return false;
-    }
-    std::ostringstream contents;
-    contents << file.rdbuf();
-    *out = contents.str();
-    return true;
 }
 
 // The error kinds the fixtures name, from the README beside them, with what our loader says for
@@ -173,11 +161,10 @@ BOOST_AUTO_TEST_CASE(fixtures) {
     for (const auto& dir : cases) {
         BOOST_TEST_CONTEXT(dir.filename().string()) {
             const std::filesystem::path model_path = dir / "model.json";
-            std::string contents;
-            if (read_file(dir / "error.json", &contents)) {
-                check_error_case(model_path, contents);
-            } else if (read_file(dir / "expected.json", &contents)) {
-                check_expected_case(model_path, contents);
+            if (const auto error = impl::read_file(dir / "error.json")) {
+                check_error_case(model_path, *error);
+            } else if (const auto expected = impl::read_file(dir / "expected.json")) {
+                check_expected_case(model_path, *expected);
             } else {
                 BOOST_ERROR("case has neither expected.json nor error.json");
             }
@@ -226,18 +213,6 @@ KinematicModel limits_model() {
     follower.mimic = MimicJoint{"shoulder", 1.0, 0.0};
 
     return KinematicModel("arm", {base}, {shoulder, rail, wrist, follower});
-}
-
-JointLimits make_limits(std::optional<double> min,
-                        std::optional<double> max,
-                        std::optional<double> max_velocity,
-                        std::optional<double> max_acceleration) {
-    JointLimits limits;
-    limits.min = min;
-    limits.max = max;
-    limits.max_velocity = max_velocity;
-    limits.max_acceleration = max_acceleration;
-    return limits;
 }
 
 // narrowing has to fail naming the joint and leave the model as it was
@@ -338,8 +313,9 @@ BOOST_AUTO_TEST_SUITE(test_narrow_joint_limits)
 
 BOOST_AUTO_TEST_CASE(narrows_each_limit_on_its_own) {
     KinematicModel model = limits_model();
-    model.narrow_joint_limits({{"shoulder", make_limits(-31.0, std::nullopt, 30.0, std::nullopt)},
-                               {"rail", make_limits(std::nullopt, 250.0, 100.0, 50.0)}});
+    model.narrow_joint_limits(
+        {{"shoulder", JointLimits{.min = -31.0, .max_velocity = 30.0}},
+         {"rail", JointLimits{.max = 250.0, .max_velocity = 100.0, .max_acceleration = 50.0}}});
 
     BOOST_CHECK(model.joints()[0].spec == joint_spec(RevoluteJoint{-31.0, 180.0, 30.0, 400.0}));
     // the rail had no speed bounds, so any value narrows it
@@ -350,21 +326,24 @@ BOOST_AUTO_TEST_CASE(narrows_each_limit_on_its_own) {
 
 BOOST_AUTO_TEST_CASE(equal_bounds_and_locked_joint) {
     KinematicModel model = limits_model();
-    model.narrow_joint_limits({{"shoulder", make_limits(-180.0, 180.0, 90.0, 400.0)}});
+    model.narrow_joint_limits(
+        {{"shoulder",
+          JointLimits{
+              .min = -180.0, .max = 180.0, .max_velocity = 90.0, .max_acceleration = 400.0}}});
     BOOST_CHECK(model == limits_model());
 
-    model.narrow_joint_limits({{"shoulder", make_limits(45.0, 45.0, std::nullopt, std::nullopt)}});
+    model.narrow_joint_limits({{"shoulder", JointLimits{.min = 45.0, .max = 45.0}}});
     BOOST_CHECK(model.joints()[0].spec == joint_spec(RevoluteJoint{45.0, 45.0, 90.0, 400.0}));
 }
 
 BOOST_AUTO_TEST_CASE(continuous_joint) {
     KinematicModel model = limits_model();
-    model.narrow_joint_limits({{"wrist", make_limits(std::nullopt, std::nullopt, 90.0, 300.0)}});
+    model.narrow_joint_limits(
+        {{"wrist", JointLimits{.max_velocity = 90.0, .max_acceleration = 300.0}}});
     BOOST_CHECK(model.joints()[2].spec == joint_spec(ContinuousJoint{90.0, 300.0}));
 
     // a position bound is what makes it a revolute joint
-    model.narrow_joint_limits(
-        {{"wrist", make_limits(-90.0, std::nullopt, std::nullopt, std::nullopt)}});
+    model.narrow_joint_limits({{"wrist", JointLimits{.min = -90.0}}});
     BOOST_CHECK(model.joints()[2].spec ==
                 joint_spec(RevoluteJoint{-90.0, std::nullopt, 90.0, 300.0}));
 }
@@ -377,27 +356,23 @@ BOOST_AUTO_TEST_CASE(nothing_requested_changes_nothing) {
 }
 
 BOOST_AUTO_TEST_CASE(refusals) {
-    const std::optional<double> none;
-    check_refused({{"shoulder", make_limits(-181.0, none, none, none)}}, "below the model's min");
-    check_refused({{"shoulder", make_limits(none, 180.5, none, none)}}, "above the model's max");
-    check_refused({{"shoulder", make_limits(none, none, 91.0, none)}}, "max_velocity");
-    check_refused({{"shoulder", make_limits(none, none, none, 401.0)}}, "max_acceleration");
-    check_refused({{"shoulder", make_limits(10.0, -10.0, none, none)}}, "is above max");
-    check_refused({{"shoulder", make_limits(none, none, -1.0, none)}}, "cannot be negative");
-    check_refused(
-        {{"rail", make_limits(none, std::numeric_limits<double>::infinity(), none, none)}},
-        "finite");
-    check_refused({{"rail", make_limits(std::nan(""), none, none, none)}}, "finite");
-    check_refused({{"elbow", make_limits(none, none, 10.0, none)}}, "\"elbow\"");
-    check_refused({{"follower", make_limits(none, none, 10.0, none)}}, "mimic");
+    check_refused({{"shoulder", JointLimits{.min = -181.0}}}, "below the model's min");
+    check_refused({{"shoulder", JointLimits{.max = 180.5}}}, "above the model's max");
+    check_refused({{"shoulder", JointLimits{.max_velocity = 91.0}}}, "max_velocity");
+    check_refused({{"shoulder", JointLimits{.max_acceleration = 401.0}}}, "max_acceleration");
+    check_refused({{"shoulder", JointLimits{.min = 10.0, .max = -10.0}}}, "is above max");
+    check_refused({{"shoulder", JointLimits{.max_velocity = -1.0}}}, "cannot be negative");
+    check_refused({{"rail", JointLimits{.max = std::numeric_limits<double>::infinity()}}},
+                  "finite");
+    check_refused({{"rail", JointLimits{.min = std::nan("")}}}, "finite");
+    check_refused({{"elbow", JointLimits{.max_velocity = 10.0}}}, "\"elbow\"");
+    check_refused({{"follower", JointLimits{.max_velocity = 10.0}}}, "mimic");
 
     // a value a hair outside a limit is printed with enough digits to differ from the limit
-    check_refused({{"shoulder", make_limits(none, 180.0000001, none, none)}},
-                  "max 180.0000001 is above");
+    check_refused({{"shoulder", JointLimits{.max = 180.0000001}}}, "max 180.0000001 is above");
 
     // a good request beside a bad one does not land either
-    check_refused({{"rail", make_limits(none, 250.0, none, none)},
-                   {"shoulder", make_limits(none, 190.0, none, none)}},
+    check_refused({{"rail", JointLimits{.max = 250.0}}, {"shoulder", JointLimits{.max = 190.0}}},
                   "\"shoulder\"");
 }
 

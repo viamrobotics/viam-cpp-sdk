@@ -324,10 +324,7 @@ BOOST_AUTO_TEST_CASE(test_get_kinematics_without_a_model) {
     };
     auto mock = std::make_shared<RawFileOnlyArm>("mock_arm");
     client_to_mock_pipeline<Arm>(mock, [](Arm& client) {
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
         BOOST_CHECK(client.get_kinematics() == fake_kinematics());
-#pragma GCC diagnostic pop
         BOOST_CHECK_EXCEPTION(client.get_kinematic_model(), Exception, [](const Exception& xcp) {
             return xcp.condition() == ErrorCondition::k_not_supported;
         });
@@ -341,12 +338,9 @@ BOOST_AUTO_TEST_CASE(test_get_kinematics_with_nothing_to_serve) {
         KinematicModel get_kinematic_model(const kinematics_options&, const ProtoStruct&) override {
             throw Exception(ErrorCondition::k_not_supported, "no typed model yet");
         }
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
         KinematicsData get_kinematics(const ProtoStruct& extra) override {
             return Arm::get_kinematics(extra);
         }
-#pragma GCC diagnostic pop
     };
     auto mock = std::make_shared<NoKinematicsArm>("mock_arm");
     client_to_mock_pipeline<Arm>(mock, [](Arm& client) {

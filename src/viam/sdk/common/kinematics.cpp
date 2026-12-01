@@ -20,15 +20,14 @@
 #include <viam/sdk/common/private/kinematic_model_validation.hpp>
 #include <viam/sdk/common/private/kinematics_response.hpp>
 #include <viam/sdk/common/private/repeated_ptr_convert.hpp>
+#include <viam/sdk/common/private/utils.hpp>
 
 namespace viam {
 namespace sdk {
 
 namespace {
 
-std::string in_quotes(const std::string& s) {
-    return "\"" + s + "\"";
-}
+using impl::in_quotes;
 
 // Prints a value with as few digits as still tell it apart from its neighbours, so a refusal
 // never shows a requested value and the limit it broke as the same number.
@@ -330,8 +329,7 @@ void KinematicModel::narrow_joint_limits(const std::map<std::string, JointLimits
         const std::string& id = entry.first;
         const JointLimits& requested = entry.second;
         check_requested(id, requested);
-        const auto joint = std::find_if(
-            narrowed.begin(), narrowed.end(), [&](const KinematicJoint& j) { return j.id == id; });
+        const auto joint = std::ranges::find(narrowed, id, &KinematicJoint::id);
         if (joint == narrowed.end()) {
             throw Exception("no joint " + in_quotes(id) + " in model " + in_quotes(name_));
         }

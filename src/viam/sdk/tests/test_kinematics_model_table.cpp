@@ -1,12 +1,13 @@
 #define BOOST_TEST_MODULE test module test_kinematics_model_table
 
-#include <fstream>
-#include <sstream>
+#include <filesystem>
+#include <stdexcept>
 #include <string>
 
 #include <boost/test/included/unit_test.hpp>
 
 #include <viam/sdk/common/exception.hpp>
+#include <viam/sdk/common/private/utils.hpp>
 #include <viam/sdk/referenceframe/kinematics_model_table.hpp>
 #include <viam/sdk/referenceframe/private/kinematics_model_table_internals.hpp>
 
@@ -364,12 +365,11 @@ BOOST_AUTO_TEST_CASE(from_tensor_large_out_of_range_type_throws) {
 
 namespace {
 KinematicsDataURDF load_urdf(const std::string& filename) {
-    std::ifstream f(std::string(VIAMCPPSDK_TEST_TESTFILES_DIR) + "/" + filename, std::ios::binary);
-    if (!f)
+    const auto contents =
+        read_file(std::filesystem::path(VIAMCPPSDK_TEST_TESTFILES_DIR) / filename);
+    if (!contents)
         throw std::runtime_error("failed to open " + filename);
-    std::ostringstream buf;
-    buf << f.rdbuf();
-    return urdf_from_string(buf.str());
+    return urdf_from_string(*contents);
 }
 }  // namespace
 
