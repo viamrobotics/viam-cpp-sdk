@@ -1005,6 +1005,69 @@ class AppService final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::DeleteFirebaseConfigResponse>> PrepareAsyncDeleteFirebaseConfig(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::DeleteFirebaseConfigResponse>>(PrepareAsyncDeleteFirebaseConfigRaw(context, request, cq));
     }
+    // App assistant
+    //
+    // One turn of an App assistant conversation. Responses arrive as the model writes. The stream
+    // ends on complete or on client_tool.
+    std::unique_ptr< ::grpc::ClientReaderInterface< ::viam::app::v1::StreamAssistantTurnResponse>> StreamAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request) {
+      return std::unique_ptr< ::grpc::ClientReaderInterface< ::viam::app::v1::StreamAssistantTurnResponse>>(StreamAssistantTurnRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::viam::app::v1::StreamAssistantTurnResponse>> AsyncStreamAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::viam::app::v1::StreamAssistantTurnResponse>>(AsyncStreamAssistantTurnRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::viam::app::v1::StreamAssistantTurnResponse>> PrepareAsyncStreamAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::viam::app::v1::StreamAssistantTurnResponse>>(PrepareAsyncStreamAssistantTurnRaw(context, request, cq));
+    }
+    // Stops the turn running in one of the caller's App assistant conversations. A tool call already
+    // running finishes; nothing after it starts. The stopped turn ends with
+    // ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+    virtual ::grpc::Status StopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::viam::app::v1::StopAssistantTurnResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::StopAssistantTurnResponse>> AsyncStopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::StopAssistantTurnResponse>>(AsyncStopAssistantTurnRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::StopAssistantTurnResponse>> PrepareAsyncStopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::StopAssistantTurnResponse>>(PrepareAsyncStopAssistantTurnRaw(context, request, cq));
+    }
+    // The caller's App assistant conversations.
+    virtual ::grpc::Status ListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::viam::app::v1::ListAssistantConversationsResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantConversationsResponse>> AsyncListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantConversationsResponse>>(AsyncListAssistantConversationsRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantConversationsResponse>> PrepareAsyncListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantConversationsResponse>>(PrepareAsyncListAssistantConversationsRaw(context, request, cq));
+    }
+    // One of the caller's App assistant conversations.
+    virtual ::grpc::Status GetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::viam::app::v1::GetAssistantConversationResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantConversationResponse>> AsyncGetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantConversationResponse>>(AsyncGetAssistantConversationRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantConversationResponse>> PrepareAsyncGetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantConversationResponse>>(PrepareAsyncGetAssistantConversationRaw(context, request, cq));
+    }
+    // The models an App assistant conversation can use, in display order.
+    virtual ::grpc::Status ListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::viam::app::v1::ListAssistantModelsResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantModelsResponse>> AsyncListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantModelsResponse>>(AsyncListAssistantModelsRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantModelsResponse>> PrepareAsyncListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantModelsResponse>>(PrepareAsyncListAssistantModelsRaw(context, request, cq));
+    }
+    // Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+    virtual ::grpc::Status SubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::SubmitAssistantFeedbackResponse>> AsyncSubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::SubmitAssistantFeedbackResponse>>(AsyncSubmitAssistantFeedbackRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::SubmitAssistantFeedbackResponse>> PrepareAsyncSubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::SubmitAssistantFeedbackResponse>>(PrepareAsyncSubmitAssistantFeedbackRaw(context, request, cq));
+    }
+    // The month's AI cost for the organization that pays for a context, before any turn runs.
+    virtual ::grpc::Status GetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::viam::app::v1::GetAssistantUsageResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantUsageResponse>> AsyncGetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantUsageResponse>>(AsyncGetAssistantUsageRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantUsageResponse>> PrepareAsyncGetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantUsageResponse>>(PrepareAsyncGetAssistantUsageRaw(context, request, cq));
+    }
     class async_interface {
      public:
       virtual ~async_interface() {}
@@ -1350,6 +1413,31 @@ class AppService final {
       // Deletes a Firebase config JSON for a specific app id.
       virtual void DeleteFirebaseConfig(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest* request, ::viam::app::v1::DeleteFirebaseConfigResponse* response, std::function<void(::grpc::Status)>) = 0;
       virtual void DeleteFirebaseConfig(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest* request, ::viam::app::v1::DeleteFirebaseConfigResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      // App assistant
+      //
+      // One turn of an App assistant conversation. Responses arrive as the model writes. The stream
+      // ends on complete or on client_tool.
+      virtual void StreamAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest* request, ::grpc::ClientReadReactor< ::viam::app::v1::StreamAssistantTurnResponse>* reactor) = 0;
+      // Stops the turn running in one of the caller's App assistant conversations. A tool call already
+      // running finishes; nothing after it starts. The stopped turn ends with
+      // ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+      virtual void StopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest* request, ::viam::app::v1::StopAssistantTurnResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void StopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest* request, ::viam::app::v1::StopAssistantTurnResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      // The caller's App assistant conversations.
+      virtual void ListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest* request, ::viam::app::v1::ListAssistantConversationsResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void ListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest* request, ::viam::app::v1::ListAssistantConversationsResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      // One of the caller's App assistant conversations.
+      virtual void GetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest* request, ::viam::app::v1::GetAssistantConversationResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void GetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest* request, ::viam::app::v1::GetAssistantConversationResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      // The models an App assistant conversation can use, in display order.
+      virtual void ListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest* request, ::viam::app::v1::ListAssistantModelsResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void ListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest* request, ::viam::app::v1::ListAssistantModelsResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      // Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+      virtual void SubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void SubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      // The month's AI cost for the organization that pays for a context, before any turn runs.
+      virtual void GetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest* request, ::viam::app::v1::GetAssistantUsageResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void GetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest* request, ::viam::app::v1::GetAssistantUsageResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
     virtual class async_interface* async() { return nullptr; }
@@ -1605,6 +1693,21 @@ class AppService final {
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetFirebaseConfigResponse>* PrepareAsyncGetFirebaseConfigRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetFirebaseConfigRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::DeleteFirebaseConfigResponse>* AsyncDeleteFirebaseConfigRaw(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::DeleteFirebaseConfigResponse>* PrepareAsyncDeleteFirebaseConfigRaw(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientReaderInterface< ::viam::app::v1::StreamAssistantTurnResponse>* StreamAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::viam::app::v1::StreamAssistantTurnResponse>* AsyncStreamAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::viam::app::v1::StreamAssistantTurnResponse>* PrepareAsyncStreamAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::StopAssistantTurnResponse>* AsyncStopAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::StopAssistantTurnResponse>* PrepareAsyncStopAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantConversationsResponse>* AsyncListAssistantConversationsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantConversationsResponse>* PrepareAsyncListAssistantConversationsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantConversationResponse>* AsyncGetAssistantConversationRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantConversationResponse>* PrepareAsyncGetAssistantConversationRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantModelsResponse>* AsyncListAssistantModelsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::ListAssistantModelsResponse>* PrepareAsyncListAssistantModelsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::SubmitAssistantFeedbackResponse>* AsyncSubmitAssistantFeedbackRaw(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::SubmitAssistantFeedbackResponse>* PrepareAsyncSubmitAssistantFeedbackRaw(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantUsageResponse>* AsyncGetAssistantUsageRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::viam::app::v1::GetAssistantUsageResponse>* PrepareAsyncGetAssistantUsageRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) = 0;
   };
   class Stub final : public StubInterface {
    public:
@@ -2481,6 +2584,57 @@ class AppService final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::DeleteFirebaseConfigResponse>> PrepareAsyncDeleteFirebaseConfig(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::DeleteFirebaseConfigResponse>>(PrepareAsyncDeleteFirebaseConfigRaw(context, request, cq));
     }
+    std::unique_ptr< ::grpc::ClientReader< ::viam::app::v1::StreamAssistantTurnResponse>> StreamAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request) {
+      return std::unique_ptr< ::grpc::ClientReader< ::viam::app::v1::StreamAssistantTurnResponse>>(StreamAssistantTurnRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::viam::app::v1::StreamAssistantTurnResponse>> AsyncStreamAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::viam::app::v1::StreamAssistantTurnResponse>>(AsyncStreamAssistantTurnRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::viam::app::v1::StreamAssistantTurnResponse>> PrepareAsyncStreamAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::viam::app::v1::StreamAssistantTurnResponse>>(PrepareAsyncStreamAssistantTurnRaw(context, request, cq));
+    }
+    ::grpc::Status StopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::viam::app::v1::StopAssistantTurnResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::StopAssistantTurnResponse>> AsyncStopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::StopAssistantTurnResponse>>(AsyncStopAssistantTurnRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::StopAssistantTurnResponse>> PrepareAsyncStopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::StopAssistantTurnResponse>>(PrepareAsyncStopAssistantTurnRaw(context, request, cq));
+    }
+    ::grpc::Status ListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::viam::app::v1::ListAssistantConversationsResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantConversationsResponse>> AsyncListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantConversationsResponse>>(AsyncListAssistantConversationsRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantConversationsResponse>> PrepareAsyncListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantConversationsResponse>>(PrepareAsyncListAssistantConversationsRaw(context, request, cq));
+    }
+    ::grpc::Status GetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::viam::app::v1::GetAssistantConversationResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantConversationResponse>> AsyncGetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantConversationResponse>>(AsyncGetAssistantConversationRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantConversationResponse>> PrepareAsyncGetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantConversationResponse>>(PrepareAsyncGetAssistantConversationRaw(context, request, cq));
+    }
+    ::grpc::Status ListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::viam::app::v1::ListAssistantModelsResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantModelsResponse>> AsyncListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantModelsResponse>>(AsyncListAssistantModelsRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantModelsResponse>> PrepareAsyncListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantModelsResponse>>(PrepareAsyncListAssistantModelsRaw(context, request, cq));
+    }
+    ::grpc::Status SubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::SubmitAssistantFeedbackResponse>> AsyncSubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::SubmitAssistantFeedbackResponse>>(AsyncSubmitAssistantFeedbackRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::SubmitAssistantFeedbackResponse>> PrepareAsyncSubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::SubmitAssistantFeedbackResponse>>(PrepareAsyncSubmitAssistantFeedbackRaw(context, request, cq));
+    }
+    ::grpc::Status GetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::viam::app::v1::GetAssistantUsageResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantUsageResponse>> AsyncGetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantUsageResponse>>(AsyncGetAssistantUsageRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantUsageResponse>> PrepareAsyncGetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantUsageResponse>>(PrepareAsyncGetAssistantUsageRaw(context, request, cq));
+    }
     class async final :
       public StubInterface::async_interface {
      public:
@@ -2730,6 +2884,19 @@ class AppService final {
       void GetFirebaseConfig(::grpc::ClientContext* context, const ::viam::app::v1::GetFirebaseConfigRequest* request, ::viam::app::v1::GetFirebaseConfigResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void DeleteFirebaseConfig(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest* request, ::viam::app::v1::DeleteFirebaseConfigResponse* response, std::function<void(::grpc::Status)>) override;
       void DeleteFirebaseConfig(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest* request, ::viam::app::v1::DeleteFirebaseConfigResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void StreamAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest* request, ::grpc::ClientReadReactor< ::viam::app::v1::StreamAssistantTurnResponse>* reactor) override;
+      void StopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest* request, ::viam::app::v1::StopAssistantTurnResponse* response, std::function<void(::grpc::Status)>) override;
+      void StopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest* request, ::viam::app::v1::StopAssistantTurnResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void ListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest* request, ::viam::app::v1::ListAssistantConversationsResponse* response, std::function<void(::grpc::Status)>) override;
+      void ListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest* request, ::viam::app::v1::ListAssistantConversationsResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void GetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest* request, ::viam::app::v1::GetAssistantConversationResponse* response, std::function<void(::grpc::Status)>) override;
+      void GetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest* request, ::viam::app::v1::GetAssistantConversationResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void ListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest* request, ::viam::app::v1::ListAssistantModelsResponse* response, std::function<void(::grpc::Status)>) override;
+      void ListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest* request, ::viam::app::v1::ListAssistantModelsResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void SubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response, std::function<void(::grpc::Status)>) override;
+      void SubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void GetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest* request, ::viam::app::v1::GetAssistantUsageResponse* response, std::function<void(::grpc::Status)>) override;
+      void GetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest* request, ::viam::app::v1::GetAssistantUsageResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
      private:
       friend class Stub;
       explicit async(Stub* stub): stub_(stub) { }
@@ -2991,6 +3158,21 @@ class AppService final {
     ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetFirebaseConfigResponse>* PrepareAsyncGetFirebaseConfigRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetFirebaseConfigRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::viam::app::v1::DeleteFirebaseConfigResponse>* AsyncDeleteFirebaseConfigRaw(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::viam::app::v1::DeleteFirebaseConfigResponse>* PrepareAsyncDeleteFirebaseConfigRaw(::grpc::ClientContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientReader< ::viam::app::v1::StreamAssistantTurnResponse>* StreamAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request) override;
+    ::grpc::ClientAsyncReader< ::viam::app::v1::StreamAssistantTurnResponse>* AsyncStreamAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq, void* tag) override;
+    ::grpc::ClientAsyncReader< ::viam::app::v1::StreamAssistantTurnResponse>* PrepareAsyncStreamAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::StopAssistantTurnResponse>* AsyncStopAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::StopAssistantTurnResponse>* PrepareAsyncStopAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantConversationsResponse>* AsyncListAssistantConversationsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantConversationsResponse>* PrepareAsyncListAssistantConversationsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantConversationResponse>* AsyncGetAssistantConversationRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantConversationResponse>* PrepareAsyncGetAssistantConversationRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantModelsResponse>* AsyncListAssistantModelsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantModelsResponse>* PrepareAsyncListAssistantModelsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::SubmitAssistantFeedbackResponse>* AsyncSubmitAssistantFeedbackRaw(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::SubmitAssistantFeedbackResponse>* PrepareAsyncSubmitAssistantFeedbackRaw(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantUsageResponse>* AsyncGetAssistantUsageRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantUsageResponse>* PrepareAsyncGetAssistantUsageRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) override;
     const ::grpc::internal::RpcMethod rpcmethod_GetUserIDByEmail_;
     const ::grpc::internal::RpcMethod rpcmethod_CreateOrganization_;
     const ::grpc::internal::RpcMethod rpcmethod_ListOrganizations_;
@@ -3115,6 +3297,13 @@ class AppService final {
     const ::grpc::internal::RpcMethod rpcmethod_SetFirebaseConfig_;
     const ::grpc::internal::RpcMethod rpcmethod_GetFirebaseConfig_;
     const ::grpc::internal::RpcMethod rpcmethod_DeleteFirebaseConfig_;
+    const ::grpc::internal::RpcMethod rpcmethod_StreamAssistantTurn_;
+    const ::grpc::internal::RpcMethod rpcmethod_StopAssistantTurn_;
+    const ::grpc::internal::RpcMethod rpcmethod_ListAssistantConversations_;
+    const ::grpc::internal::RpcMethod rpcmethod_GetAssistantConversation_;
+    const ::grpc::internal::RpcMethod rpcmethod_ListAssistantModels_;
+    const ::grpc::internal::RpcMethod rpcmethod_SubmitAssistantFeedback_;
+    const ::grpc::internal::RpcMethod rpcmethod_GetAssistantUsage_;
   };
   static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
 
@@ -3342,6 +3531,25 @@ class AppService final {
     virtual ::grpc::Status GetFirebaseConfig(::grpc::ServerContext* context, const ::viam::app::v1::GetFirebaseConfigRequest* request, ::viam::app::v1::GetFirebaseConfigResponse* response);
     // Deletes a Firebase config JSON for a specific app id.
     virtual ::grpc::Status DeleteFirebaseConfig(::grpc::ServerContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest* request, ::viam::app::v1::DeleteFirebaseConfigResponse* response);
+    // App assistant
+    //
+    // One turn of an App assistant conversation. Responses arrive as the model writes. The stream
+    // ends on complete or on client_tool.
+    virtual ::grpc::Status StreamAssistantTurn(::grpc::ServerContext* context, const ::viam::app::v1::StreamAssistantTurnRequest* request, ::grpc::ServerWriter< ::viam::app::v1::StreamAssistantTurnResponse>* writer);
+    // Stops the turn running in one of the caller's App assistant conversations. A tool call already
+    // running finishes; nothing after it starts. The stopped turn ends with
+    // ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+    virtual ::grpc::Status StopAssistantTurn(::grpc::ServerContext* context, const ::viam::app::v1::StopAssistantTurnRequest* request, ::viam::app::v1::StopAssistantTurnResponse* response);
+    // The caller's App assistant conversations.
+    virtual ::grpc::Status ListAssistantConversations(::grpc::ServerContext* context, const ::viam::app::v1::ListAssistantConversationsRequest* request, ::viam::app::v1::ListAssistantConversationsResponse* response);
+    // One of the caller's App assistant conversations.
+    virtual ::grpc::Status GetAssistantConversation(::grpc::ServerContext* context, const ::viam::app::v1::GetAssistantConversationRequest* request, ::viam::app::v1::GetAssistantConversationResponse* response);
+    // The models an App assistant conversation can use, in display order.
+    virtual ::grpc::Status ListAssistantModels(::grpc::ServerContext* context, const ::viam::app::v1::ListAssistantModelsRequest* request, ::viam::app::v1::ListAssistantModelsResponse* response);
+    // Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+    virtual ::grpc::Status SubmitAssistantFeedback(::grpc::ServerContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response);
+    // The month's AI cost for the organization that pays for a context, before any turn runs.
+    virtual ::grpc::Status GetAssistantUsage(::grpc::ServerContext* context, const ::viam::app::v1::GetAssistantUsageRequest* request, ::viam::app::v1::GetAssistantUsageResponse* response);
   };
   template <class BaseClass>
   class WithAsyncMethod_GetUserIDByEmail : public BaseClass {
@@ -5823,7 +6031,147 @@ class AppService final {
       ::grpc::Service::RequestAsyncUnary(123, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
-  typedef WithAsyncMethod_GetUserIDByEmail<WithAsyncMethod_CreateOrganization<WithAsyncMethod_ListOrganizations<WithAsyncMethod_GetOrganizationsWithAccessToLocation<WithAsyncMethod_ListOrganizationsByUser<WithAsyncMethod_SearchOrganizations<WithAsyncMethod_GetOrganization<WithAsyncMethod_GetOrganizationNamespaceAvailability<WithAsyncMethod_UpdateOrganization<WithAsyncMethod_UpdateOrganizationNamespace<WithAsyncMethod_DeleteOrganization<WithAsyncMethod_GetOrganizationMetadata<WithAsyncMethod_UpdateOrganizationMetadata<WithAsyncMethod_ListOrganizationMembers<WithAsyncMethod_CreateOrganizationInvite<WithAsyncMethod_UpdateOrganizationInviteAuthorizations<WithAsyncMethod_DeleteOrganizationMember<WithAsyncMethod_DeleteOrganizationInvite<WithAsyncMethod_ResendOrganizationInvite<WithAsyncMethod_EnableBillingService<WithAsyncMethod_DisableBillingService<WithAsyncMethod_UpdateBillingService<WithAsyncMethod_GetBillingServiceConfig<WithAsyncMethod_OrganizationSetSupportEmail<WithAsyncMethod_OrganizationGetSupportEmail<WithAsyncMethod_OrganizationSetLogo<WithAsyncMethod_OrganizationGetLogo<WithAsyncMethod_EnableAuthService<WithAsyncMethod_DisableAuthService<WithAsyncMethod_CreateOAuthApp<WithAsyncMethod_ReadOAuthApp<WithAsyncMethod_UpdateOAuthApp<WithAsyncMethod_DeleteOAuthApp<WithAsyncMethod_ListOAuthApps<WithAsyncMethod_CreateOAuthAppUser<WithAsyncMethod_CreateLocation<WithAsyncMethod_GetLocation<WithAsyncMethod_UpdateLocation<WithAsyncMethod_DeleteLocation<WithAsyncMethod_GetLocationMetadata<WithAsyncMethod_UpdateLocationMetadata<WithAsyncMethod_ListLocations<WithAsyncMethod_ShareLocation<WithAsyncMethod_UnshareLocation<WithAsyncMethod_LocationAuth<WithAsyncMethod_CreateLocationSecret<WithAsyncMethod_DeleteLocationSecret<WithAsyncMethod_GetRobot<WithAsyncMethod_GetRobotMetadata<WithAsyncMethod_UpdateRobotMetadata<WithAsyncMethod_GetRoverRentalRobots<WithAsyncMethod_GetRobotParts<WithAsyncMethod_GetRobotPart<WithAsyncMethod_GetRobotPartByNameAndLocation<WithAsyncMethod_GetRobotPartLogs<WithAsyncMethod_TailRobotPartLogs<WithAsyncMethod_GetRobotPartHistory<WithAsyncMethod_UpdateRobotPart<WithAsyncMethod_SetConfigProperty<WithAsyncMethod_NewRobotPart<WithAsyncMethod_DeleteRobotPart<WithAsyncMethod_GetRobotPartMetadata<WithAsyncMethod_UpdateRobotPartMetadata<WithAsyncMethod_GetRobotAPIKeys<WithAsyncMethod_MarkPartAsMain<WithAsyncMethod_MarkPartForRestart<WithAsyncMethod_CreateRobotPartSecret<WithAsyncMethod_DeleteRobotPartSecret<WithAsyncMethod_ListRobots<WithAsyncMethod_ListRobotsForLocations<WithAsyncMethod_ListRobotsForOrg<WithAsyncMethod_NewRobot<WithAsyncMethod_UpdateRobot<WithAsyncMethod_DeleteRobot<WithAsyncMethod_AddFavoriteMachine<WithAsyncMethod_RemoveFavoriteMachine<WithAsyncMethod_ListFavoriteMachines<WithAsyncMethod_ListFragments<WithAsyncMethod_GetFragment<WithAsyncMethod_CreateFragment<WithAsyncMethod_UpdateFragment<WithAsyncMethod_DeleteFragment<WithAsyncMethod_ListNestedFragments<WithAsyncMethod_ListMachineFragments<WithAsyncMethod_ListMachineSummaries<WithAsyncMethod_GetFragmentHistory<WithAsyncMethod_GetFragmentUsage<WithAsyncMethod_SetFragmentTag<WithAsyncMethod_DeleteFragmentTag<WithAsyncMethod_AddRole<WithAsyncMethod_RemoveRole<WithAsyncMethod_ChangeRole<WithAsyncMethod_ListAuthorizations<WithAsyncMethod_CheckPermissions<WithAsyncMethod_GetRegistryItem<WithAsyncMethod_CreateRegistryItem<WithAsyncMethod_UpdateRegistryItem<WithAsyncMethod_ListRegistryItems<WithAsyncMethod_DeleteRegistryItem<WithAsyncMethod_RenameRegistryItem<WithAsyncMethod_TransferRegistryItem<WithAsyncMethod_DeprecateRegistryItem<WithAsyncMethod_UndeprecateRegistryItem<WithAsyncMethod_CreateModule<WithAsyncMethod_UpdateModule<WithAsyncMethod_UploadModuleFile<WithAsyncMethod_GetModule<WithAsyncMethod_ListModules<WithAsyncMethod_DeprecateRegistryItemVersion<WithAsyncMethod_UndeprecateRegistryItemVersion<WithAsyncMethod_CreateKey<WithAsyncMethod_DeleteKey<WithAsyncMethod_ListKeys<WithAsyncMethod_RenameKey<WithAsyncMethod_RotateKey<WithAsyncMethod_CreateKeyFromExistingKeyAuthorizations<WithAsyncMethod_GetAppContent<WithAsyncMethod_GetAppBranding<WithAsyncMethod_UploadDevicePushToken<WithAsyncMethod_DeleteDevicePushToken<WithAsyncMethod_GetDevicePushTokens<WithAsyncMethod_SetFirebaseConfig<WithAsyncMethod_GetFirebaseConfig<WithAsyncMethod_DeleteFirebaseConfig<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > AsyncService;
+  template <class BaseClass>
+  class WithAsyncMethod_StreamAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_StreamAssistantTurn() {
+      ::grpc::Service::MarkMethodAsync(124);
+    }
+    ~WithAsyncMethod_StreamAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StreamAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StreamAssistantTurnRequest* /*request*/, ::grpc::ServerWriter< ::viam::app::v1::StreamAssistantTurnResponse>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestStreamAssistantTurn(::grpc::ServerContext* context, ::viam::app::v1::StreamAssistantTurnRequest* request, ::grpc::ServerAsyncWriter< ::viam::app::v1::StreamAssistantTurnResponse>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(124, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_StopAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_StopAssistantTurn() {
+      ::grpc::Service::MarkMethodAsync(125);
+    }
+    ~WithAsyncMethod_StopAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StopAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StopAssistantTurnRequest* /*request*/, ::viam::app::v1::StopAssistantTurnResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestStopAssistantTurn(::grpc::ServerContext* context, ::viam::app::v1::StopAssistantTurnRequest* request, ::grpc::ServerAsyncResponseWriter< ::viam::app::v1::StopAssistantTurnResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(125, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_ListAssistantConversations : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_ListAssistantConversations() {
+      ::grpc::Service::MarkMethodAsync(126);
+    }
+    ~WithAsyncMethod_ListAssistantConversations() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantConversations(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantConversationsRequest* /*request*/, ::viam::app::v1::ListAssistantConversationsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestListAssistantConversations(::grpc::ServerContext* context, ::viam::app::v1::ListAssistantConversationsRequest* request, ::grpc::ServerAsyncResponseWriter< ::viam::app::v1::ListAssistantConversationsResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(126, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_GetAssistantConversation : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_GetAssistantConversation() {
+      ::grpc::Service::MarkMethodAsync(127);
+    }
+    ~WithAsyncMethod_GetAssistantConversation() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantConversation(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantConversationRequest* /*request*/, ::viam::app::v1::GetAssistantConversationResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestGetAssistantConversation(::grpc::ServerContext* context, ::viam::app::v1::GetAssistantConversationRequest* request, ::grpc::ServerAsyncResponseWriter< ::viam::app::v1::GetAssistantConversationResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(127, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_ListAssistantModels : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_ListAssistantModels() {
+      ::grpc::Service::MarkMethodAsync(128);
+    }
+    ~WithAsyncMethod_ListAssistantModels() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantModels(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantModelsRequest* /*request*/, ::viam::app::v1::ListAssistantModelsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestListAssistantModels(::grpc::ServerContext* context, ::viam::app::v1::ListAssistantModelsRequest* request, ::grpc::ServerAsyncResponseWriter< ::viam::app::v1::ListAssistantModelsResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(128, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_SubmitAssistantFeedback : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_SubmitAssistantFeedback() {
+      ::grpc::Service::MarkMethodAsync(129);
+    }
+    ~WithAsyncMethod_SubmitAssistantFeedback() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SubmitAssistantFeedback(::grpc::ServerContext* /*context*/, const ::viam::app::v1::SubmitAssistantFeedbackRequest* /*request*/, ::viam::app::v1::SubmitAssistantFeedbackResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubmitAssistantFeedback(::grpc::ServerContext* context, ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::grpc::ServerAsyncResponseWriter< ::viam::app::v1::SubmitAssistantFeedbackResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(129, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_GetAssistantUsage : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_GetAssistantUsage() {
+      ::grpc::Service::MarkMethodAsync(130);
+    }
+    ~WithAsyncMethod_GetAssistantUsage() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantUsage(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantUsageRequest* /*request*/, ::viam::app::v1::GetAssistantUsageResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestGetAssistantUsage(::grpc::ServerContext* context, ::viam::app::v1::GetAssistantUsageRequest* request, ::grpc::ServerAsyncResponseWriter< ::viam::app::v1::GetAssistantUsageResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(130, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  typedef WithAsyncMethod_GetUserIDByEmail<WithAsyncMethod_CreateOrganization<WithAsyncMethod_ListOrganizations<WithAsyncMethod_GetOrganizationsWithAccessToLocation<WithAsyncMethod_ListOrganizationsByUser<WithAsyncMethod_SearchOrganizations<WithAsyncMethod_GetOrganization<WithAsyncMethod_GetOrganizationNamespaceAvailability<WithAsyncMethod_UpdateOrganization<WithAsyncMethod_UpdateOrganizationNamespace<WithAsyncMethod_DeleteOrganization<WithAsyncMethod_GetOrganizationMetadata<WithAsyncMethod_UpdateOrganizationMetadata<WithAsyncMethod_ListOrganizationMembers<WithAsyncMethod_CreateOrganizationInvite<WithAsyncMethod_UpdateOrganizationInviteAuthorizations<WithAsyncMethod_DeleteOrganizationMember<WithAsyncMethod_DeleteOrganizationInvite<WithAsyncMethod_ResendOrganizationInvite<WithAsyncMethod_EnableBillingService<WithAsyncMethod_DisableBillingService<WithAsyncMethod_UpdateBillingService<WithAsyncMethod_GetBillingServiceConfig<WithAsyncMethod_OrganizationSetSupportEmail<WithAsyncMethod_OrganizationGetSupportEmail<WithAsyncMethod_OrganizationSetLogo<WithAsyncMethod_OrganizationGetLogo<WithAsyncMethod_EnableAuthService<WithAsyncMethod_DisableAuthService<WithAsyncMethod_CreateOAuthApp<WithAsyncMethod_ReadOAuthApp<WithAsyncMethod_UpdateOAuthApp<WithAsyncMethod_DeleteOAuthApp<WithAsyncMethod_ListOAuthApps<WithAsyncMethod_CreateOAuthAppUser<WithAsyncMethod_CreateLocation<WithAsyncMethod_GetLocation<WithAsyncMethod_UpdateLocation<WithAsyncMethod_DeleteLocation<WithAsyncMethod_GetLocationMetadata<WithAsyncMethod_UpdateLocationMetadata<WithAsyncMethod_ListLocations<WithAsyncMethod_ShareLocation<WithAsyncMethod_UnshareLocation<WithAsyncMethod_LocationAuth<WithAsyncMethod_CreateLocationSecret<WithAsyncMethod_DeleteLocationSecret<WithAsyncMethod_GetRobot<WithAsyncMethod_GetRobotMetadata<WithAsyncMethod_UpdateRobotMetadata<WithAsyncMethod_GetRoverRentalRobots<WithAsyncMethod_GetRobotParts<WithAsyncMethod_GetRobotPart<WithAsyncMethod_GetRobotPartByNameAndLocation<WithAsyncMethod_GetRobotPartLogs<WithAsyncMethod_TailRobotPartLogs<WithAsyncMethod_GetRobotPartHistory<WithAsyncMethod_UpdateRobotPart<WithAsyncMethod_SetConfigProperty<WithAsyncMethod_NewRobotPart<WithAsyncMethod_DeleteRobotPart<WithAsyncMethod_GetRobotPartMetadata<WithAsyncMethod_UpdateRobotPartMetadata<WithAsyncMethod_GetRobotAPIKeys<WithAsyncMethod_MarkPartAsMain<WithAsyncMethod_MarkPartForRestart<WithAsyncMethod_CreateRobotPartSecret<WithAsyncMethod_DeleteRobotPartSecret<WithAsyncMethod_ListRobots<WithAsyncMethod_ListRobotsForLocations<WithAsyncMethod_ListRobotsForOrg<WithAsyncMethod_NewRobot<WithAsyncMethod_UpdateRobot<WithAsyncMethod_DeleteRobot<WithAsyncMethod_AddFavoriteMachine<WithAsyncMethod_RemoveFavoriteMachine<WithAsyncMethod_ListFavoriteMachines<WithAsyncMethod_ListFragments<WithAsyncMethod_GetFragment<WithAsyncMethod_CreateFragment<WithAsyncMethod_UpdateFragment<WithAsyncMethod_DeleteFragment<WithAsyncMethod_ListNestedFragments<WithAsyncMethod_ListMachineFragments<WithAsyncMethod_ListMachineSummaries<WithAsyncMethod_GetFragmentHistory<WithAsyncMethod_GetFragmentUsage<WithAsyncMethod_SetFragmentTag<WithAsyncMethod_DeleteFragmentTag<WithAsyncMethod_AddRole<WithAsyncMethod_RemoveRole<WithAsyncMethod_ChangeRole<WithAsyncMethod_ListAuthorizations<WithAsyncMethod_CheckPermissions<WithAsyncMethod_GetRegistryItem<WithAsyncMethod_CreateRegistryItem<WithAsyncMethod_UpdateRegistryItem<WithAsyncMethod_ListRegistryItems<WithAsyncMethod_DeleteRegistryItem<WithAsyncMethod_RenameRegistryItem<WithAsyncMethod_TransferRegistryItem<WithAsyncMethod_DeprecateRegistryItem<WithAsyncMethod_UndeprecateRegistryItem<WithAsyncMethod_CreateModule<WithAsyncMethod_UpdateModule<WithAsyncMethod_UploadModuleFile<WithAsyncMethod_GetModule<WithAsyncMethod_ListModules<WithAsyncMethod_DeprecateRegistryItemVersion<WithAsyncMethod_UndeprecateRegistryItemVersion<WithAsyncMethod_CreateKey<WithAsyncMethod_DeleteKey<WithAsyncMethod_ListKeys<WithAsyncMethod_RenameKey<WithAsyncMethod_RotateKey<WithAsyncMethod_CreateKeyFromExistingKeyAuthorizations<WithAsyncMethod_GetAppContent<WithAsyncMethod_GetAppBranding<WithAsyncMethod_UploadDevicePushToken<WithAsyncMethod_DeleteDevicePushToken<WithAsyncMethod_GetDevicePushTokens<WithAsyncMethod_SetFirebaseConfig<WithAsyncMethod_GetFirebaseConfig<WithAsyncMethod_DeleteFirebaseConfig<WithAsyncMethod_StreamAssistantTurn<WithAsyncMethod_StopAssistantTurn<WithAsyncMethod_ListAssistantConversations<WithAsyncMethod_GetAssistantConversation<WithAsyncMethod_ListAssistantModels<WithAsyncMethod_SubmitAssistantFeedback<WithAsyncMethod_GetAssistantUsage<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > AsyncService;
   template <class BaseClass>
   class WithCallbackMethod_GetUserIDByEmail : public BaseClass {
    private:
@@ -9162,7 +9510,191 @@ class AppService final {
     virtual ::grpc::ServerUnaryReactor* DeleteFirebaseConfig(
       ::grpc::CallbackServerContext* /*context*/, const ::viam::app::v1::DeleteFirebaseConfigRequest* /*request*/, ::viam::app::v1::DeleteFirebaseConfigResponse* /*response*/)  { return nullptr; }
   };
-  typedef WithCallbackMethod_GetUserIDByEmail<WithCallbackMethod_CreateOrganization<WithCallbackMethod_ListOrganizations<WithCallbackMethod_GetOrganizationsWithAccessToLocation<WithCallbackMethod_ListOrganizationsByUser<WithCallbackMethod_SearchOrganizations<WithCallbackMethod_GetOrganization<WithCallbackMethod_GetOrganizationNamespaceAvailability<WithCallbackMethod_UpdateOrganization<WithCallbackMethod_UpdateOrganizationNamespace<WithCallbackMethod_DeleteOrganization<WithCallbackMethod_GetOrganizationMetadata<WithCallbackMethod_UpdateOrganizationMetadata<WithCallbackMethod_ListOrganizationMembers<WithCallbackMethod_CreateOrganizationInvite<WithCallbackMethod_UpdateOrganizationInviteAuthorizations<WithCallbackMethod_DeleteOrganizationMember<WithCallbackMethod_DeleteOrganizationInvite<WithCallbackMethod_ResendOrganizationInvite<WithCallbackMethod_EnableBillingService<WithCallbackMethod_DisableBillingService<WithCallbackMethod_UpdateBillingService<WithCallbackMethod_GetBillingServiceConfig<WithCallbackMethod_OrganizationSetSupportEmail<WithCallbackMethod_OrganizationGetSupportEmail<WithCallbackMethod_OrganizationSetLogo<WithCallbackMethod_OrganizationGetLogo<WithCallbackMethod_EnableAuthService<WithCallbackMethod_DisableAuthService<WithCallbackMethod_CreateOAuthApp<WithCallbackMethod_ReadOAuthApp<WithCallbackMethod_UpdateOAuthApp<WithCallbackMethod_DeleteOAuthApp<WithCallbackMethod_ListOAuthApps<WithCallbackMethod_CreateOAuthAppUser<WithCallbackMethod_CreateLocation<WithCallbackMethod_GetLocation<WithCallbackMethod_UpdateLocation<WithCallbackMethod_DeleteLocation<WithCallbackMethod_GetLocationMetadata<WithCallbackMethod_UpdateLocationMetadata<WithCallbackMethod_ListLocations<WithCallbackMethod_ShareLocation<WithCallbackMethod_UnshareLocation<WithCallbackMethod_LocationAuth<WithCallbackMethod_CreateLocationSecret<WithCallbackMethod_DeleteLocationSecret<WithCallbackMethod_GetRobot<WithCallbackMethod_GetRobotMetadata<WithCallbackMethod_UpdateRobotMetadata<WithCallbackMethod_GetRoverRentalRobots<WithCallbackMethod_GetRobotParts<WithCallbackMethod_GetRobotPart<WithCallbackMethod_GetRobotPartByNameAndLocation<WithCallbackMethod_GetRobotPartLogs<WithCallbackMethod_TailRobotPartLogs<WithCallbackMethod_GetRobotPartHistory<WithCallbackMethod_UpdateRobotPart<WithCallbackMethod_SetConfigProperty<WithCallbackMethod_NewRobotPart<WithCallbackMethod_DeleteRobotPart<WithCallbackMethod_GetRobotPartMetadata<WithCallbackMethod_UpdateRobotPartMetadata<WithCallbackMethod_GetRobotAPIKeys<WithCallbackMethod_MarkPartAsMain<WithCallbackMethod_MarkPartForRestart<WithCallbackMethod_CreateRobotPartSecret<WithCallbackMethod_DeleteRobotPartSecret<WithCallbackMethod_ListRobots<WithCallbackMethod_ListRobotsForLocations<WithCallbackMethod_ListRobotsForOrg<WithCallbackMethod_NewRobot<WithCallbackMethod_UpdateRobot<WithCallbackMethod_DeleteRobot<WithCallbackMethod_AddFavoriteMachine<WithCallbackMethod_RemoveFavoriteMachine<WithCallbackMethod_ListFavoriteMachines<WithCallbackMethod_ListFragments<WithCallbackMethod_GetFragment<WithCallbackMethod_CreateFragment<WithCallbackMethod_UpdateFragment<WithCallbackMethod_DeleteFragment<WithCallbackMethod_ListNestedFragments<WithCallbackMethod_ListMachineFragments<WithCallbackMethod_ListMachineSummaries<WithCallbackMethod_GetFragmentHistory<WithCallbackMethod_GetFragmentUsage<WithCallbackMethod_SetFragmentTag<WithCallbackMethod_DeleteFragmentTag<WithCallbackMethod_AddRole<WithCallbackMethod_RemoveRole<WithCallbackMethod_ChangeRole<WithCallbackMethod_ListAuthorizations<WithCallbackMethod_CheckPermissions<WithCallbackMethod_GetRegistryItem<WithCallbackMethod_CreateRegistryItem<WithCallbackMethod_UpdateRegistryItem<WithCallbackMethod_ListRegistryItems<WithCallbackMethod_DeleteRegistryItem<WithCallbackMethod_RenameRegistryItem<WithCallbackMethod_TransferRegistryItem<WithCallbackMethod_DeprecateRegistryItem<WithCallbackMethod_UndeprecateRegistryItem<WithCallbackMethod_CreateModule<WithCallbackMethod_UpdateModule<WithCallbackMethod_UploadModuleFile<WithCallbackMethod_GetModule<WithCallbackMethod_ListModules<WithCallbackMethod_DeprecateRegistryItemVersion<WithCallbackMethod_UndeprecateRegistryItemVersion<WithCallbackMethod_CreateKey<WithCallbackMethod_DeleteKey<WithCallbackMethod_ListKeys<WithCallbackMethod_RenameKey<WithCallbackMethod_RotateKey<WithCallbackMethod_CreateKeyFromExistingKeyAuthorizations<WithCallbackMethod_GetAppContent<WithCallbackMethod_GetAppBranding<WithCallbackMethod_UploadDevicePushToken<WithCallbackMethod_DeleteDevicePushToken<WithCallbackMethod_GetDevicePushTokens<WithCallbackMethod_SetFirebaseConfig<WithCallbackMethod_GetFirebaseConfig<WithCallbackMethod_DeleteFirebaseConfig<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > CallbackService;
+  template <class BaseClass>
+  class WithCallbackMethod_StreamAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_StreamAssistantTurn() {
+      ::grpc::Service::MarkMethodCallback(124,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::viam::app::v1::StreamAssistantTurnRequest, ::viam::app::v1::StreamAssistantTurnResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::viam::app::v1::StreamAssistantTurnRequest* request) { return this->StreamAssistantTurn(context, request); }));
+    }
+    ~WithCallbackMethod_StreamAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StreamAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StreamAssistantTurnRequest* /*request*/, ::grpc::ServerWriter< ::viam::app::v1::StreamAssistantTurnResponse>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::viam::app::v1::StreamAssistantTurnResponse>* StreamAssistantTurn(
+      ::grpc::CallbackServerContext* /*context*/, const ::viam::app::v1::StreamAssistantTurnRequest* /*request*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_StopAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_StopAssistantTurn() {
+      ::grpc::Service::MarkMethodCallback(125,
+          new ::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::StopAssistantTurnRequest, ::viam::app::v1::StopAssistantTurnResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::viam::app::v1::StopAssistantTurnRequest* request, ::viam::app::v1::StopAssistantTurnResponse* response) { return this->StopAssistantTurn(context, request, response); }));}
+    void SetMessageAllocatorFor_StopAssistantTurn(
+        ::grpc::MessageAllocator< ::viam::app::v1::StopAssistantTurnRequest, ::viam::app::v1::StopAssistantTurnResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(125);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::StopAssistantTurnRequest, ::viam::app::v1::StopAssistantTurnResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_StopAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StopAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StopAssistantTurnRequest* /*request*/, ::viam::app::v1::StopAssistantTurnResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* StopAssistantTurn(
+      ::grpc::CallbackServerContext* /*context*/, const ::viam::app::v1::StopAssistantTurnRequest* /*request*/, ::viam::app::v1::StopAssistantTurnResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_ListAssistantConversations : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_ListAssistantConversations() {
+      ::grpc::Service::MarkMethodCallback(126,
+          new ::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::ListAssistantConversationsRequest, ::viam::app::v1::ListAssistantConversationsResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::viam::app::v1::ListAssistantConversationsRequest* request, ::viam::app::v1::ListAssistantConversationsResponse* response) { return this->ListAssistantConversations(context, request, response); }));}
+    void SetMessageAllocatorFor_ListAssistantConversations(
+        ::grpc::MessageAllocator< ::viam::app::v1::ListAssistantConversationsRequest, ::viam::app::v1::ListAssistantConversationsResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(126);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::ListAssistantConversationsRequest, ::viam::app::v1::ListAssistantConversationsResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_ListAssistantConversations() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantConversations(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantConversationsRequest* /*request*/, ::viam::app::v1::ListAssistantConversationsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* ListAssistantConversations(
+      ::grpc::CallbackServerContext* /*context*/, const ::viam::app::v1::ListAssistantConversationsRequest* /*request*/, ::viam::app::v1::ListAssistantConversationsResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_GetAssistantConversation : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_GetAssistantConversation() {
+      ::grpc::Service::MarkMethodCallback(127,
+          new ::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::GetAssistantConversationRequest, ::viam::app::v1::GetAssistantConversationResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::viam::app::v1::GetAssistantConversationRequest* request, ::viam::app::v1::GetAssistantConversationResponse* response) { return this->GetAssistantConversation(context, request, response); }));}
+    void SetMessageAllocatorFor_GetAssistantConversation(
+        ::grpc::MessageAllocator< ::viam::app::v1::GetAssistantConversationRequest, ::viam::app::v1::GetAssistantConversationResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(127);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::GetAssistantConversationRequest, ::viam::app::v1::GetAssistantConversationResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_GetAssistantConversation() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantConversation(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantConversationRequest* /*request*/, ::viam::app::v1::GetAssistantConversationResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* GetAssistantConversation(
+      ::grpc::CallbackServerContext* /*context*/, const ::viam::app::v1::GetAssistantConversationRequest* /*request*/, ::viam::app::v1::GetAssistantConversationResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_ListAssistantModels : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_ListAssistantModels() {
+      ::grpc::Service::MarkMethodCallback(128,
+          new ::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::ListAssistantModelsRequest, ::viam::app::v1::ListAssistantModelsResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::viam::app::v1::ListAssistantModelsRequest* request, ::viam::app::v1::ListAssistantModelsResponse* response) { return this->ListAssistantModels(context, request, response); }));}
+    void SetMessageAllocatorFor_ListAssistantModels(
+        ::grpc::MessageAllocator< ::viam::app::v1::ListAssistantModelsRequest, ::viam::app::v1::ListAssistantModelsResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(128);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::ListAssistantModelsRequest, ::viam::app::v1::ListAssistantModelsResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_ListAssistantModels() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantModels(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantModelsRequest* /*request*/, ::viam::app::v1::ListAssistantModelsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* ListAssistantModels(
+      ::grpc::CallbackServerContext* /*context*/, const ::viam::app::v1::ListAssistantModelsRequest* /*request*/, ::viam::app::v1::ListAssistantModelsResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_SubmitAssistantFeedback : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_SubmitAssistantFeedback() {
+      ::grpc::Service::MarkMethodCallback(129,
+          new ::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::SubmitAssistantFeedbackRequest, ::viam::app::v1::SubmitAssistantFeedbackResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response) { return this->SubmitAssistantFeedback(context, request, response); }));}
+    void SetMessageAllocatorFor_SubmitAssistantFeedback(
+        ::grpc::MessageAllocator< ::viam::app::v1::SubmitAssistantFeedbackRequest, ::viam::app::v1::SubmitAssistantFeedbackResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(129);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::SubmitAssistantFeedbackRequest, ::viam::app::v1::SubmitAssistantFeedbackResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_SubmitAssistantFeedback() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SubmitAssistantFeedback(::grpc::ServerContext* /*context*/, const ::viam::app::v1::SubmitAssistantFeedbackRequest* /*request*/, ::viam::app::v1::SubmitAssistantFeedbackResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SubmitAssistantFeedback(
+      ::grpc::CallbackServerContext* /*context*/, const ::viam::app::v1::SubmitAssistantFeedbackRequest* /*request*/, ::viam::app::v1::SubmitAssistantFeedbackResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_GetAssistantUsage : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_GetAssistantUsage() {
+      ::grpc::Service::MarkMethodCallback(130,
+          new ::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::GetAssistantUsageRequest, ::viam::app::v1::GetAssistantUsageResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::viam::app::v1::GetAssistantUsageRequest* request, ::viam::app::v1::GetAssistantUsageResponse* response) { return this->GetAssistantUsage(context, request, response); }));}
+    void SetMessageAllocatorFor_GetAssistantUsage(
+        ::grpc::MessageAllocator< ::viam::app::v1::GetAssistantUsageRequest, ::viam::app::v1::GetAssistantUsageResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(130);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::viam::app::v1::GetAssistantUsageRequest, ::viam::app::v1::GetAssistantUsageResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_GetAssistantUsage() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantUsage(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantUsageRequest* /*request*/, ::viam::app::v1::GetAssistantUsageResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* GetAssistantUsage(
+      ::grpc::CallbackServerContext* /*context*/, const ::viam::app::v1::GetAssistantUsageRequest* /*request*/, ::viam::app::v1::GetAssistantUsageResponse* /*response*/)  { return nullptr; }
+  };
+  typedef WithCallbackMethod_GetUserIDByEmail<WithCallbackMethod_CreateOrganization<WithCallbackMethod_ListOrganizations<WithCallbackMethod_GetOrganizationsWithAccessToLocation<WithCallbackMethod_ListOrganizationsByUser<WithCallbackMethod_SearchOrganizations<WithCallbackMethod_GetOrganization<WithCallbackMethod_GetOrganizationNamespaceAvailability<WithCallbackMethod_UpdateOrganization<WithCallbackMethod_UpdateOrganizationNamespace<WithCallbackMethod_DeleteOrganization<WithCallbackMethod_GetOrganizationMetadata<WithCallbackMethod_UpdateOrganizationMetadata<WithCallbackMethod_ListOrganizationMembers<WithCallbackMethod_CreateOrganizationInvite<WithCallbackMethod_UpdateOrganizationInviteAuthorizations<WithCallbackMethod_DeleteOrganizationMember<WithCallbackMethod_DeleteOrganizationInvite<WithCallbackMethod_ResendOrganizationInvite<WithCallbackMethod_EnableBillingService<WithCallbackMethod_DisableBillingService<WithCallbackMethod_UpdateBillingService<WithCallbackMethod_GetBillingServiceConfig<WithCallbackMethod_OrganizationSetSupportEmail<WithCallbackMethod_OrganizationGetSupportEmail<WithCallbackMethod_OrganizationSetLogo<WithCallbackMethod_OrganizationGetLogo<WithCallbackMethod_EnableAuthService<WithCallbackMethod_DisableAuthService<WithCallbackMethod_CreateOAuthApp<WithCallbackMethod_ReadOAuthApp<WithCallbackMethod_UpdateOAuthApp<WithCallbackMethod_DeleteOAuthApp<WithCallbackMethod_ListOAuthApps<WithCallbackMethod_CreateOAuthAppUser<WithCallbackMethod_CreateLocation<WithCallbackMethod_GetLocation<WithCallbackMethod_UpdateLocation<WithCallbackMethod_DeleteLocation<WithCallbackMethod_GetLocationMetadata<WithCallbackMethod_UpdateLocationMetadata<WithCallbackMethod_ListLocations<WithCallbackMethod_ShareLocation<WithCallbackMethod_UnshareLocation<WithCallbackMethod_LocationAuth<WithCallbackMethod_CreateLocationSecret<WithCallbackMethod_DeleteLocationSecret<WithCallbackMethod_GetRobot<WithCallbackMethod_GetRobotMetadata<WithCallbackMethod_UpdateRobotMetadata<WithCallbackMethod_GetRoverRentalRobots<WithCallbackMethod_GetRobotParts<WithCallbackMethod_GetRobotPart<WithCallbackMethod_GetRobotPartByNameAndLocation<WithCallbackMethod_GetRobotPartLogs<WithCallbackMethod_TailRobotPartLogs<WithCallbackMethod_GetRobotPartHistory<WithCallbackMethod_UpdateRobotPart<WithCallbackMethod_SetConfigProperty<WithCallbackMethod_NewRobotPart<WithCallbackMethod_DeleteRobotPart<WithCallbackMethod_GetRobotPartMetadata<WithCallbackMethod_UpdateRobotPartMetadata<WithCallbackMethod_GetRobotAPIKeys<WithCallbackMethod_MarkPartAsMain<WithCallbackMethod_MarkPartForRestart<WithCallbackMethod_CreateRobotPartSecret<WithCallbackMethod_DeleteRobotPartSecret<WithCallbackMethod_ListRobots<WithCallbackMethod_ListRobotsForLocations<WithCallbackMethod_ListRobotsForOrg<WithCallbackMethod_NewRobot<WithCallbackMethod_UpdateRobot<WithCallbackMethod_DeleteRobot<WithCallbackMethod_AddFavoriteMachine<WithCallbackMethod_RemoveFavoriteMachine<WithCallbackMethod_ListFavoriteMachines<WithCallbackMethod_ListFragments<WithCallbackMethod_GetFragment<WithCallbackMethod_CreateFragment<WithCallbackMethod_UpdateFragment<WithCallbackMethod_DeleteFragment<WithCallbackMethod_ListNestedFragments<WithCallbackMethod_ListMachineFragments<WithCallbackMethod_ListMachineSummaries<WithCallbackMethod_GetFragmentHistory<WithCallbackMethod_GetFragmentUsage<WithCallbackMethod_SetFragmentTag<WithCallbackMethod_DeleteFragmentTag<WithCallbackMethod_AddRole<WithCallbackMethod_RemoveRole<WithCallbackMethod_ChangeRole<WithCallbackMethod_ListAuthorizations<WithCallbackMethod_CheckPermissions<WithCallbackMethod_GetRegistryItem<WithCallbackMethod_CreateRegistryItem<WithCallbackMethod_UpdateRegistryItem<WithCallbackMethod_ListRegistryItems<WithCallbackMethod_DeleteRegistryItem<WithCallbackMethod_RenameRegistryItem<WithCallbackMethod_TransferRegistryItem<WithCallbackMethod_DeprecateRegistryItem<WithCallbackMethod_UndeprecateRegistryItem<WithCallbackMethod_CreateModule<WithCallbackMethod_UpdateModule<WithCallbackMethod_UploadModuleFile<WithCallbackMethod_GetModule<WithCallbackMethod_ListModules<WithCallbackMethod_DeprecateRegistryItemVersion<WithCallbackMethod_UndeprecateRegistryItemVersion<WithCallbackMethod_CreateKey<WithCallbackMethod_DeleteKey<WithCallbackMethod_ListKeys<WithCallbackMethod_RenameKey<WithCallbackMethod_RotateKey<WithCallbackMethod_CreateKeyFromExistingKeyAuthorizations<WithCallbackMethod_GetAppContent<WithCallbackMethod_GetAppBranding<WithCallbackMethod_UploadDevicePushToken<WithCallbackMethod_DeleteDevicePushToken<WithCallbackMethod_GetDevicePushTokens<WithCallbackMethod_SetFirebaseConfig<WithCallbackMethod_GetFirebaseConfig<WithCallbackMethod_DeleteFirebaseConfig<WithCallbackMethod_StreamAssistantTurn<WithCallbackMethod_StopAssistantTurn<WithCallbackMethod_ListAssistantConversations<WithCallbackMethod_GetAssistantConversation<WithCallbackMethod_ListAssistantModels<WithCallbackMethod_SubmitAssistantFeedback<WithCallbackMethod_GetAssistantUsage<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > CallbackService;
   typedef CallbackService ExperimentalCallbackService;
   template <class BaseClass>
   class WithGenericMethod_GetUserIDByEmail : public BaseClass {
@@ -11268,6 +11800,125 @@ class AppService final {
     }
     // disable synchronous version of this method
     ::grpc::Status DeleteFirebaseConfig(::grpc::ServerContext* /*context*/, const ::viam::app::v1::DeleteFirebaseConfigRequest* /*request*/, ::viam::app::v1::DeleteFirebaseConfigResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_StreamAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_StreamAssistantTurn() {
+      ::grpc::Service::MarkMethodGeneric(124);
+    }
+    ~WithGenericMethod_StreamAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StreamAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StreamAssistantTurnRequest* /*request*/, ::grpc::ServerWriter< ::viam::app::v1::StreamAssistantTurnResponse>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_StopAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_StopAssistantTurn() {
+      ::grpc::Service::MarkMethodGeneric(125);
+    }
+    ~WithGenericMethod_StopAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StopAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StopAssistantTurnRequest* /*request*/, ::viam::app::v1::StopAssistantTurnResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_ListAssistantConversations : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_ListAssistantConversations() {
+      ::grpc::Service::MarkMethodGeneric(126);
+    }
+    ~WithGenericMethod_ListAssistantConversations() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantConversations(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantConversationsRequest* /*request*/, ::viam::app::v1::ListAssistantConversationsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_GetAssistantConversation : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_GetAssistantConversation() {
+      ::grpc::Service::MarkMethodGeneric(127);
+    }
+    ~WithGenericMethod_GetAssistantConversation() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantConversation(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantConversationRequest* /*request*/, ::viam::app::v1::GetAssistantConversationResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_ListAssistantModels : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_ListAssistantModels() {
+      ::grpc::Service::MarkMethodGeneric(128);
+    }
+    ~WithGenericMethod_ListAssistantModels() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantModels(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantModelsRequest* /*request*/, ::viam::app::v1::ListAssistantModelsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_SubmitAssistantFeedback : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_SubmitAssistantFeedback() {
+      ::grpc::Service::MarkMethodGeneric(129);
+    }
+    ~WithGenericMethod_SubmitAssistantFeedback() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SubmitAssistantFeedback(::grpc::ServerContext* /*context*/, const ::viam::app::v1::SubmitAssistantFeedbackRequest* /*request*/, ::viam::app::v1::SubmitAssistantFeedbackResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_GetAssistantUsage : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_GetAssistantUsage() {
+      ::grpc::Service::MarkMethodGeneric(130);
+    }
+    ~WithGenericMethod_GetAssistantUsage() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantUsage(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantUsageRequest* /*request*/, ::viam::app::v1::GetAssistantUsageResponse* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -13750,6 +14401,146 @@ class AppService final {
     }
     void RequestDeleteFirebaseConfig(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
       ::grpc::Service::RequestAsyncUnary(123, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_StreamAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_StreamAssistantTurn() {
+      ::grpc::Service::MarkMethodRaw(124);
+    }
+    ~WithRawMethod_StreamAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StreamAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StreamAssistantTurnRequest* /*request*/, ::grpc::ServerWriter< ::viam::app::v1::StreamAssistantTurnResponse>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestStreamAssistantTurn(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(124, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_StopAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_StopAssistantTurn() {
+      ::grpc::Service::MarkMethodRaw(125);
+    }
+    ~WithRawMethod_StopAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StopAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StopAssistantTurnRequest* /*request*/, ::viam::app::v1::StopAssistantTurnResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestStopAssistantTurn(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(125, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_ListAssistantConversations : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_ListAssistantConversations() {
+      ::grpc::Service::MarkMethodRaw(126);
+    }
+    ~WithRawMethod_ListAssistantConversations() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantConversations(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantConversationsRequest* /*request*/, ::viam::app::v1::ListAssistantConversationsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestListAssistantConversations(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(126, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_GetAssistantConversation : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_GetAssistantConversation() {
+      ::grpc::Service::MarkMethodRaw(127);
+    }
+    ~WithRawMethod_GetAssistantConversation() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantConversation(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantConversationRequest* /*request*/, ::viam::app::v1::GetAssistantConversationResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestGetAssistantConversation(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(127, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_ListAssistantModels : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_ListAssistantModels() {
+      ::grpc::Service::MarkMethodRaw(128);
+    }
+    ~WithRawMethod_ListAssistantModels() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantModels(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantModelsRequest* /*request*/, ::viam::app::v1::ListAssistantModelsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestListAssistantModels(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(128, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_SubmitAssistantFeedback : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_SubmitAssistantFeedback() {
+      ::grpc::Service::MarkMethodRaw(129);
+    }
+    ~WithRawMethod_SubmitAssistantFeedback() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SubmitAssistantFeedback(::grpc::ServerContext* /*context*/, const ::viam::app::v1::SubmitAssistantFeedbackRequest* /*request*/, ::viam::app::v1::SubmitAssistantFeedbackResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubmitAssistantFeedback(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(129, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_GetAssistantUsage : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_GetAssistantUsage() {
+      ::grpc::Service::MarkMethodRaw(130);
+    }
+    ~WithRawMethod_GetAssistantUsage() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantUsage(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantUsageRequest* /*request*/, ::viam::app::v1::GetAssistantUsageResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestGetAssistantUsage(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(130, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -16478,6 +17269,160 @@ class AppService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     virtual ::grpc::ServerUnaryReactor* DeleteFirebaseConfig(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_StreamAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_StreamAssistantTurn() {
+      ::grpc::Service::MarkMethodRawCallback(124,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->StreamAssistantTurn(context, request); }));
+    }
+    ~WithRawCallbackMethod_StreamAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StreamAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StreamAssistantTurnRequest* /*request*/, ::grpc::ServerWriter< ::viam::app::v1::StreamAssistantTurnResponse>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* StreamAssistantTurn(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_StopAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_StopAssistantTurn() {
+      ::grpc::Service::MarkMethodRawCallback(125,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->StopAssistantTurn(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_StopAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status StopAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StopAssistantTurnRequest* /*request*/, ::viam::app::v1::StopAssistantTurnResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* StopAssistantTurn(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_ListAssistantConversations : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_ListAssistantConversations() {
+      ::grpc::Service::MarkMethodRawCallback(126,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->ListAssistantConversations(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_ListAssistantConversations() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantConversations(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantConversationsRequest* /*request*/, ::viam::app::v1::ListAssistantConversationsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* ListAssistantConversations(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_GetAssistantConversation : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_GetAssistantConversation() {
+      ::grpc::Service::MarkMethodRawCallback(127,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetAssistantConversation(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_GetAssistantConversation() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantConversation(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantConversationRequest* /*request*/, ::viam::app::v1::GetAssistantConversationResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* GetAssistantConversation(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_ListAssistantModels : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_ListAssistantModels() {
+      ::grpc::Service::MarkMethodRawCallback(128,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->ListAssistantModels(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_ListAssistantModels() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListAssistantModels(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantModelsRequest* /*request*/, ::viam::app::v1::ListAssistantModelsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* ListAssistantModels(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_SubmitAssistantFeedback : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_SubmitAssistantFeedback() {
+      ::grpc::Service::MarkMethodRawCallback(129,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SubmitAssistantFeedback(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_SubmitAssistantFeedback() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SubmitAssistantFeedback(::grpc::ServerContext* /*context*/, const ::viam::app::v1::SubmitAssistantFeedbackRequest* /*request*/, ::viam::app::v1::SubmitAssistantFeedbackResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SubmitAssistantFeedback(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_GetAssistantUsage : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_GetAssistantUsage() {
+      ::grpc::Service::MarkMethodRawCallback(130,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetAssistantUsage(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_GetAssistantUsage() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetAssistantUsage(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantUsageRequest* /*request*/, ::viam::app::v1::GetAssistantUsageResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* GetAssistantUsage(
       ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
@@ -19774,7 +20719,169 @@ class AppService final {
     // replace default version of method with streamed unary
     virtual ::grpc::Status StreamedDeleteFirebaseConfig(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::viam::app::v1::DeleteFirebaseConfigRequest,::viam::app::v1::DeleteFirebaseConfigResponse>* server_unary_streamer) = 0;
   };
-  typedef WithStreamedUnaryMethod_GetUserIDByEmail<WithStreamedUnaryMethod_CreateOrganization<WithStreamedUnaryMethod_ListOrganizations<WithStreamedUnaryMethod_GetOrganizationsWithAccessToLocation<WithStreamedUnaryMethod_ListOrganizationsByUser<WithStreamedUnaryMethod_SearchOrganizations<WithStreamedUnaryMethod_GetOrganization<WithStreamedUnaryMethod_GetOrganizationNamespaceAvailability<WithStreamedUnaryMethod_UpdateOrganization<WithStreamedUnaryMethod_UpdateOrganizationNamespace<WithStreamedUnaryMethod_DeleteOrganization<WithStreamedUnaryMethod_GetOrganizationMetadata<WithStreamedUnaryMethod_UpdateOrganizationMetadata<WithStreamedUnaryMethod_ListOrganizationMembers<WithStreamedUnaryMethod_CreateOrganizationInvite<WithStreamedUnaryMethod_UpdateOrganizationInviteAuthorizations<WithStreamedUnaryMethod_DeleteOrganizationMember<WithStreamedUnaryMethod_DeleteOrganizationInvite<WithStreamedUnaryMethod_ResendOrganizationInvite<WithStreamedUnaryMethod_EnableBillingService<WithStreamedUnaryMethod_DisableBillingService<WithStreamedUnaryMethod_UpdateBillingService<WithStreamedUnaryMethod_GetBillingServiceConfig<WithStreamedUnaryMethod_OrganizationSetSupportEmail<WithStreamedUnaryMethod_OrganizationGetSupportEmail<WithStreamedUnaryMethod_OrganizationSetLogo<WithStreamedUnaryMethod_OrganizationGetLogo<WithStreamedUnaryMethod_EnableAuthService<WithStreamedUnaryMethod_DisableAuthService<WithStreamedUnaryMethod_CreateOAuthApp<WithStreamedUnaryMethod_ReadOAuthApp<WithStreamedUnaryMethod_UpdateOAuthApp<WithStreamedUnaryMethod_DeleteOAuthApp<WithStreamedUnaryMethod_ListOAuthApps<WithStreamedUnaryMethod_CreateOAuthAppUser<WithStreamedUnaryMethod_CreateLocation<WithStreamedUnaryMethod_GetLocation<WithStreamedUnaryMethod_UpdateLocation<WithStreamedUnaryMethod_DeleteLocation<WithStreamedUnaryMethod_GetLocationMetadata<WithStreamedUnaryMethod_UpdateLocationMetadata<WithStreamedUnaryMethod_ListLocations<WithStreamedUnaryMethod_ShareLocation<WithStreamedUnaryMethod_UnshareLocation<WithStreamedUnaryMethod_LocationAuth<WithStreamedUnaryMethod_CreateLocationSecret<WithStreamedUnaryMethod_DeleteLocationSecret<WithStreamedUnaryMethod_GetRobot<WithStreamedUnaryMethod_GetRobotMetadata<WithStreamedUnaryMethod_UpdateRobotMetadata<WithStreamedUnaryMethod_GetRoverRentalRobots<WithStreamedUnaryMethod_GetRobotParts<WithStreamedUnaryMethod_GetRobotPart<WithStreamedUnaryMethod_GetRobotPartByNameAndLocation<WithStreamedUnaryMethod_GetRobotPartLogs<WithStreamedUnaryMethod_GetRobotPartHistory<WithStreamedUnaryMethod_UpdateRobotPart<WithStreamedUnaryMethod_SetConfigProperty<WithStreamedUnaryMethod_NewRobotPart<WithStreamedUnaryMethod_DeleteRobotPart<WithStreamedUnaryMethod_GetRobotPartMetadata<WithStreamedUnaryMethod_UpdateRobotPartMetadata<WithStreamedUnaryMethod_GetRobotAPIKeys<WithStreamedUnaryMethod_MarkPartAsMain<WithStreamedUnaryMethod_MarkPartForRestart<WithStreamedUnaryMethod_CreateRobotPartSecret<WithStreamedUnaryMethod_DeleteRobotPartSecret<WithStreamedUnaryMethod_ListRobots<WithStreamedUnaryMethod_ListRobotsForLocations<WithStreamedUnaryMethod_ListRobotsForOrg<WithStreamedUnaryMethod_NewRobot<WithStreamedUnaryMethod_UpdateRobot<WithStreamedUnaryMethod_DeleteRobot<WithStreamedUnaryMethod_AddFavoriteMachine<WithStreamedUnaryMethod_RemoveFavoriteMachine<WithStreamedUnaryMethod_ListFavoriteMachines<WithStreamedUnaryMethod_ListFragments<WithStreamedUnaryMethod_GetFragment<WithStreamedUnaryMethod_CreateFragment<WithStreamedUnaryMethod_UpdateFragment<WithStreamedUnaryMethod_DeleteFragment<WithStreamedUnaryMethod_ListNestedFragments<WithStreamedUnaryMethod_ListMachineFragments<WithStreamedUnaryMethod_ListMachineSummaries<WithStreamedUnaryMethod_GetFragmentHistory<WithStreamedUnaryMethod_GetFragmentUsage<WithStreamedUnaryMethod_SetFragmentTag<WithStreamedUnaryMethod_DeleteFragmentTag<WithStreamedUnaryMethod_AddRole<WithStreamedUnaryMethod_RemoveRole<WithStreamedUnaryMethod_ChangeRole<WithStreamedUnaryMethod_ListAuthorizations<WithStreamedUnaryMethod_CheckPermissions<WithStreamedUnaryMethod_GetRegistryItem<WithStreamedUnaryMethod_CreateRegistryItem<WithStreamedUnaryMethod_UpdateRegistryItem<WithStreamedUnaryMethod_ListRegistryItems<WithStreamedUnaryMethod_DeleteRegistryItem<WithStreamedUnaryMethod_RenameRegistryItem<WithStreamedUnaryMethod_TransferRegistryItem<WithStreamedUnaryMethod_DeprecateRegistryItem<WithStreamedUnaryMethod_UndeprecateRegistryItem<WithStreamedUnaryMethod_CreateModule<WithStreamedUnaryMethod_UpdateModule<WithStreamedUnaryMethod_GetModule<WithStreamedUnaryMethod_ListModules<WithStreamedUnaryMethod_DeprecateRegistryItemVersion<WithStreamedUnaryMethod_UndeprecateRegistryItemVersion<WithStreamedUnaryMethod_CreateKey<WithStreamedUnaryMethod_DeleteKey<WithStreamedUnaryMethod_ListKeys<WithStreamedUnaryMethod_RenameKey<WithStreamedUnaryMethod_RotateKey<WithStreamedUnaryMethod_CreateKeyFromExistingKeyAuthorizations<WithStreamedUnaryMethod_GetAppContent<WithStreamedUnaryMethod_GetAppBranding<WithStreamedUnaryMethod_UploadDevicePushToken<WithStreamedUnaryMethod_DeleteDevicePushToken<WithStreamedUnaryMethod_GetDevicePushTokens<WithStreamedUnaryMethod_SetFirebaseConfig<WithStreamedUnaryMethod_GetFirebaseConfig<WithStreamedUnaryMethod_DeleteFirebaseConfig<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedUnaryService;
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_StopAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_StopAssistantTurn() {
+      ::grpc::Service::MarkMethodStreamed(125,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::viam::app::v1::StopAssistantTurnRequest, ::viam::app::v1::StopAssistantTurnResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::viam::app::v1::StopAssistantTurnRequest, ::viam::app::v1::StopAssistantTurnResponse>* streamer) {
+                       return this->StreamedStopAssistantTurn(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_StopAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status StopAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StopAssistantTurnRequest* /*request*/, ::viam::app::v1::StopAssistantTurnResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedStopAssistantTurn(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::viam::app::v1::StopAssistantTurnRequest,::viam::app::v1::StopAssistantTurnResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_ListAssistantConversations : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_ListAssistantConversations() {
+      ::grpc::Service::MarkMethodStreamed(126,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::viam::app::v1::ListAssistantConversationsRequest, ::viam::app::v1::ListAssistantConversationsResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::viam::app::v1::ListAssistantConversationsRequest, ::viam::app::v1::ListAssistantConversationsResponse>* streamer) {
+                       return this->StreamedListAssistantConversations(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_ListAssistantConversations() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status ListAssistantConversations(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantConversationsRequest* /*request*/, ::viam::app::v1::ListAssistantConversationsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedListAssistantConversations(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::viam::app::v1::ListAssistantConversationsRequest,::viam::app::v1::ListAssistantConversationsResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_GetAssistantConversation : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_GetAssistantConversation() {
+      ::grpc::Service::MarkMethodStreamed(127,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::viam::app::v1::GetAssistantConversationRequest, ::viam::app::v1::GetAssistantConversationResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::viam::app::v1::GetAssistantConversationRequest, ::viam::app::v1::GetAssistantConversationResponse>* streamer) {
+                       return this->StreamedGetAssistantConversation(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_GetAssistantConversation() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status GetAssistantConversation(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantConversationRequest* /*request*/, ::viam::app::v1::GetAssistantConversationResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedGetAssistantConversation(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::viam::app::v1::GetAssistantConversationRequest,::viam::app::v1::GetAssistantConversationResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_ListAssistantModels : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_ListAssistantModels() {
+      ::grpc::Service::MarkMethodStreamed(128,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::viam::app::v1::ListAssistantModelsRequest, ::viam::app::v1::ListAssistantModelsResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::viam::app::v1::ListAssistantModelsRequest, ::viam::app::v1::ListAssistantModelsResponse>* streamer) {
+                       return this->StreamedListAssistantModels(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_ListAssistantModels() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status ListAssistantModels(::grpc::ServerContext* /*context*/, const ::viam::app::v1::ListAssistantModelsRequest* /*request*/, ::viam::app::v1::ListAssistantModelsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedListAssistantModels(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::viam::app::v1::ListAssistantModelsRequest,::viam::app::v1::ListAssistantModelsResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_SubmitAssistantFeedback : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_SubmitAssistantFeedback() {
+      ::grpc::Service::MarkMethodStreamed(129,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::viam::app::v1::SubmitAssistantFeedbackRequest, ::viam::app::v1::SubmitAssistantFeedbackResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::viam::app::v1::SubmitAssistantFeedbackRequest, ::viam::app::v1::SubmitAssistantFeedbackResponse>* streamer) {
+                       return this->StreamedSubmitAssistantFeedback(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_SubmitAssistantFeedback() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status SubmitAssistantFeedback(::grpc::ServerContext* /*context*/, const ::viam::app::v1::SubmitAssistantFeedbackRequest* /*request*/, ::viam::app::v1::SubmitAssistantFeedbackResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedSubmitAssistantFeedback(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::viam::app::v1::SubmitAssistantFeedbackRequest,::viam::app::v1::SubmitAssistantFeedbackResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_GetAssistantUsage : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_GetAssistantUsage() {
+      ::grpc::Service::MarkMethodStreamed(130,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::viam::app::v1::GetAssistantUsageRequest, ::viam::app::v1::GetAssistantUsageResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::viam::app::v1::GetAssistantUsageRequest, ::viam::app::v1::GetAssistantUsageResponse>* streamer) {
+                       return this->StreamedGetAssistantUsage(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_GetAssistantUsage() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status GetAssistantUsage(::grpc::ServerContext* /*context*/, const ::viam::app::v1::GetAssistantUsageRequest* /*request*/, ::viam::app::v1::GetAssistantUsageResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedGetAssistantUsage(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::viam::app::v1::GetAssistantUsageRequest,::viam::app::v1::GetAssistantUsageResponse>* server_unary_streamer) = 0;
+  };
+  typedef WithStreamedUnaryMethod_GetUserIDByEmail<WithStreamedUnaryMethod_CreateOrganization<WithStreamedUnaryMethod_ListOrganizations<WithStreamedUnaryMethod_GetOrganizationsWithAccessToLocation<WithStreamedUnaryMethod_ListOrganizationsByUser<WithStreamedUnaryMethod_SearchOrganizations<WithStreamedUnaryMethod_GetOrganization<WithStreamedUnaryMethod_GetOrganizationNamespaceAvailability<WithStreamedUnaryMethod_UpdateOrganization<WithStreamedUnaryMethod_UpdateOrganizationNamespace<WithStreamedUnaryMethod_DeleteOrganization<WithStreamedUnaryMethod_GetOrganizationMetadata<WithStreamedUnaryMethod_UpdateOrganizationMetadata<WithStreamedUnaryMethod_ListOrganizationMembers<WithStreamedUnaryMethod_CreateOrganizationInvite<WithStreamedUnaryMethod_UpdateOrganizationInviteAuthorizations<WithStreamedUnaryMethod_DeleteOrganizationMember<WithStreamedUnaryMethod_DeleteOrganizationInvite<WithStreamedUnaryMethod_ResendOrganizationInvite<WithStreamedUnaryMethod_EnableBillingService<WithStreamedUnaryMethod_DisableBillingService<WithStreamedUnaryMethod_UpdateBillingService<WithStreamedUnaryMethod_GetBillingServiceConfig<WithStreamedUnaryMethod_OrganizationSetSupportEmail<WithStreamedUnaryMethod_OrganizationGetSupportEmail<WithStreamedUnaryMethod_OrganizationSetLogo<WithStreamedUnaryMethod_OrganizationGetLogo<WithStreamedUnaryMethod_EnableAuthService<WithStreamedUnaryMethod_DisableAuthService<WithStreamedUnaryMethod_CreateOAuthApp<WithStreamedUnaryMethod_ReadOAuthApp<WithStreamedUnaryMethod_UpdateOAuthApp<WithStreamedUnaryMethod_DeleteOAuthApp<WithStreamedUnaryMethod_ListOAuthApps<WithStreamedUnaryMethod_CreateOAuthAppUser<WithStreamedUnaryMethod_CreateLocation<WithStreamedUnaryMethod_GetLocation<WithStreamedUnaryMethod_UpdateLocation<WithStreamedUnaryMethod_DeleteLocation<WithStreamedUnaryMethod_GetLocationMetadata<WithStreamedUnaryMethod_UpdateLocationMetadata<WithStreamedUnaryMethod_ListLocations<WithStreamedUnaryMethod_ShareLocation<WithStreamedUnaryMethod_UnshareLocation<WithStreamedUnaryMethod_LocationAuth<WithStreamedUnaryMethod_CreateLocationSecret<WithStreamedUnaryMethod_DeleteLocationSecret<WithStreamedUnaryMethod_GetRobot<WithStreamedUnaryMethod_GetRobotMetadata<WithStreamedUnaryMethod_UpdateRobotMetadata<WithStreamedUnaryMethod_GetRoverRentalRobots<WithStreamedUnaryMethod_GetRobotParts<WithStreamedUnaryMethod_GetRobotPart<WithStreamedUnaryMethod_GetRobotPartByNameAndLocation<WithStreamedUnaryMethod_GetRobotPartLogs<WithStreamedUnaryMethod_GetRobotPartHistory<WithStreamedUnaryMethod_UpdateRobotPart<WithStreamedUnaryMethod_SetConfigProperty<WithStreamedUnaryMethod_NewRobotPart<WithStreamedUnaryMethod_DeleteRobotPart<WithStreamedUnaryMethod_GetRobotPartMetadata<WithStreamedUnaryMethod_UpdateRobotPartMetadata<WithStreamedUnaryMethod_GetRobotAPIKeys<WithStreamedUnaryMethod_MarkPartAsMain<WithStreamedUnaryMethod_MarkPartForRestart<WithStreamedUnaryMethod_CreateRobotPartSecret<WithStreamedUnaryMethod_DeleteRobotPartSecret<WithStreamedUnaryMethod_ListRobots<WithStreamedUnaryMethod_ListRobotsForLocations<WithStreamedUnaryMethod_ListRobotsForOrg<WithStreamedUnaryMethod_NewRobot<WithStreamedUnaryMethod_UpdateRobot<WithStreamedUnaryMethod_DeleteRobot<WithStreamedUnaryMethod_AddFavoriteMachine<WithStreamedUnaryMethod_RemoveFavoriteMachine<WithStreamedUnaryMethod_ListFavoriteMachines<WithStreamedUnaryMethod_ListFragments<WithStreamedUnaryMethod_GetFragment<WithStreamedUnaryMethod_CreateFragment<WithStreamedUnaryMethod_UpdateFragment<WithStreamedUnaryMethod_DeleteFragment<WithStreamedUnaryMethod_ListNestedFragments<WithStreamedUnaryMethod_ListMachineFragments<WithStreamedUnaryMethod_ListMachineSummaries<WithStreamedUnaryMethod_GetFragmentHistory<WithStreamedUnaryMethod_GetFragmentUsage<WithStreamedUnaryMethod_SetFragmentTag<WithStreamedUnaryMethod_DeleteFragmentTag<WithStreamedUnaryMethod_AddRole<WithStreamedUnaryMethod_RemoveRole<WithStreamedUnaryMethod_ChangeRole<WithStreamedUnaryMethod_ListAuthorizations<WithStreamedUnaryMethod_CheckPermissions<WithStreamedUnaryMethod_GetRegistryItem<WithStreamedUnaryMethod_CreateRegistryItem<WithStreamedUnaryMethod_UpdateRegistryItem<WithStreamedUnaryMethod_ListRegistryItems<WithStreamedUnaryMethod_DeleteRegistryItem<WithStreamedUnaryMethod_RenameRegistryItem<WithStreamedUnaryMethod_TransferRegistryItem<WithStreamedUnaryMethod_DeprecateRegistryItem<WithStreamedUnaryMethod_UndeprecateRegistryItem<WithStreamedUnaryMethod_CreateModule<WithStreamedUnaryMethod_UpdateModule<WithStreamedUnaryMethod_GetModule<WithStreamedUnaryMethod_ListModules<WithStreamedUnaryMethod_DeprecateRegistryItemVersion<WithStreamedUnaryMethod_UndeprecateRegistryItemVersion<WithStreamedUnaryMethod_CreateKey<WithStreamedUnaryMethod_DeleteKey<WithStreamedUnaryMethod_ListKeys<WithStreamedUnaryMethod_RenameKey<WithStreamedUnaryMethod_RotateKey<WithStreamedUnaryMethod_CreateKeyFromExistingKeyAuthorizations<WithStreamedUnaryMethod_GetAppContent<WithStreamedUnaryMethod_GetAppBranding<WithStreamedUnaryMethod_UploadDevicePushToken<WithStreamedUnaryMethod_DeleteDevicePushToken<WithStreamedUnaryMethod_GetDevicePushTokens<WithStreamedUnaryMethod_SetFirebaseConfig<WithStreamedUnaryMethod_GetFirebaseConfig<WithStreamedUnaryMethod_DeleteFirebaseConfig<WithStreamedUnaryMethod_StopAssistantTurn<WithStreamedUnaryMethod_ListAssistantConversations<WithStreamedUnaryMethod_GetAssistantConversation<WithStreamedUnaryMethod_ListAssistantModels<WithStreamedUnaryMethod_SubmitAssistantFeedback<WithStreamedUnaryMethod_GetAssistantUsage<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedUnaryService;
   template <class BaseClass>
   class WithSplitStreamingMethod_TailRobotPartLogs : public BaseClass {
    private:
@@ -19802,8 +20909,35 @@ class AppService final {
     // replace default version of method with split streamed
     virtual ::grpc::Status StreamedTailRobotPartLogs(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::viam::app::v1::TailRobotPartLogsRequest,::viam::app::v1::TailRobotPartLogsResponse>* server_split_streamer) = 0;
   };
-  typedef WithSplitStreamingMethod_TailRobotPartLogs<Service > SplitStreamedService;
-  typedef WithStreamedUnaryMethod_GetUserIDByEmail<WithStreamedUnaryMethod_CreateOrganization<WithStreamedUnaryMethod_ListOrganizations<WithStreamedUnaryMethod_GetOrganizationsWithAccessToLocation<WithStreamedUnaryMethod_ListOrganizationsByUser<WithStreamedUnaryMethod_SearchOrganizations<WithStreamedUnaryMethod_GetOrganization<WithStreamedUnaryMethod_GetOrganizationNamespaceAvailability<WithStreamedUnaryMethod_UpdateOrganization<WithStreamedUnaryMethod_UpdateOrganizationNamespace<WithStreamedUnaryMethod_DeleteOrganization<WithStreamedUnaryMethod_GetOrganizationMetadata<WithStreamedUnaryMethod_UpdateOrganizationMetadata<WithStreamedUnaryMethod_ListOrganizationMembers<WithStreamedUnaryMethod_CreateOrganizationInvite<WithStreamedUnaryMethod_UpdateOrganizationInviteAuthorizations<WithStreamedUnaryMethod_DeleteOrganizationMember<WithStreamedUnaryMethod_DeleteOrganizationInvite<WithStreamedUnaryMethod_ResendOrganizationInvite<WithStreamedUnaryMethod_EnableBillingService<WithStreamedUnaryMethod_DisableBillingService<WithStreamedUnaryMethod_UpdateBillingService<WithStreamedUnaryMethod_GetBillingServiceConfig<WithStreamedUnaryMethod_OrganizationSetSupportEmail<WithStreamedUnaryMethod_OrganizationGetSupportEmail<WithStreamedUnaryMethod_OrganizationSetLogo<WithStreamedUnaryMethod_OrganizationGetLogo<WithStreamedUnaryMethod_EnableAuthService<WithStreamedUnaryMethod_DisableAuthService<WithStreamedUnaryMethod_CreateOAuthApp<WithStreamedUnaryMethod_ReadOAuthApp<WithStreamedUnaryMethod_UpdateOAuthApp<WithStreamedUnaryMethod_DeleteOAuthApp<WithStreamedUnaryMethod_ListOAuthApps<WithStreamedUnaryMethod_CreateOAuthAppUser<WithStreamedUnaryMethod_CreateLocation<WithStreamedUnaryMethod_GetLocation<WithStreamedUnaryMethod_UpdateLocation<WithStreamedUnaryMethod_DeleteLocation<WithStreamedUnaryMethod_GetLocationMetadata<WithStreamedUnaryMethod_UpdateLocationMetadata<WithStreamedUnaryMethod_ListLocations<WithStreamedUnaryMethod_ShareLocation<WithStreamedUnaryMethod_UnshareLocation<WithStreamedUnaryMethod_LocationAuth<WithStreamedUnaryMethod_CreateLocationSecret<WithStreamedUnaryMethod_DeleteLocationSecret<WithStreamedUnaryMethod_GetRobot<WithStreamedUnaryMethod_GetRobotMetadata<WithStreamedUnaryMethod_UpdateRobotMetadata<WithStreamedUnaryMethod_GetRoverRentalRobots<WithStreamedUnaryMethod_GetRobotParts<WithStreamedUnaryMethod_GetRobotPart<WithStreamedUnaryMethod_GetRobotPartByNameAndLocation<WithStreamedUnaryMethod_GetRobotPartLogs<WithSplitStreamingMethod_TailRobotPartLogs<WithStreamedUnaryMethod_GetRobotPartHistory<WithStreamedUnaryMethod_UpdateRobotPart<WithStreamedUnaryMethod_SetConfigProperty<WithStreamedUnaryMethod_NewRobotPart<WithStreamedUnaryMethod_DeleteRobotPart<WithStreamedUnaryMethod_GetRobotPartMetadata<WithStreamedUnaryMethod_UpdateRobotPartMetadata<WithStreamedUnaryMethod_GetRobotAPIKeys<WithStreamedUnaryMethod_MarkPartAsMain<WithStreamedUnaryMethod_MarkPartForRestart<WithStreamedUnaryMethod_CreateRobotPartSecret<WithStreamedUnaryMethod_DeleteRobotPartSecret<WithStreamedUnaryMethod_ListRobots<WithStreamedUnaryMethod_ListRobotsForLocations<WithStreamedUnaryMethod_ListRobotsForOrg<WithStreamedUnaryMethod_NewRobot<WithStreamedUnaryMethod_UpdateRobot<WithStreamedUnaryMethod_DeleteRobot<WithStreamedUnaryMethod_AddFavoriteMachine<WithStreamedUnaryMethod_RemoveFavoriteMachine<WithStreamedUnaryMethod_ListFavoriteMachines<WithStreamedUnaryMethod_ListFragments<WithStreamedUnaryMethod_GetFragment<WithStreamedUnaryMethod_CreateFragment<WithStreamedUnaryMethod_UpdateFragment<WithStreamedUnaryMethod_DeleteFragment<WithStreamedUnaryMethod_ListNestedFragments<WithStreamedUnaryMethod_ListMachineFragments<WithStreamedUnaryMethod_ListMachineSummaries<WithStreamedUnaryMethod_GetFragmentHistory<WithStreamedUnaryMethod_GetFragmentUsage<WithStreamedUnaryMethod_SetFragmentTag<WithStreamedUnaryMethod_DeleteFragmentTag<WithStreamedUnaryMethod_AddRole<WithStreamedUnaryMethod_RemoveRole<WithStreamedUnaryMethod_ChangeRole<WithStreamedUnaryMethod_ListAuthorizations<WithStreamedUnaryMethod_CheckPermissions<WithStreamedUnaryMethod_GetRegistryItem<WithStreamedUnaryMethod_CreateRegistryItem<WithStreamedUnaryMethod_UpdateRegistryItem<WithStreamedUnaryMethod_ListRegistryItems<WithStreamedUnaryMethod_DeleteRegistryItem<WithStreamedUnaryMethod_RenameRegistryItem<WithStreamedUnaryMethod_TransferRegistryItem<WithStreamedUnaryMethod_DeprecateRegistryItem<WithStreamedUnaryMethod_UndeprecateRegistryItem<WithStreamedUnaryMethod_CreateModule<WithStreamedUnaryMethod_UpdateModule<WithStreamedUnaryMethod_GetModule<WithStreamedUnaryMethod_ListModules<WithStreamedUnaryMethod_DeprecateRegistryItemVersion<WithStreamedUnaryMethod_UndeprecateRegistryItemVersion<WithStreamedUnaryMethod_CreateKey<WithStreamedUnaryMethod_DeleteKey<WithStreamedUnaryMethod_ListKeys<WithStreamedUnaryMethod_RenameKey<WithStreamedUnaryMethod_RotateKey<WithStreamedUnaryMethod_CreateKeyFromExistingKeyAuthorizations<WithStreamedUnaryMethod_GetAppContent<WithStreamedUnaryMethod_GetAppBranding<WithStreamedUnaryMethod_UploadDevicePushToken<WithStreamedUnaryMethod_DeleteDevicePushToken<WithStreamedUnaryMethod_GetDevicePushTokens<WithStreamedUnaryMethod_SetFirebaseConfig<WithStreamedUnaryMethod_GetFirebaseConfig<WithStreamedUnaryMethod_DeleteFirebaseConfig<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedService;
+  template <class BaseClass>
+  class WithSplitStreamingMethod_StreamAssistantTurn : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithSplitStreamingMethod_StreamAssistantTurn() {
+      ::grpc::Service::MarkMethodStreamed(124,
+        new ::grpc::internal::SplitServerStreamingHandler<
+          ::viam::app::v1::StreamAssistantTurnRequest, ::viam::app::v1::StreamAssistantTurnResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerSplitStreamer<
+                     ::viam::app::v1::StreamAssistantTurnRequest, ::viam::app::v1::StreamAssistantTurnResponse>* streamer) {
+                       return this->StreamedStreamAssistantTurn(context,
+                         streamer);
+                  }));
+    }
+    ~WithSplitStreamingMethod_StreamAssistantTurn() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status StreamAssistantTurn(::grpc::ServerContext* /*context*/, const ::viam::app::v1::StreamAssistantTurnRequest* /*request*/, ::grpc::ServerWriter< ::viam::app::v1::StreamAssistantTurnResponse>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with split streamed
+    virtual ::grpc::Status StreamedStreamAssistantTurn(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::viam::app::v1::StreamAssistantTurnRequest,::viam::app::v1::StreamAssistantTurnResponse>* server_split_streamer) = 0;
+  };
+  typedef WithSplitStreamingMethod_TailRobotPartLogs<WithSplitStreamingMethod_StreamAssistantTurn<Service > > SplitStreamedService;
+  typedef WithStreamedUnaryMethod_GetUserIDByEmail<WithStreamedUnaryMethod_CreateOrganization<WithStreamedUnaryMethod_ListOrganizations<WithStreamedUnaryMethod_GetOrganizationsWithAccessToLocation<WithStreamedUnaryMethod_ListOrganizationsByUser<WithStreamedUnaryMethod_SearchOrganizations<WithStreamedUnaryMethod_GetOrganization<WithStreamedUnaryMethod_GetOrganizationNamespaceAvailability<WithStreamedUnaryMethod_UpdateOrganization<WithStreamedUnaryMethod_UpdateOrganizationNamespace<WithStreamedUnaryMethod_DeleteOrganization<WithStreamedUnaryMethod_GetOrganizationMetadata<WithStreamedUnaryMethod_UpdateOrganizationMetadata<WithStreamedUnaryMethod_ListOrganizationMembers<WithStreamedUnaryMethod_CreateOrganizationInvite<WithStreamedUnaryMethod_UpdateOrganizationInviteAuthorizations<WithStreamedUnaryMethod_DeleteOrganizationMember<WithStreamedUnaryMethod_DeleteOrganizationInvite<WithStreamedUnaryMethod_ResendOrganizationInvite<WithStreamedUnaryMethod_EnableBillingService<WithStreamedUnaryMethod_DisableBillingService<WithStreamedUnaryMethod_UpdateBillingService<WithStreamedUnaryMethod_GetBillingServiceConfig<WithStreamedUnaryMethod_OrganizationSetSupportEmail<WithStreamedUnaryMethod_OrganizationGetSupportEmail<WithStreamedUnaryMethod_OrganizationSetLogo<WithStreamedUnaryMethod_OrganizationGetLogo<WithStreamedUnaryMethod_EnableAuthService<WithStreamedUnaryMethod_DisableAuthService<WithStreamedUnaryMethod_CreateOAuthApp<WithStreamedUnaryMethod_ReadOAuthApp<WithStreamedUnaryMethod_UpdateOAuthApp<WithStreamedUnaryMethod_DeleteOAuthApp<WithStreamedUnaryMethod_ListOAuthApps<WithStreamedUnaryMethod_CreateOAuthAppUser<WithStreamedUnaryMethod_CreateLocation<WithStreamedUnaryMethod_GetLocation<WithStreamedUnaryMethod_UpdateLocation<WithStreamedUnaryMethod_DeleteLocation<WithStreamedUnaryMethod_GetLocationMetadata<WithStreamedUnaryMethod_UpdateLocationMetadata<WithStreamedUnaryMethod_ListLocations<WithStreamedUnaryMethod_ShareLocation<WithStreamedUnaryMethod_UnshareLocation<WithStreamedUnaryMethod_LocationAuth<WithStreamedUnaryMethod_CreateLocationSecret<WithStreamedUnaryMethod_DeleteLocationSecret<WithStreamedUnaryMethod_GetRobot<WithStreamedUnaryMethod_GetRobotMetadata<WithStreamedUnaryMethod_UpdateRobotMetadata<WithStreamedUnaryMethod_GetRoverRentalRobots<WithStreamedUnaryMethod_GetRobotParts<WithStreamedUnaryMethod_GetRobotPart<WithStreamedUnaryMethod_GetRobotPartByNameAndLocation<WithStreamedUnaryMethod_GetRobotPartLogs<WithSplitStreamingMethod_TailRobotPartLogs<WithStreamedUnaryMethod_GetRobotPartHistory<WithStreamedUnaryMethod_UpdateRobotPart<WithStreamedUnaryMethod_SetConfigProperty<WithStreamedUnaryMethod_NewRobotPart<WithStreamedUnaryMethod_DeleteRobotPart<WithStreamedUnaryMethod_GetRobotPartMetadata<WithStreamedUnaryMethod_UpdateRobotPartMetadata<WithStreamedUnaryMethod_GetRobotAPIKeys<WithStreamedUnaryMethod_MarkPartAsMain<WithStreamedUnaryMethod_MarkPartForRestart<WithStreamedUnaryMethod_CreateRobotPartSecret<WithStreamedUnaryMethod_DeleteRobotPartSecret<WithStreamedUnaryMethod_ListRobots<WithStreamedUnaryMethod_ListRobotsForLocations<WithStreamedUnaryMethod_ListRobotsForOrg<WithStreamedUnaryMethod_NewRobot<WithStreamedUnaryMethod_UpdateRobot<WithStreamedUnaryMethod_DeleteRobot<WithStreamedUnaryMethod_AddFavoriteMachine<WithStreamedUnaryMethod_RemoveFavoriteMachine<WithStreamedUnaryMethod_ListFavoriteMachines<WithStreamedUnaryMethod_ListFragments<WithStreamedUnaryMethod_GetFragment<WithStreamedUnaryMethod_CreateFragment<WithStreamedUnaryMethod_UpdateFragment<WithStreamedUnaryMethod_DeleteFragment<WithStreamedUnaryMethod_ListNestedFragments<WithStreamedUnaryMethod_ListMachineFragments<WithStreamedUnaryMethod_ListMachineSummaries<WithStreamedUnaryMethod_GetFragmentHistory<WithStreamedUnaryMethod_GetFragmentUsage<WithStreamedUnaryMethod_SetFragmentTag<WithStreamedUnaryMethod_DeleteFragmentTag<WithStreamedUnaryMethod_AddRole<WithStreamedUnaryMethod_RemoveRole<WithStreamedUnaryMethod_ChangeRole<WithStreamedUnaryMethod_ListAuthorizations<WithStreamedUnaryMethod_CheckPermissions<WithStreamedUnaryMethod_GetRegistryItem<WithStreamedUnaryMethod_CreateRegistryItem<WithStreamedUnaryMethod_UpdateRegistryItem<WithStreamedUnaryMethod_ListRegistryItems<WithStreamedUnaryMethod_DeleteRegistryItem<WithStreamedUnaryMethod_RenameRegistryItem<WithStreamedUnaryMethod_TransferRegistryItem<WithStreamedUnaryMethod_DeprecateRegistryItem<WithStreamedUnaryMethod_UndeprecateRegistryItem<WithStreamedUnaryMethod_CreateModule<WithStreamedUnaryMethod_UpdateModule<WithStreamedUnaryMethod_GetModule<WithStreamedUnaryMethod_ListModules<WithStreamedUnaryMethod_DeprecateRegistryItemVersion<WithStreamedUnaryMethod_UndeprecateRegistryItemVersion<WithStreamedUnaryMethod_CreateKey<WithStreamedUnaryMethod_DeleteKey<WithStreamedUnaryMethod_ListKeys<WithStreamedUnaryMethod_RenameKey<WithStreamedUnaryMethod_RotateKey<WithStreamedUnaryMethod_CreateKeyFromExistingKeyAuthorizations<WithStreamedUnaryMethod_GetAppContent<WithStreamedUnaryMethod_GetAppBranding<WithStreamedUnaryMethod_UploadDevicePushToken<WithStreamedUnaryMethod_DeleteDevicePushToken<WithStreamedUnaryMethod_GetDevicePushTokens<WithStreamedUnaryMethod_SetFirebaseConfig<WithStreamedUnaryMethod_GetFirebaseConfig<WithStreamedUnaryMethod_DeleteFirebaseConfig<WithSplitStreamingMethod_StreamAssistantTurn<WithStreamedUnaryMethod_StopAssistantTurn<WithStreamedUnaryMethod_ListAssistantConversations<WithStreamedUnaryMethod_GetAssistantConversation<WithStreamedUnaryMethod_ListAssistantModels<WithStreamedUnaryMethod_SubmitAssistantFeedback<WithStreamedUnaryMethod_GetAssistantUsage<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedService;
 };
 // Users
 
