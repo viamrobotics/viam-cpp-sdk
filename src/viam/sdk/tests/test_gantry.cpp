@@ -3,8 +3,10 @@
 #include <boost/test/included/unit_test.hpp>
 
 #include <grpcpp/client_context.h>
+#include <grpcpp/support/status.h>
 #include <viam/api/component/gantry/v1/gantry.grpc.pb.h>
 
+#include <viam/sdk/common/exception.hpp>
 #include <viam/sdk/components/gantry.hpp>
 #include <viam/sdk/tests/mocks/mock_gantry.hpp>
 #include <viam/sdk/tests/test_utils.hpp>
@@ -121,12 +123,15 @@ BOOST_AUTO_TEST_CASE(test_get_geometries) {
 BOOST_AUTO_TEST_CASE(test_get_kinematic_model) {
     std::shared_ptr<MockGantry> mock = MockGantry::get_mock_gantry();
     client_to_mock_pipeline<Gantry>(mock, [&](Gantry& client) {
-        BOOST_CHECK(client.get_kinematic_model() == fake_kinematic_model());
+        // the server names the model for the resource, whatever name it came with
+        KinematicModel expected = fake_kinematic_model();
+        expected.set_name(mock->name());
+        BOOST_CHECK(client.get_kinematic_model() == expected);
         BOOST_CHECK(!mock->peek_kinematics_options.include_collision_meshes);
 
         kinematics_options options;
         options.include_collision_meshes = true;
-        BOOST_CHECK(client.get_kinematic_model(options) == fake_kinematic_model());
+        BOOST_CHECK(client.get_kinematic_model(options) == expected);
         BOOST_CHECK(mock->peek_kinematics_options.include_collision_meshes);
         BOOST_CHECK(!mock->peek_kinematics_options.include_visual_meshes);
     });
@@ -134,6 +139,46 @@ BOOST_AUTO_TEST_CASE(test_get_kinematic_model) {
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+// An implementation that has not moved to the typed model throws not supported from
+// get_kinematic_model. The raw file it still serves has to reach the client anyway.
+BOOST_AUTO_TEST_CASE(test_get_kinematics_without_a_model) {
+    struct RawFileOnlyGantry : MockGantry {
+        using MockGantry::MockGantry;
+        KinematicModel get_kinematic_model(const kinematics_options&, const ProtoStruct&) override {
+            throw Exception(ErrorCondition::k_not_supported, "no typed model yet");
+        }
+    };
+    auto mock = std::make_shared<RawFileOnlyGantry>("mock_gantry");
+    client_to_mock_pipeline<Gantry>(mock, [](Gantry& client) {
+        BOOST_CHECK(client.get_kinematics() == fake_kinematics());
+        BOOST_CHECK_EXCEPTION(client.get_kinematic_model(), Exception, [](const Exception& xcp) {
+            return xcp.condition() == ErrorCondition::k_not_supported;
+        });
+    });
+}
+
+// with neither the typed model nor the raw file to serve, the rpc comes back unimplemented
+BOOST_AUTO_TEST_CASE(test_get_kinematics_with_nothing_to_serve) {
+    struct NoKinematicsGantry : MockGantry {
+        using MockGantry::MockGantry;
+        KinematicModel get_kinematic_model(const kinematics_options&, const ProtoStruct&) override {
+            throw Exception(ErrorCondition::k_not_supported, "no typed model yet");
+        }
+        KinematicsData get_kinematics(const ProtoStruct& extra) override {
+            return Gantry::get_kinematics(extra);
+        }
+    };
+    auto mock = std::make_shared<NoKinematicsGantry>("mock_gantry");
+    client_to_mock_pipeline<Gantry>(mock, [](Gantry& client) {
+        try {
+            client.get_kinematic_model();
+            BOOST_FAIL("expected get_kinematic_model to throw");
+        } catch (const GRPCException& xcp) {
+            BOOST_CHECK_EQUAL(xcp.status()->error_code(), ::grpc::StatusCode::UNIMPLEMENTED);
+        }
+    });
+}
+
 BOOST_AUTO_TEST_CASE(test_get_kinematics) {
     std::shared_ptr<MockGantry> mock = MockGantry::get_mock_gantry();
     client_to_mock_pipeline<Gantry>(mock, [](Gantry& client) {

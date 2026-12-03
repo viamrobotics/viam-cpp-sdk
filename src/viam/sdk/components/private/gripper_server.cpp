@@ -1,5 +1,8 @@
 #include <viam/sdk/components/private/gripper_server.hpp>
 
+#include <viam/sdk/common/exception.hpp>
+#include <viam/sdk/common/kinematics.hpp>
+#include <viam/sdk/common/private/kinematics_response.hpp>
 #include <viam/sdk/common/private/service_helper.hpp>
 
 namespace viam {
@@ -74,6 +77,16 @@ GripperServer::GripperServer(std::shared_ptr<ResourceManager> manager)
         for (const auto& geometry : geometries) {
             *response->mutable_geometries()->Add() = to_proto(geometry);
         }
+    });
+}
+
+::grpc::Status GripperServer::GetKinematics(
+    ::grpc::ServerContext* context,
+    const ::viam::common::v1::GetKinematicsRequest* request,
+    ::viam::common::v1::GetKinematicsResponse* response) noexcept {
+    return make_service_helper<Gripper>(
+        "GripperServer::GetKinematics", this, context, request)([&](auto& helper, auto& gripper) {
+        return impl::serve_kinematics(helper, gripper, *request, response);
     });
 }
 
