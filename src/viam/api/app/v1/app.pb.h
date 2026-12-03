@@ -37,6 +37,7 @@
 #include <google/protobuf/unknown_field_set.h>
 #include "app/mltraining/v1/ml_training.pb.h"
 #include "app/packages/v1/packages.pb.h"
+#include "app/v1/assistant.pb.h"
 #include "common/v1/common.pb.h"
 #include <google/protobuf/struct.pb.h>
 #include <google/protobuf/timestamp.pb.h>
