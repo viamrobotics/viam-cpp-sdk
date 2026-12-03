@@ -148,6 +148,13 @@ static const char* AppService_method_names[] = {
   "/viam.app.v1.AppService/SetFirebaseConfig",
   "/viam.app.v1.AppService/GetFirebaseConfig",
   "/viam.app.v1.AppService/DeleteFirebaseConfig",
+  "/viam.app.v1.AppService/StreamAssistantTurn",
+  "/viam.app.v1.AppService/StopAssistantTurn",
+  "/viam.app.v1.AppService/ListAssistantConversations",
+  "/viam.app.v1.AppService/GetAssistantConversation",
+  "/viam.app.v1.AppService/ListAssistantModels",
+  "/viam.app.v1.AppService/SubmitAssistantFeedback",
+  "/viam.app.v1.AppService/GetAssistantUsage",
 };
 
 std::unique_ptr< AppService::Stub> AppService::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
@@ -281,6 +288,13 @@ AppService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel
   , rpcmethod_SetFirebaseConfig_(AppService_method_names[121], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_GetFirebaseConfig_(AppService_method_names[122], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_DeleteFirebaseConfig_(AppService_method_names[123], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_StreamAssistantTurn_(AppService_method_names[124], options.suffix_for_stats(),::grpc::internal::RpcMethod::SERVER_STREAMING, channel)
+  , rpcmethod_StopAssistantTurn_(AppService_method_names[125], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_ListAssistantConversations_(AppService_method_names[126], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetAssistantConversation_(AppService_method_names[127], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_ListAssistantModels_(AppService_method_names[128], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SubmitAssistantFeedback_(AppService_method_names[129], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetAssistantUsage_(AppService_method_names[130], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
 
 ::grpc::Status AppService::Stub::GetUserIDByEmail(::grpc::ClientContext* context, const ::viam::app::v1::GetUserIDByEmailRequest& request, ::viam::app::v1::GetUserIDByEmailResponse* response) {
@@ -3121,6 +3135,160 @@ void AppService::Stub::async::DeleteFirebaseConfig(::grpc::ClientContext* contex
   return result;
 }
 
+::grpc::ClientReader< ::viam::app::v1::StreamAssistantTurnResponse>* AppService::Stub::StreamAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request) {
+  return ::grpc::internal::ClientReaderFactory< ::viam::app::v1::StreamAssistantTurnResponse>::Create(channel_.get(), rpcmethod_StreamAssistantTurn_, context, request);
+}
+
+void AppService::Stub::async::StreamAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest* request, ::grpc::ClientReadReactor< ::viam::app::v1::StreamAssistantTurnResponse>* reactor) {
+  ::grpc::internal::ClientCallbackReaderFactory< ::viam::app::v1::StreamAssistantTurnResponse>::Create(stub_->channel_.get(), stub_->rpcmethod_StreamAssistantTurn_, context, request, reactor);
+}
+
+::grpc::ClientAsyncReader< ::viam::app::v1::StreamAssistantTurnResponse>* AppService::Stub::AsyncStreamAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq, void* tag) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::viam::app::v1::StreamAssistantTurnResponse>::Create(channel_.get(), cq, rpcmethod_StreamAssistantTurn_, context, request, true, tag);
+}
+
+::grpc::ClientAsyncReader< ::viam::app::v1::StreamAssistantTurnResponse>* AppService::Stub::PrepareAsyncStreamAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StreamAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::viam::app::v1::StreamAssistantTurnResponse>::Create(channel_.get(), cq, rpcmethod_StreamAssistantTurn_, context, request, false, nullptr);
+}
+
+::grpc::Status AppService::Stub::StopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::viam::app::v1::StopAssistantTurnResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::viam::app::v1::StopAssistantTurnRequest, ::viam::app::v1::StopAssistantTurnResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_StopAssistantTurn_, context, request, response);
+}
+
+void AppService::Stub::async::StopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest* request, ::viam::app::v1::StopAssistantTurnResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::viam::app::v1::StopAssistantTurnRequest, ::viam::app::v1::StopAssistantTurnResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_StopAssistantTurn_, context, request, response, std::move(f));
+}
+
+void AppService::Stub::async::StopAssistantTurn(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest* request, ::viam::app::v1::StopAssistantTurnResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_StopAssistantTurn_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::StopAssistantTurnResponse>* AppService::Stub::PrepareAsyncStopAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::viam::app::v1::StopAssistantTurnResponse, ::viam::app::v1::StopAssistantTurnRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_StopAssistantTurn_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::StopAssistantTurnResponse>* AppService::Stub::AsyncStopAssistantTurnRaw(::grpc::ClientContext* context, const ::viam::app::v1::StopAssistantTurnRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncStopAssistantTurnRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status AppService::Stub::ListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::viam::app::v1::ListAssistantConversationsResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::viam::app::v1::ListAssistantConversationsRequest, ::viam::app::v1::ListAssistantConversationsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_ListAssistantConversations_, context, request, response);
+}
+
+void AppService::Stub::async::ListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest* request, ::viam::app::v1::ListAssistantConversationsResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::viam::app::v1::ListAssistantConversationsRequest, ::viam::app::v1::ListAssistantConversationsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_ListAssistantConversations_, context, request, response, std::move(f));
+}
+
+void AppService::Stub::async::ListAssistantConversations(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest* request, ::viam::app::v1::ListAssistantConversationsResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_ListAssistantConversations_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantConversationsResponse>* AppService::Stub::PrepareAsyncListAssistantConversationsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::viam::app::v1::ListAssistantConversationsResponse, ::viam::app::v1::ListAssistantConversationsRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_ListAssistantConversations_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantConversationsResponse>* AppService::Stub::AsyncListAssistantConversationsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantConversationsRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncListAssistantConversationsRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status AppService::Stub::GetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::viam::app::v1::GetAssistantConversationResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::viam::app::v1::GetAssistantConversationRequest, ::viam::app::v1::GetAssistantConversationResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_GetAssistantConversation_, context, request, response);
+}
+
+void AppService::Stub::async::GetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest* request, ::viam::app::v1::GetAssistantConversationResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::viam::app::v1::GetAssistantConversationRequest, ::viam::app::v1::GetAssistantConversationResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_GetAssistantConversation_, context, request, response, std::move(f));
+}
+
+void AppService::Stub::async::GetAssistantConversation(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest* request, ::viam::app::v1::GetAssistantConversationResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_GetAssistantConversation_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantConversationResponse>* AppService::Stub::PrepareAsyncGetAssistantConversationRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::viam::app::v1::GetAssistantConversationResponse, ::viam::app::v1::GetAssistantConversationRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_GetAssistantConversation_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantConversationResponse>* AppService::Stub::AsyncGetAssistantConversationRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantConversationRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncGetAssistantConversationRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status AppService::Stub::ListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::viam::app::v1::ListAssistantModelsResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::viam::app::v1::ListAssistantModelsRequest, ::viam::app::v1::ListAssistantModelsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_ListAssistantModels_, context, request, response);
+}
+
+void AppService::Stub::async::ListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest* request, ::viam::app::v1::ListAssistantModelsResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::viam::app::v1::ListAssistantModelsRequest, ::viam::app::v1::ListAssistantModelsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_ListAssistantModels_, context, request, response, std::move(f));
+}
+
+void AppService::Stub::async::ListAssistantModels(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest* request, ::viam::app::v1::ListAssistantModelsResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_ListAssistantModels_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantModelsResponse>* AppService::Stub::PrepareAsyncListAssistantModelsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::viam::app::v1::ListAssistantModelsResponse, ::viam::app::v1::ListAssistantModelsRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_ListAssistantModels_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::ListAssistantModelsResponse>* AppService::Stub::AsyncListAssistantModelsRaw(::grpc::ClientContext* context, const ::viam::app::v1::ListAssistantModelsRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncListAssistantModelsRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status AppService::Stub::SubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::viam::app::v1::SubmitAssistantFeedbackRequest, ::viam::app::v1::SubmitAssistantFeedbackResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_SubmitAssistantFeedback_, context, request, response);
+}
+
+void AppService::Stub::async::SubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::viam::app::v1::SubmitAssistantFeedbackRequest, ::viam::app::v1::SubmitAssistantFeedbackResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SubmitAssistantFeedback_, context, request, response, std::move(f));
+}
+
+void AppService::Stub::async::SubmitAssistantFeedback(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SubmitAssistantFeedback_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::SubmitAssistantFeedbackResponse>* AppService::Stub::PrepareAsyncSubmitAssistantFeedbackRaw(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::viam::app::v1::SubmitAssistantFeedbackResponse, ::viam::app::v1::SubmitAssistantFeedbackRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_SubmitAssistantFeedback_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::SubmitAssistantFeedbackResponse>* AppService::Stub::AsyncSubmitAssistantFeedbackRaw(::grpc::ClientContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncSubmitAssistantFeedbackRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status AppService::Stub::GetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::viam::app::v1::GetAssistantUsageResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::viam::app::v1::GetAssistantUsageRequest, ::viam::app::v1::GetAssistantUsageResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_GetAssistantUsage_, context, request, response);
+}
+
+void AppService::Stub::async::GetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest* request, ::viam::app::v1::GetAssistantUsageResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::viam::app::v1::GetAssistantUsageRequest, ::viam::app::v1::GetAssistantUsageResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_GetAssistantUsage_, context, request, response, std::move(f));
+}
+
+void AppService::Stub::async::GetAssistantUsage(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest* request, ::viam::app::v1::GetAssistantUsageResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_GetAssistantUsage_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantUsageResponse>* AppService::Stub::PrepareAsyncGetAssistantUsageRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::viam::app::v1::GetAssistantUsageResponse, ::viam::app::v1::GetAssistantUsageRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_GetAssistantUsage_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::app::v1::GetAssistantUsageResponse>* AppService::Stub::AsyncGetAssistantUsageRaw(::grpc::ClientContext* context, const ::viam::app::v1::GetAssistantUsageRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncGetAssistantUsageRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
 AppService::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       AppService_method_names[0],
@@ -4362,6 +4530,76 @@ AppService::Service::Service() {
              ::viam::app::v1::DeleteFirebaseConfigResponse* resp) {
                return service->DeleteFirebaseConfig(ctx, req, resp);
              }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      AppService_method_names[124],
+      ::grpc::internal::RpcMethod::SERVER_STREAMING,
+      new ::grpc::internal::ServerStreamingHandler< AppService::Service, ::viam::app::v1::StreamAssistantTurnRequest, ::viam::app::v1::StreamAssistantTurnResponse>(
+          [](AppService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::viam::app::v1::StreamAssistantTurnRequest* req,
+             ::grpc::ServerWriter<::viam::app::v1::StreamAssistantTurnResponse>* writer) {
+               return service->StreamAssistantTurn(ctx, req, writer);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      AppService_method_names[125],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< AppService::Service, ::viam::app::v1::StopAssistantTurnRequest, ::viam::app::v1::StopAssistantTurnResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](AppService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::viam::app::v1::StopAssistantTurnRequest* req,
+             ::viam::app::v1::StopAssistantTurnResponse* resp) {
+               return service->StopAssistantTurn(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      AppService_method_names[126],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< AppService::Service, ::viam::app::v1::ListAssistantConversationsRequest, ::viam::app::v1::ListAssistantConversationsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](AppService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::viam::app::v1::ListAssistantConversationsRequest* req,
+             ::viam::app::v1::ListAssistantConversationsResponse* resp) {
+               return service->ListAssistantConversations(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      AppService_method_names[127],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< AppService::Service, ::viam::app::v1::GetAssistantConversationRequest, ::viam::app::v1::GetAssistantConversationResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](AppService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::viam::app::v1::GetAssistantConversationRequest* req,
+             ::viam::app::v1::GetAssistantConversationResponse* resp) {
+               return service->GetAssistantConversation(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      AppService_method_names[128],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< AppService::Service, ::viam::app::v1::ListAssistantModelsRequest, ::viam::app::v1::ListAssistantModelsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](AppService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::viam::app::v1::ListAssistantModelsRequest* req,
+             ::viam::app::v1::ListAssistantModelsResponse* resp) {
+               return service->ListAssistantModels(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      AppService_method_names[129],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< AppService::Service, ::viam::app::v1::SubmitAssistantFeedbackRequest, ::viam::app::v1::SubmitAssistantFeedbackResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](AppService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::viam::app::v1::SubmitAssistantFeedbackRequest* req,
+             ::viam::app::v1::SubmitAssistantFeedbackResponse* resp) {
+               return service->SubmitAssistantFeedback(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      AppService_method_names[130],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< AppService::Service, ::viam::app::v1::GetAssistantUsageRequest, ::viam::app::v1::GetAssistantUsageResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](AppService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::viam::app::v1::GetAssistantUsageRequest* req,
+             ::viam::app::v1::GetAssistantUsageResponse* resp) {
+               return service->GetAssistantUsage(ctx, req, resp);
+             }, this)));
 }
 
 AppService::Service::~Service() {
@@ -5229,6 +5467,55 @@ AppService::Service::~Service() {
 }
 
 ::grpc::Status AppService::Service::DeleteFirebaseConfig(::grpc::ServerContext* context, const ::viam::app::v1::DeleteFirebaseConfigRequest* request, ::viam::app::v1::DeleteFirebaseConfigResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status AppService::Service::StreamAssistantTurn(::grpc::ServerContext* context, const ::viam::app::v1::StreamAssistantTurnRequest* request, ::grpc::ServerWriter< ::viam::app::v1::StreamAssistantTurnResponse>* writer) {
+  (void) context;
+  (void) request;
+  (void) writer;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status AppService::Service::StopAssistantTurn(::grpc::ServerContext* context, const ::viam::app::v1::StopAssistantTurnRequest* request, ::viam::app::v1::StopAssistantTurnResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status AppService::Service::ListAssistantConversations(::grpc::ServerContext* context, const ::viam::app::v1::ListAssistantConversationsRequest* request, ::viam::app::v1::ListAssistantConversationsResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status AppService::Service::GetAssistantConversation(::grpc::ServerContext* context, const ::viam::app::v1::GetAssistantConversationRequest* request, ::viam::app::v1::GetAssistantConversationResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status AppService::Service::ListAssistantModels(::grpc::ServerContext* context, const ::viam::app::v1::ListAssistantModelsRequest* request, ::viam::app::v1::ListAssistantModelsResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status AppService::Service::SubmitAssistantFeedback(::grpc::ServerContext* context, const ::viam::app::v1::SubmitAssistantFeedbackRequest* request, ::viam::app::v1::SubmitAssistantFeedbackResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status AppService::Service::GetAssistantUsage(::grpc::ServerContext* context, const ::viam::app::v1::GetAssistantUsageRequest* request, ::viam::app::v1::GetAssistantUsageResponse* response) {
   (void) context;
   (void) request;
   (void) response;
