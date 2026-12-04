@@ -39,6 +39,24 @@ Gripper::holding_status GripperClient::is_holding_something(const ProtoStruct& e
         });
 }
 
+void GripperClient::set_percent_open(double percent_open, const ProtoStruct& extra) {
+    return make_client_helper(this, *stub_, &StubType::SetPercentOpen)
+        .with(extra, [&](auto& request) { request.set_percent_open(percent_open); })
+        .invoke();
+}
+
+double GripperClient::get_percent_open(const ProtoStruct& extra) {
+    return make_client_helper(this, *stub_, &StubType::GetPercentOpen)
+        .with(extra)
+        .invoke([](auto& response) { return response.percent_open(); });
+}
+
+Gripper::properties GripperClient::get_properties(const ProtoStruct& extra) {
+    return make_client_helper(this, *stub_, &StubType::GetProperties)
+        .with(extra)
+        .invoke([](auto& response) { return from_proto(response); });
+}
+
 bool GripperClient::is_moving() {
     return make_client_helper(this, *stub_, &StubType::IsMoving).invoke([](auto& response) {
         return response.is_moving();
