@@ -108,6 +108,9 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structviam_1_1sdk_1_1Gripper_1_1holding__status.html">holding_status</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">whether the gripper is holding something (along with other contextual info)  <a href="structviam_1_1sdk_1_1Gripper_1_1holding__status.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structviam_1_1sdk_1_1Gripper_1_1properties.html">properties</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional features that the specific gripper supports.  <a href="structviam_1_1sdk_1_1Gripper_1_1properties.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -130,6 +133,25 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>open</b> ()</td></tr>
 <tr class="memitem:aee55f0c5ef3f7d651af0bf569597bcd0" id="r_aee55f0c5ef3f7d651af0bf569597bcd0"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structviam_1_1sdk_1_1Gripper_1_1holding__status.html">holding_status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee55f0c5ef3f7d651af0bf569597bcd0">is_holding_something</a> (const ProtoStruct &amp;extra)=0</td></tr>
 <tr class="memdesc:aee55f0c5ef3f7d651af0bf569597bcd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports whether the gripper is holding onto a object (alongside other information).  <br /></td></tr>
 <tr class="separator:aee55f0c5ef3f7d651af0bf569597bcd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94048411db0b553b39e0d0f8508997eb" id="r_a94048411db0b553b39e0d0f8508997eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94048411db0b553b39e0d0f8508997eb">set_percent_open</a> (double percent_open)</td></tr>
+<tr class="memdesc:a94048411db0b553b39e0d0f8508997eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the gripper to a fractional opening and block until the move finishes.  <br /></td></tr>
+<tr class="separator:a94048411db0b553b39e0d0f8508997eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5d05c3851c42256e04a65c36b1a79fe" id="r_af5d05c3851c42256e04a65c36b1a79fe"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5d05c3851c42256e04a65c36b1a79fe">set_percent_open</a> (double percent_open, const ProtoStruct &amp;extra)=0</td></tr>
+<tr class="memdesc:af5d05c3851c42256e04a65c36b1a79fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the gripper to a fractional opening and block until the move finishes.  <br /></td></tr>
+<tr class="separator:af5d05c3851c42256e04a65c36b1a79fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a328825c9345c37aeccd46403c0405fb4" id="r_a328825c9345c37aeccd46403c0405fb4"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a328825c9345c37aeccd46403c0405fb4">get_percent_open</a> ()</td></tr>
+<tr class="memdesc:a328825c9345c37aeccd46403c0405fb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current fractional opening of the gripper.  <br /></td></tr>
+<tr class="separator:a328825c9345c37aeccd46403c0405fb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a55954136a7f39b1f391ae204ce978f" id="r_a2a55954136a7f39b1f391ae204ce978f"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a55954136a7f39b1f391ae204ce978f">get_percent_open</a> (const ProtoStruct &amp;extra)=0</td></tr>
+<tr class="memdesc:a2a55954136a7f39b1f391ae204ce978f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current fractional opening of the gripper.  <br /></td></tr>
+<tr class="separator:a2a55954136a7f39b1f391ae204ce978f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a1452b400ef21fc258b04b899d5a3c0" id="r_a8a1452b400ef21fc258b04b899d5a3c0"><td class="memItemLeft" align="right" valign="top"><a id="a8a1452b400ef21fc258b04b899d5a3c0" name="a8a1452b400ef21fc258b04b899d5a3c0"></a>
+<a class="el" href="structviam_1_1sdk_1_1Gripper_1_1properties.html">properties</a>&#160;</td><td class="memItemRight" valign="bottom"><b>get_properties</b> ()</td></tr>
+<tr class="memdesc:a8a1452b400ef21fc258b04b899d5a3c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the properties of the gripper, which indicate which optional features the gripper supports. <br /></td></tr>
+<tr class="separator:a8a1452b400ef21fc258b04b899d5a3c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad840ccefc6a4540120954c7c88848645" id="r_ad840ccefc6a4540120954c7c88848645"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structviam_1_1sdk_1_1Gripper_1_1properties.html">properties</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad840ccefc6a4540120954c7c88848645">get_properties</a> (const ProtoStruct &amp;extra)=0</td></tr>
+<tr class="memdesc:ad840ccefc6a4540120954c7c88848645"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the properties of the gripper, which indicate which optional features the gripper supports.  <br /></td></tr>
+<tr class="separator:ad840ccefc6a4540120954c7c88848645"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aec18dd204bc4ca3d486cd0f988236943" id="r_aec18dd204bc4ca3d486cd0f988236943"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec18dd204bc4ca3d486cd0f988236943">is_moving</a> ()=0</td></tr>
 <tr class="memdesc:aec18dd204bc4ca3d486cd0f988236943"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports if the gripper is in motion.  <br /></td></tr>
 <tr class="separator:aec18dd204bc4ca3d486cd0f988236943"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -306,6 +328,105 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 
 <p>Implemented in <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a6d6ce0e89ddecb370dc9513e14aaa835">viam::sdk::impl::GripperClient</a>, and <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a34ff092b9cdea93d65ffdc87713272a8">viam::sdk::impl::GripperClient</a>.</p>
+
+</div>
+</div>
+<a id="a328825c9345c37aeccd46403c0405fb4" name="a328825c9345c37aeccd46403c0405fb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a328825c9345c37aeccd46403c0405fb4">&#9670;&#160;</a></span>get_percent_open() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double viam::sdk::Gripper::get_percent_open </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the current fractional opening of the gripper. </p>
+<dl class="section return"><dt>Returns</dt><dd>The opening from 0.0 (fully closed, where <code>grab</code> goes) to 1.0 (fully open, where <code>open</code> goes). </dd></dl>
+
+</div>
+</div>
+<a id="a2a55954136a7f39b1f391ae204ce978f" name="a2a55954136a7f39b1f391ae204ce978f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a55954136a7f39b1f391ae204ce978f">&#9670;&#160;</a></span>get_percent_open() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double viam::sdk::Gripper::get_percent_open </td>
+          <td>(</td>
+          <td class="paramtype">const ProtoStruct &amp;</td>          <td class="paramname"><span class="paramname"><em>extra</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the current fractional opening of the gripper. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">extra</td><td>Any additional arguments to the method. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The opening from 0.0 (fully closed, where <code>grab</code> goes) to 1.0 (fully open, where <code>open</code> goes). </dd></dl>
+
+<p>Implemented in <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#ae253d1e98794e8106b8342d95852bd20">viam::sdk::impl::GripperClient</a>, and <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a2a55954136a7f39b1f391ae204ce978f">viam::sdk::impl::GripperClient</a>.</p>
+
+</div>
+</div>
+<a id="ad840ccefc6a4540120954c7c88848645" name="ad840ccefc6a4540120954c7c88848645"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad840ccefc6a4540120954c7c88848645">&#9670;&#160;</a></span>get_properties()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="structviam_1_1sdk_1_1Gripper_1_1properties.html">properties</a> viam::sdk::Gripper::get_properties </td>
+          <td>(</td>
+          <td class="paramtype">const ProtoStruct &amp;</td>          <td class="paramname"><span class="paramname"><em>extra</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the properties of the gripper, which indicate which optional features the gripper supports. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">extra</td><td>Any additional arguments to the method. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implemented in <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#abe971e888bee92e60cb288652882e676">viam::sdk::impl::GripperClient</a>, and <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#ad840ccefc6a4540120954c7c88848645">viam::sdk::impl::GripperClient</a>.</p>
 
 </div>
 </div>
@@ -528,6 +649,79 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 
 <p>Implemented in <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a166570bdcfb1eabd87ac6060ed6cd65c">viam::sdk::impl::GripperClient</a>, and <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a327120fa56386dcd75aa3caa73001c49">viam::sdk::impl::GripperClient</a>.</p>
+
+</div>
+</div>
+<a id="a94048411db0b553b39e0d0f8508997eb" name="a94048411db0b553b39e0d0f8508997eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94048411db0b553b39e0d0f8508997eb">&#9670;&#160;</a></span>set_percent_open() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void viam::sdk::Gripper::set_percent_open </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>percent_open</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move the gripper to a fractional opening and block until the move finishes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">percent_open</td><td>Target opening from 0.0 (fully closed, where <code>grab</code> goes) to 1.0 (fully open, where <code>open</code> goes). <code>stop</code> cancels the move. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af5d05c3851c42256e04a65c36b1a79fe" name="af5d05c3851c42256e04a65c36b1a79fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5d05c3851c42256e04a65c36b1a79fe">&#9670;&#160;</a></span>set_percent_open() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void viam::sdk::Gripper::set_percent_open </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>percent_open</em>, </span></td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ProtoStruct &amp;</td>          <td class="paramname"><span class="paramname"><em>extra</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move the gripper to a fractional opening and block until the move finishes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">percent_open</td><td>Target opening from 0.0 (fully closed, where <code>grab</code> goes) to 1.0 (fully open, where <code>open</code> goes). <code>stop</code> cancels the move. </td></tr>
+    <tr><td class="paramname">extra</td><td>Any additional arguments to the method. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implemented in <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a6ab226e84d8723779799bc9fc29cce77">viam::sdk::impl::GripperClient</a>, and <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#af5d05c3851c42256e04a65c36b1a79fe">viam::sdk::impl::GripperClient</a>.</p>
 
 </div>
 </div>
