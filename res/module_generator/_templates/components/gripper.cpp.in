@@ -41,6 +41,23 @@ viam::sdk::Gripper::holding_status {{ .ModelPascal }}::is_holding_something(cons
     throw std::logic_error("\"is_holding_something\" not implemented");
 }
 
+void {{ .ModelPascal }}::set_percent_open(
+        double percent_open,
+        const viam::sdk::ProtoStruct & extra)
+{
+    throw std::logic_error("\"set_percent_open\" not implemented");
+}
+
+double {{ .ModelPascal }}::get_percent_open(const viam::sdk::ProtoStruct & extra)
+{
+    throw std::logic_error("\"get_percent_open\" not implemented");
+}
+
+viam::sdk::Gripper::properties {{ .ModelPascal }}::get_properties(const viam::sdk::ProtoStruct & extra)
+{
+    throw std::logic_error("\"get_properties\" not implemented");
+}
+
 bool {{ .ModelPascal }}::is_moving()
 {
     throw std::logic_error("\"is_moving\" not implemented");
