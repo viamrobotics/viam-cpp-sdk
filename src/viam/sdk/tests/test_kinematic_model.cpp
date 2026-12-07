@@ -279,6 +279,28 @@ BOOST_AUTO_TEST_CASE(a_sound_model_is_built_as_given) {
     BOOST_CHECK(KinematicModel() == KinematicModel("", {}, {}));
 }
 
+BOOST_AUTO_TEST_CASE(properties_can_be_replaced_on_a_built_model) {
+    const KinematicModel built(
+        "arm", {link("base"), link("tip", "j")}, {joint("j", "base")}, {"tip"});
+
+    KinematicModel model = built;
+    model.set_properties(KinematicProperties{125.0, std::nullopt});
+    BOOST_REQUIRE(model.properties());
+    BOOST_CHECK(model.properties()->operating_freq_hz == std::optional<double>(125.0));
+    BOOST_CHECK(!model.properties()->max_linear_tcp_speed_mm_per_sec);
+
+    // they are served, and nothing else about the model moved
+    BOOST_CHECK(model == from_proto(to_proto(model)));
+    BOOST_CHECK(model == KinematicModel("arm",
+                                        built.links(),
+                                        built.joints(),
+                                        built.output_frames(),
+                                        KinematicProperties{125.0, std::nullopt}));
+
+    model.set_properties(std::nullopt);
+    BOOST_CHECK(model == built);
+}
+
 BOOST_AUTO_TEST_CASE(a_broken_tree_is_refused) {
     check_rejected({link("")}, {}, "has no id");
     check_rejected({link("world")}, {}, "reserved id");

@@ -321,6 +321,10 @@ const std::optional<KinematicProperties>& KinematicModel::properties() const {
     return properties_;
 }
 
+void KinematicModel::set_properties(std::optional<KinematicProperties> properties) {
+    properties_ = std::move(properties);
+}
+
 void KinematicModel::narrow_joint_limits(const std::map<std::string, JointLimits>& limits) {
     // we narrow a copy and move it in at the end, so an error on a later joint leaves the model
     // as it was. The map is ordered, so the joint an error names does not change between runs.
