@@ -67,6 +67,21 @@ Gripper::holding_status MockGripper::is_holding_something(const ProtoStruct& ext
     return res;
 }
 
+void MockGripper::set_percent_open(double percent_open, const ProtoStruct& extra) {
+    peek_percent_open = percent_open;
+    peek_extra = extra;
+}
+
+double MockGripper::get_percent_open(const ProtoStruct& extra) {
+    peek_extra = extra;
+    return peek_percent_open;
+}
+
+Gripper::properties MockGripper::get_properties(const ProtoStruct& extra) {
+    peek_extra = extra;
+    return {/*percent_open_supported=*/true};
+}
+
 ProtoStruct MockGripper::do_command(const ProtoStruct& command) {
     return (peek_command = command);
 }

@@ -42,6 +42,36 @@ GripperServer::GripperServer(std::shared_ptr<ResourceManager> manager)
         });
 }
 
+::grpc::Status GripperServer::SetPercentOpen(
+    ::grpc::ServerContext* context,
+    const ::viam::component::gripper::v1::SetPercentOpenRequest* request,
+    ::viam::component::gripper::v1::SetPercentOpenResponse*) noexcept {
+    return make_service_helper<Gripper>(
+        "GripperServer::SetPercentOpen", this, context, request)([&](auto& helper, auto& gripper) {
+        gripper->set_percent_open(request->percent_open(), helper.getExtra());
+    });
+}
+
+::grpc::Status GripperServer::GetPercentOpen(
+    ::grpc::ServerContext* context,
+    const ::viam::component::gripper::v1::GetPercentOpenRequest* request,
+    ::viam::component::gripper::v1::GetPercentOpenResponse* response) noexcept {
+    return make_service_helper<Gripper>(
+        "GripperServer::GetPercentOpen", this, context, request)([&](auto& helper, auto& gripper) {
+        response->set_percent_open(gripper->get_percent_open(helper.getExtra()));
+    });
+}
+
+::grpc::Status GripperServer::GetProperties(
+    ::grpc::ServerContext* context,
+    const ::viam::component::gripper::v1::GetPropertiesRequest* request,
+    ::viam::component::gripper::v1::GetPropertiesResponse* response) noexcept {
+    return make_service_helper<Gripper>(
+        "GripperServer::GetProperties", this, context, request)([&](auto& helper, auto& gripper) {
+        *response = to_proto(gripper->get_properties(helper.getExtra()));
+    });
+}
+
 ::grpc::Status GripperServer::Stop(::grpc::ServerContext* context,
                                    const ::viam::component::gripper::v1::StopRequest* request,
                                    ::viam::component::gripper::v1::StopResponse*) noexcept {

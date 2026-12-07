@@ -20,6 +20,9 @@ class MockGripper : public sdk::Gripper {
     void open(const sdk::ProtoStruct& extra) override;
     bool grab(const sdk::ProtoStruct& extra) override;
     Gripper::holding_status is_holding_something(const sdk::ProtoStruct& extra) override;
+    void set_percent_open(double percent_open, const sdk::ProtoStruct& extra) override;
+    double get_percent_open(const sdk::ProtoStruct& extra) override;
+    Gripper::properties get_properties(const sdk::ProtoStruct& extra) override;
     void stop(const sdk::ProtoStruct& extra) override;
     bool is_moving() override;
     sdk::ProtoStruct do_command(const sdk::ProtoStruct& command) override;
@@ -32,6 +35,8 @@ class MockGripper : public sdk::Gripper {
     sdk::kinematics_options peek_kinematics_options;
     bool peek_open_called{false};
     bool peek_stop_called{false};
+    double peek_percent_open{0.0};
+    sdk::ProtoStruct peek_extra;
     sdk::ProtoStruct peek_command;
 };
 

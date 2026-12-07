@@ -55,6 +55,50 @@ BOOST_AUTO_TEST_CASE(test_is_holding_something) {
     });
 }
 
+BOOST_AUTO_TEST_CASE(test_set_percent_open) {
+    std::shared_ptr<MockGripper> mock = MockGripper::get_mock_gripper();
+    client_to_mock_pipeline<Gripper>(mock, [&](Gripper& client) {
+        const ProtoStruct extra = {
+            {"BEEP", "BOOP"},
+        };
+        client.set_percent_open(0.25, extra);
+        BOOST_CHECK_EQUAL(mock->peek_percent_open, 0.25);
+        BOOST_CHECK_EQUAL(mock->peek_extra["BEEP"], ProtoValue("BOOP"));
+
+        client.set_percent_open(0.75);
+        BOOST_CHECK_EQUAL(mock->peek_percent_open, 0.75);
+    });
+}
+
+BOOST_AUTO_TEST_CASE(test_get_percent_open) {
+    std::shared_ptr<MockGripper> mock = MockGripper::get_mock_gripper();
+    client_to_mock_pipeline<Gripper>(mock, [&](Gripper& client) {
+        mock->peek_percent_open = 0.4;
+        BOOST_CHECK_EQUAL(client.get_percent_open(), 0.4);
+
+        const ProtoStruct extra = {
+            {"BEEP", "BOOP"},
+        };
+        mock->peek_percent_open = 1.0;
+        BOOST_CHECK_EQUAL(client.get_percent_open(extra), 1.0);
+        BOOST_CHECK_EQUAL(mock->peek_extra["BEEP"], ProtoValue("BOOP"));
+    });
+}
+
+BOOST_AUTO_TEST_CASE(test_get_properties) {
+    std::shared_ptr<MockGripper> mock = MockGripper::get_mock_gripper();
+    client_to_mock_pipeline<Gripper>(mock, [&](Gripper& client) {
+        const Gripper::properties expected{/*percent_open_supported=*/true};
+        BOOST_CHECK(client.get_properties() == expected);
+
+        const ProtoStruct extra = {
+            {"BEEP", "BOOP"},
+        };
+        BOOST_CHECK(client.get_properties(extra) == expected);
+        BOOST_CHECK_EQUAL(mock->peek_extra["BEEP"], ProtoValue("BOOP"));
+    });
+}
+
 BOOST_AUTO_TEST_CASE(test_stop) {
     std::shared_ptr<MockGripper> mock = MockGripper::get_mock_gripper();
     client_to_mock_pipeline<Gripper>(mock, [&](Gripper& client) {

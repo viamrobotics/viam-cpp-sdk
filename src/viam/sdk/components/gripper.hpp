@@ -6,8 +6,21 @@
 #include <string>
 
 #include <viam/sdk/common/kinematics.hpp>
+#include <viam/sdk/common/proto_convert.hpp>
 #include <viam/sdk/common/proto_value.hpp>
 #include <viam/sdk/resource/stoppable.hpp>
+
+namespace viam {
+namespace component {
+namespace gripper {
+namespace v1 {
+
+class GetPropertiesResponse;
+
+}  // namespace v1
+}  // namespace gripper
+}  // namespace component
+}  // namespace viam
 
 namespace viam {
 namespace sdk {
@@ -27,6 +40,14 @@ class Gripper : public Component, public Stoppable {
     struct holding_status {
         bool is_holding_something = false;
         ProtoStruct meta;
+    };
+
+    /// @struct properties
+    /// @brief Optional features that the specific gripper supports
+    struct properties {
+        /// True if the gripper supports `set_percent_open` and `get_percent_open`
+        bool percent_open_supported = false;
+        friend bool operator==(const properties&, const properties&) = default;
     };
 
     /// @brief Open the gripper.
@@ -59,6 +80,43 @@ class Gripper : public Component, public Stoppable {
     /// @param extra Any additional arguments to the method.
     /// @return holding_status (see `holding_status` struct for more info).
     virtual holding_status is_holding_something(const ProtoStruct& extra) = 0;
+
+    /// @brief Move the gripper to a fractional opening and block until the move finishes.
+    /// @param percent_open Target opening from 0.0 (fully closed, where `grab` goes) to 1.0
+    /// (fully open, where `open` goes). `stop` cancels the move.
+    inline void set_percent_open(double percent_open) {
+        return set_percent_open(percent_open, {});
+    }
+
+    /// @brief Move the gripper to a fractional opening and block until the move finishes.
+    /// @param percent_open Target opening from 0.0 (fully closed, where `grab` goes) to 1.0
+    /// (fully open, where `open` goes). `stop` cancels the move.
+    /// @param extra Any additional arguments to the method.
+    virtual void set_percent_open(double percent_open, const ProtoStruct& extra) = 0;
+
+    /// @brief Get the current fractional opening of the gripper.
+    /// @return The opening from 0.0 (fully closed, where `grab` goes) to 1.0 (fully open,
+    /// where `open` goes).
+    inline double get_percent_open() {
+        return get_percent_open({});
+    }
+
+    /// @brief Get the current fractional opening of the gripper.
+    /// @param extra Any additional arguments to the method.
+    /// @return The opening from 0.0 (fully closed, where `grab` goes) to 1.0 (fully open,
+    /// where `open` goes).
+    virtual double get_percent_open(const ProtoStruct& extra) = 0;
+
+    /// @brief Returns the properties of the gripper, which indicate which optional features
+    /// the gripper supports.
+    inline properties get_properties() {
+        return get_properties({});
+    }
+
+    /// @brief Returns the properties of the gripper, which indicate which optional features
+    /// the gripper supports.
+    /// @param extra Any additional arguments to the method.
+    virtual properties get_properties(const ProtoStruct& extra) = 0;
 
     /// @brief Reports if the gripper is in motion.
     virtual bool is_moving() = 0;
@@ -110,6 +168,22 @@ template <>
 struct API::traits<Gripper> {
     static API api();
 };
+
+namespace proto_convert_details {
+
+template <>
+struct to_proto_impl<Gripper::properties> {
+    void operator()(const Gripper::properties&,
+                    viam::component::gripper::v1::GetPropertiesResponse*) const;
+};
+
+template <>
+struct from_proto_impl<viam::component::gripper::v1::GetPropertiesResponse> {
+    Gripper::properties operator()(
+        const viam::component::gripper::v1::GetPropertiesResponse*) const;
+};
+
+}  // namespace proto_convert_details
 
 }  // namespace sdk
 }  // namespace viam

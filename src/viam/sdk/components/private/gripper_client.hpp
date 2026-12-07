@@ -32,6 +32,12 @@ class GripperClient : public Gripper {
 
     Gripper::holding_status is_holding_something(const ProtoStruct& extra) override;
 
+    void set_percent_open(double percent_open, const ProtoStruct& extra) override;
+
+    double get_percent_open(const ProtoStruct& extra) override;
+
+    Gripper::properties get_properties(const ProtoStruct& extra) override;
+
     void stop(const ProtoStruct& extra) override;
 
     bool is_moving() override;
@@ -47,9 +53,12 @@ class GripperClient : public Gripper {
 
     using Gripper::get_geometries;
     using Gripper::get_kinematic_model;
+    using Gripper::get_percent_open;
+    using Gripper::get_properties;
     using Gripper::grab;
     using Gripper::is_holding_something;
     using Gripper::open;
+    using Gripper::set_percent_open;
     using Gripper::stop;
 
    private:
