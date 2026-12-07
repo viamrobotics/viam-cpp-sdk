@@ -19,5 +19,5 @@ var searchData=
   ['orientation_5fvector_16',['orientation_vector',['../structviam_1_1sdk_1_1orientation__vector.html',1,'viam::sdk']]],
   ['orientation_5fvector_5fdegrees_17',['orientation_vector_degrees',['../structviam_1_1sdk_1_1orientation__vector__degrees.html',1,'viam::sdk']]],
   ['original_5ffile_5fsource_5fpath_5fdiagnostic_18',['original_file_source_path_diagnostic',['../structviam_1_1sdk_1_1mesh.html#a4832e0a97d54168431f9370c18724db6',1,'viam::sdk::mesh']]],
-  ['output_5fframes_19',['output_frames',['../structviam_1_1sdk_1_1KinematicModel.html#a441e57d9715cbdad639e91185a42fbc8',1,'viam::sdk::KinematicModel']]]
+  ['output_5fframes_19',['output_frames',['../classviam_1_1sdk_1_1KinematicModel.html#a6b63a1470b99603363355cc7c33127a7',1,'viam::sdk::KinematicModel']]]
 ];

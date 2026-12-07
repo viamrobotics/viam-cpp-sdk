@@ -168,6 +168,12 @@ std::vector&lt; <a class="el" href="classviam_1_1sdk_1_1GeometryConfig.html">Geo
 <tr class="memitem:a34ff092b9cdea93d65ffdc87713272a8" id="r_a34ff092b9cdea93d65ffdc87713272a8"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; <a class="el" href="classviam_1_1sdk_1_1GeometryConfig.html">GeometryConfig</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34ff092b9cdea93d65ffdc87713272a8">get_geometries</a> (const ProtoStruct &amp;extra)=0</td></tr>
 <tr class="memdesc:a34ff092b9cdea93d65ffdc87713272a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <code><a class="el" href="classviam_1_1sdk_1_1GeometryConfig.html" title="The dimensions of a given geometry and the pose of its center.">GeometryConfig</a></code>s associated with the calling arm.  <br /></td></tr>
 <tr class="separator:a34ff092b9cdea93d65ffdc87713272a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a940536b893bb94c42d2b0f41bed76ae5" id="r_a940536b893bb94c42d2b0f41bed76ae5"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a940536b893bb94c42d2b0f41bed76ae5">get_kinematic_model</a> (const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;options, const ProtoStruct &amp;extra)</td></tr>
+<tr class="memdesc:a940536b893bb94c42d2b0f41bed76ae5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the kinematic model of the gripper.  <br /></td></tr>
+<tr class="separator:a940536b893bb94c42d2b0f41bed76ae5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00775cceb84208f9715d69a5287db60b" id="r_a00775cceb84208f9715d69a5287db60b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00775cceb84208f9715d69a5287db60b">get_kinematic_model</a> (const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;options={})</td></tr>
+<tr class="memdesc:a00775cceb84208f9715d69a5287db60b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the kinematic model of the gripper.  <br /></td></tr>
+<tr class="separator:a00775cceb84208f9715d69a5287db60b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3d76eeda3c28d1dd4925e8773998fdd7" id="r_a3d76eeda3c28d1dd4925e8773998fdd7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classviam_1_1sdk_1_1API.html">API</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d76eeda3c28d1dd4925e8773998fdd7">api</a> () const override</td></tr>
 <tr class="memdesc:a3d76eeda3c28d1dd4925e8773998fdd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <code><a class="el" href="classviam_1_1sdk_1_1API.html">API</a></code> associated with a particular resource.  <br /></td></tr>
 <tr class="separator:a3d76eeda3c28d1dd4925e8773998fdd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -328,6 +334,87 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 
 <p>Implemented in <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a6d6ce0e89ddecb370dc9513e14aaa835">viam::sdk::impl::GripperClient</a>, and <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a34ff092b9cdea93d65ffdc87713272a8">viam::sdk::impl::GripperClient</a>.</p>
+
+</div>
+</div>
+<a id="a940536b893bb94c42d2b0f41bed76ae5" name="a940536b893bb94c42d2b0f41bed76ae5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a940536b893bb94c42d2b0f41bed76ae5">&#9670;&#160;</a></span>get_kinematic_model() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a> viam::sdk::Gripper::get_kinematic_model </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em>, </span></td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ProtoStruct &amp;</td>          <td class="paramname"><span class="paramname"><em>extra</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the kinematic model of the gripper. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">options</td><td>Which mesh payloads to include in the response. </td></tr>
+    <tr><td class="paramname">extra</td><td>Any additional arguments to the method. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The gripper's links, joints and output frames. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classviam_1_1sdk_1_1Exception.html" title="Defines an exception type for the SDK.">Exception</a></td><td>with ErrorCondition::k_not_supported unless overridden, since a gripper is not required to have a kinematic model. The server answers that condition as unimplemented, so an override should throw it only to say there is no model. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented in <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a940536b893bb94c42d2b0f41bed76ae5">viam::sdk::impl::GripperClient</a>, and <a class="el" href="classviam_1_1sdk_1_1impl_1_1GripperClient.html#a3fee93b660f2581328149021f955277c">viam::sdk::impl::GripperClient</a>.</p>
+
+</div>
+</div>
+<a id="a00775cceb84208f9715d69a5287db60b" name="a00775cceb84208f9715d69a5287db60b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00775cceb84208f9715d69a5287db60b">&#9670;&#160;</a></span>get_kinematic_model() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a> viam::sdk::Gripper::get_kinematic_model </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the kinematic model of the gripper. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">options</td><td>Which mesh payloads to include in the response. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The gripper's links, joints and output frames. </dd></dl>
 
 </div>
 </div>

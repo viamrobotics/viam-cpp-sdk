@@ -179,10 +179,10 @@ std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><
 <tr class="memitem:a3df792e51781954f58f6a27e2a98b502" id="r_a3df792e51781954f58f6a27e2a98b502"><td class="memItemLeft" align="right" valign="top">virtual ProtoStruct&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3df792e51781954f58f6a27e2a98b502">do_command</a> (const ProtoStruct &amp;command)=0</td></tr>
 <tr class="memdesc:a3df792e51781954f58f6a27e2a98b502"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send/receive arbitrary commands to the resource.  <br /></td></tr>
 <tr class="separator:a3df792e51781954f58f6a27e2a98b502"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41464b4077677fa4af4e6f3dacbd3812" id="r_a41464b4077677fa4af4e6f3dacbd3812"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41464b4077677fa4af4e6f3dacbd3812">get_kinematic_model</a> (const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;options, const ProtoStruct &amp;extra)=0</td></tr>
+<tr class="memitem:a41464b4077677fa4af4e6f3dacbd3812" id="r_a41464b4077677fa4af4e6f3dacbd3812"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41464b4077677fa4af4e6f3dacbd3812">get_kinematic_model</a> (const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;options, const ProtoStruct &amp;extra)=0</td></tr>
 <tr class="memdesc:a41464b4077677fa4af4e6f3dacbd3812"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the kinematic model of the arm.  <br /></td></tr>
 <tr class="separator:a41464b4077677fa4af4e6f3dacbd3812"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaa3887fd281208a38c56b234fc83f28e" id="r_aaa3887fd281208a38c56b234fc83f28e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa3887fd281208a38c56b234fc83f28e">get_kinematic_model</a> (const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;options={})</td></tr>
+<tr class="memitem:aaa3887fd281208a38c56b234fc83f28e" id="r_aaa3887fd281208a38c56b234fc83f28e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa3887fd281208a38c56b234fc83f28e">get_kinematic_model</a> (const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;options={})</td></tr>
 <tr class="memdesc:aaa3887fd281208a38c56b234fc83f28e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the kinematic model of the arm.  <br /></td></tr>
 <tr class="separator:aaa3887fd281208a38c56b234fc83f28e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9e75c1b07a83caae036388bfac4fde85" id="r_a9e75c1b07a83caae036388bfac4fde85"><td class="memItemLeft" align="right" valign="top">virtual KinematicsData&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e75c1b07a83caae036388bfac4fde85">get_kinematics</a> (const ProtoStruct &amp;extra)</td></tr>
@@ -593,7 +593,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="structviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a> viam::sdk::Arm::get_kinematic_model </td>
+          <td class="memname">virtual <a class="el" href="classviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a> viam::sdk::Arm::get_kinematic_model </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em>, </span></td>
         </tr>
@@ -619,6 +619,12 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The arm's links, joints and output frames. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classviam_1_1sdk_1_1Exception.html" title="Defines an exception type for the SDK.">Exception</a></td><td>with ErrorCondition::k_not_supported from an implementation that has no typed model to serve. The server then sends the raw file from get_kinematics alone if that is overridden, and answers unimplemented if it is not. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implemented in <a class="el" href="classviam_1_1sdk_1_1impl_1_1ArmClient.html#a8fb450a4d640aeafb4d66424576c7f6f">viam::sdk::impl::ArmClient</a>, and <a class="el" href="classviam_1_1sdk_1_1impl_1_1ArmClient.html#a41464b4077677fa4af4e6f3dacbd3812">viam::sdk::impl::ArmClient</a>.</p>
 
@@ -634,7 +640,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a> viam::sdk::Arm::get_kinematic_model </td>
+          <td class="memname"><a class="el" href="classviam_1_1sdk_1_1KinematicModel.html">KinematicModel</a> viam::sdk::Arm::get_kinematic_model </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structviam_1_1sdk_1_1kinematics__options.html">kinematics_options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></span></td><td>)</td>
           <td></td>
