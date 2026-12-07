@@ -1,8 +1,14 @@
 #include <viam/sdk/common/utils.hpp>
 
+#include <cstddef>
 #include <cstdlib>
 
+#include <filesystem>
+#include <fstream>
+#include <ios>
+#include <optional>
 #include <random>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -20,6 +26,33 @@
 
 namespace viam {
 namespace sdk {
+
+namespace impl {
+
+std::string in_quotes(const std::string& s) {
+    return "\"" + s + "\"";
+}
+
+std::optional<std::string> read_file(const std::filesystem::path& path) {
+    std::ifstream file(path, std::ios::binary);
+    if (!file) {
+        return std::nullopt;
+    }
+    // a directory opens fine and only fails once we read from it, which read reports as the bad
+    // bit, where writing the stream buffer out would look the same as an empty file
+    std::string contents;
+    std::vector<char> buffer(1 << 16);
+    while (file.read(buffer.data(), static_cast<std::streamsize>(buffer.size())) ||
+           file.gcount() > 0) {
+        contents.append(buffer.data(), static_cast<std::size_t>(file.gcount()));
+    }
+    if (file.bad()) {
+        return std::nullopt;
+    }
+    return contents;
+}
+
+}  // namespace impl
 
 namespace proto_convert_details {
 

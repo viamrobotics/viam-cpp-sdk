@@ -250,6 +250,9 @@ class Arm : public Component, public Stoppable {
     /// @param options Which mesh payloads to include in the response.
     /// @param extra Any additional arguments to the method.
     /// @return The arm's links, joints and output frames.
+    /// @throws Exception with ErrorCondition::k_not_supported from an implementation that has no
+    /// typed model to serve. The server then sends the raw file from get_kinematics alone if
+    /// that is overridden, and answers unimplemented if it is not.
     virtual KinematicModel get_kinematic_model(const kinematics_options& options,
                                                const ProtoStruct& extra) = 0;
 

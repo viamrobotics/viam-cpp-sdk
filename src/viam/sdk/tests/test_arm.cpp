@@ -295,9 +295,9 @@ BOOST_AUTO_TEST_CASE(test_get_geometries) {
 BOOST_AUTO_TEST_CASE(test_get_kinematic_model) {
     std::shared_ptr<MockArm> mock = MockArm::get_mock_arm();
     client_to_mock_pipeline<Arm>(mock, [&](Arm& client) {
-        // The server fills in the resource name when the model leaves it empty.
+        // the server names the model for the resource, whatever name it came with
         KinematicModel expected = fake_kinematic_model();
-        expected.name = mock->name();
+        expected.set_name(mock->name());
         BOOST_CHECK(client.get_kinematic_model() == expected);
         BOOST_CHECK(!mock->peek_kinematics_options.include_collision_meshes);
         BOOST_CHECK(!mock->peek_kinematics_options.include_visual_meshes);
@@ -313,6 +313,46 @@ BOOST_AUTO_TEST_CASE(test_get_kinematic_model) {
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+// An implementation that has not moved to the typed model throws not supported from
+// get_kinematic_model. The raw file it still serves has to reach the client anyway.
+BOOST_AUTO_TEST_CASE(test_get_kinematics_without_a_model) {
+    struct RawFileOnlyArm : MockArm {
+        using MockArm::MockArm;
+        KinematicModel get_kinematic_model(const kinematics_options&, const ProtoStruct&) override {
+            throw Exception(ErrorCondition::k_not_supported, "no typed model yet");
+        }
+    };
+    auto mock = std::make_shared<RawFileOnlyArm>("mock_arm");
+    client_to_mock_pipeline<Arm>(mock, [](Arm& client) {
+        BOOST_CHECK(client.get_kinematics() == fake_kinematics());
+        BOOST_CHECK_EXCEPTION(client.get_kinematic_model(), Exception, [](const Exception& xcp) {
+            return xcp.condition() == ErrorCondition::k_not_supported;
+        });
+    });
+}
+
+// with neither the typed model nor the raw file to serve, the rpc comes back unimplemented
+BOOST_AUTO_TEST_CASE(test_get_kinematics_with_nothing_to_serve) {
+    struct NoKinematicsArm : MockArm {
+        using MockArm::MockArm;
+        KinematicModel get_kinematic_model(const kinematics_options&, const ProtoStruct&) override {
+            throw Exception(ErrorCondition::k_not_supported, "no typed model yet");
+        }
+        KinematicsData get_kinematics(const ProtoStruct& extra) override {
+            return Arm::get_kinematics(extra);
+        }
+    };
+    auto mock = std::make_shared<NoKinematicsArm>("mock_arm");
+    client_to_mock_pipeline<Arm>(mock, [](Arm& client) {
+        try {
+            client.get_kinematic_model();
+            BOOST_FAIL("expected get_kinematic_model to throw");
+        } catch (const GRPCException& xcp) {
+            BOOST_CHECK_EQUAL(xcp.status()->error_code(), ::grpc::StatusCode::UNIMPLEMENTED);
+        }
+    });
+}
+
 BOOST_AUTO_TEST_CASE(test_get_kinematics) {
     std::shared_ptr<MockArm> mock = MockArm::get_mock_arm();
     client_to_mock_pipeline<Arm>(mock, [](Arm& client) {
