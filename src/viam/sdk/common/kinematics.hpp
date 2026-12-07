@@ -213,6 +213,11 @@ class KinematicModel {
 
     const std::optional<KinematicProperties>& properties() const;
 
+    /// @brief Replace the properties, for a component that reads its model from a file and takes
+    /// a property such as the operating frequency from its configuration. Nothing about the tree
+    /// depends on them, so they can change after the model is built.
+    void set_properties(std::optional<KinematicProperties> properties);
+
     /// @brief Narrow the limits the model serves to what a resource's configuration asks of each
     /// joint.
     ///
