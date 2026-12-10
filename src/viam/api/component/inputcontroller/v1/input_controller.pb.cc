@@ -324,8 +324,8 @@ const char descriptor_table_protodef_component_2finputcontroller_2fv1_2finput_5f
   "reamEventsResponse\022>\n\005event\030\001 \001(\0132(.viam"
   ".component.inputcontroller.v1.EventR\005eve"
   "nt\"J\n\006Status\022@\n\006events\030\001 \003(\0132(.viam.comp"
-  "onent.inputcontroller.v1.EventR\006events2\262"
-  "\t\n\026InputControllerService\022\270\001\n\013GetControl"
+  "onent.inputcontroller.v1.EventR\006events2\302"
+  "\n\n\026InputControllerService\022\270\001\n\013GetControl"
   "s\0225.viam.component.inputcontroller.v1.Ge"
   "tControlsRequest\0326.viam.component.inputc"
   "ontroller.v1.GetControlsResponse\":\202\323\344\223\0024"
@@ -355,9 +355,13 @@ const char descriptor_table_protodef_component_2finputcontroller_2fv1_2finput_5f
   "mmon.v1.GetGeometriesRequest\032%.viam.comm"
   "on.v1.GetGeometriesResponse\"6\202\323\344\223\0020\022./vi"
   "am/api/v1/component/input/{name}/geometr"
-  "iesBU\n%com.viam.component.inputcontrolle"
-  "r.v1Z,go.viam.com/api/component/inputcon"
-  "troller/v1b\006proto3"
+  "ies\022\215\001\n\013Get3DModels\022\".viam.common.v1.Get"
+  "3DModelsRequest\032#.viam.common.v1.Get3DMo"
+  "delsResponse\"5\202\323\344\223\002/\022-/viam/api/v1/compo"
+  "nent/input/{name}/3d_modelsBU\n%com.viam."
+  "component.inputcontroller.v1Z,go.viam.co"
+  "m/api/component/inputcontroller/v1b\006prot"
+  "o3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2finputcontroller_2fv1_2finput_5fcontroller_2eproto_deps[4] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -367,7 +371,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2finputco
 };
 static ::_pbi::once_flag descriptor_table_component_2finputcontroller_2fv1_2finput_5fcontroller_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2finputcontroller_2fv1_2finput_5fcontroller_2eproto = {
-    false, false, 2618, descriptor_table_protodef_component_2finputcontroller_2fv1_2finput_5fcontroller_2eproto,
+    false, false, 2762, descriptor_table_protodef_component_2finputcontroller_2fv1_2finput_5fcontroller_2eproto,
     "component/inputcontroller/v1/input_controller.proto",
     &descriptor_table_component_2finputcontroller_2fv1_2finput_5fcontroller_2eproto_once, descriptor_table_component_2finputcontroller_2fv1_2finput_5fcontroller_2eproto_deps, 4, 11,
     schemas, file_default_instances, TableStruct_component_2finputcontroller_2fv1_2finput_5fcontroller_2eproto::offsets,

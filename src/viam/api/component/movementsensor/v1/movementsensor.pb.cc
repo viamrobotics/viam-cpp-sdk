@@ -498,7 +498,7 @@ const char descriptor_table_protodef_component_2fmovementsensor_2fv1_2fmovements
   "xtra\030c \001(\0132\027.google.protobuf.StructR\005ext"
   "ra\"i\n\035GetLinearAccelerationResponse\022H\n\023l"
   "inear_acceleration\030\001 \001(\0132\027.viam.common.v"
-  "1.Vector3R\022linearAcceleration2\343\021\n\025Moveme"
+  "1.Vector3R\022linearAcceleration2\374\022\n\025Moveme"
   "ntSensorService\022\322\001\n\021GetLinearVelocity\022:."
   "viam.component.movementsensor.v1.GetLine"
   "arVelocityRequest\032;.viam.component.movem"
@@ -551,13 +551,17 @@ const char descriptor_table_protodef_component_2fmovementsensor_2fv1_2fmovements
   "GetGeometries\022$.viam.common.v1.GetGeomet"
   "riesRequest\032%.viam.common.v1.GetGeometri"
   "esResponse\"\?\202\323\344\223\0029\0227/viam/api/v1/compone"
-  "nt/movementsensor/{name}/geometries\022\225\001\n\013"
-  "GetReadings\022\".viam.common.v1.GetReadings"
-  "Request\032#.viam.common.v1.GetReadingsResp"
-  "onse\"=\202\323\344\223\0027\0225/viam/api/v1/component/mov"
-  "ementsensor/{name}/readingsBS\n$com.viam."
-  "component.movementsensor.v1Z+go.viam.com"
-  "/api/component/movementsensor/v1b\006proto3"
+  "nt/movementsensor/{name}/geometries\022\226\001\n\013"
+  "Get3DModels\022\".viam.common.v1.Get3DModels"
+  "Request\032#.viam.common.v1.Get3DModelsResp"
+  "onse\">\202\323\344\223\0028\0226/viam/api/v1/component/mov"
+  "ementsensor/{name}/3d_models\022\225\001\n\013GetRead"
+  "ings\022\".viam.common.v1.GetReadingsRequest"
+  "\032#.viam.common.v1.GetReadingsResponse\"=\202"
+  "\323\344\223\0027\0225/viam/api/v1/component/movementse"
+  "nsor/{name}/readingsBS\n$com.viam.compone"
+  "nt.movementsensor.v1Z+go.viam.com/api/co"
+  "mponent/movementsensor/v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2fmovementsensor_2fv1_2fmovementsensor_2eproto_deps[3] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -566,7 +570,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2fmovemen
 };
 static ::_pbi::once_flag descriptor_table_component_2fmovementsensor_2fv1_2fmovementsensor_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2fmovementsensor_2fv1_2fmovementsensor_2eproto = {
-    false, false, 4680, descriptor_table_protodef_component_2fmovementsensor_2fv1_2fmovementsensor_2eproto,
+    false, false, 4833, descriptor_table_protodef_component_2fmovementsensor_2fv1_2fmovementsensor_2eproto,
     "component/movementsensor/v1/movementsensor.proto",
     &descriptor_table_component_2fmovementsensor_2fv1_2fmovementsensor_2eproto_once, descriptor_table_component_2fmovementsensor_2fv1_2fmovementsensor_2eproto_deps, 3, 17,
     schemas, file_default_instances, TableStruct_component_2fmovementsensor_2fv1_2fmovementsensor_2eproto::offsets,

@@ -433,7 +433,7 @@ const char descriptor_table_protodef_component_2fcamera_2fv1_2fcamera_2eproto[] 
   "arameters\0229\n\013translation\030\001 \001(\0132\027.viam.co"
   "mmon.v1.Vector3R\013translation\022=\n\013orientat"
   "ion\030\002 \001(\0132\033.viam.common.v1.OrientationR\013"
-  "orientation2\264\007\n\rCameraService\022\231\001\n\tGetIma"
+  "orientation2\305\010\n\rCameraService\022\231\001\n\tGetIma"
   "ges\022*.viam.component.camera.v1.GetImages"
   "Request\032+.viam.component.camera.v1.GetIm"
   "agesResponse\"3\202\323\344\223\002-\022+/viam/api/v1/compo"
@@ -457,8 +457,12 @@ const char descriptor_table_protodef_component_2fcamera_2fv1_2fcamera_2eproto[] 
   "on.v1.GetGeometriesRequest\032%.viam.common"
   ".v1.GetGeometriesResponse\"7\202\323\344\223\0021\022//viam"
   "/api/v1/component/camera/{name}/geometri"
-  "esBC\n\034com.viam.component.camera.v1Z#go.v"
-  "iam.com/api/component/camera/v1b\006proto3"
+  "es\022\216\001\n\013Get3DModels\022\".viam.common.v1.Get3"
+  "DModelsRequest\032#.viam.common.v1.Get3DMod"
+  "elsResponse\"6\202\323\344\223\0020\022./viam/api/v1/compon"
+  "ent/camera/{name}/3d_modelsBC\n\034com.viam."
+  "component.camera.v1Z#go.viam.com/api/com"
+  "ponent/camera/v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2fcamera_2fv1_2fcamera_2eproto_deps[4] = {
   &::descriptor_table_app_2fdata_2fv1_2fdata_2eproto,
@@ -468,7 +472,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2fcamera_
 };
 static ::_pbi::once_flag descriptor_table_component_2fcamera_2fv1_2fcamera_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2fcamera_2fv1_2fcamera_2eproto = {
-    false, false, 3199, descriptor_table_protodef_component_2fcamera_2fv1_2fcamera_2eproto,
+    false, false, 3344, descriptor_table_protodef_component_2fcamera_2fv1_2fcamera_2eproto,
     "component/camera/v1/camera.proto",
     &descriptor_table_component_2fcamera_2fv1_2fcamera_2eproto_once, descriptor_table_component_2fcamera_2fv1_2fcamera_2eproto_deps, 4, 13,
     schemas, file_default_instances, TableStruct_component_2fcamera_2fv1_2fcamera_2eproto::offsets,

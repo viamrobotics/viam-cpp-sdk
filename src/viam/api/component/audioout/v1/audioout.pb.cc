@@ -193,7 +193,7 @@ const char descriptor_table_protodef_component_2faudioout_2fv1_2faudioout_2eprot
   "info\030\002 \001(\0132\031.viam.common.v1.AudioInfoR\ta"
   "udioInfo\022-\n\005extra\030c \001(\0132\027.google.protobu"
   "f.StructR\005extra\"\016\n\014PlayResponse\"\024\n\022PlayS"
-  "treamResponse2\223\007\n\017AudioOutService\022\216\001\n\004Pl"
+  "treamResponse2\246\010\n\017AudioOutService\022\216\001\n\004Pl"
   "ay\022\'.viam.component.audioout.v1.PlayRequ"
   "est\032(.viam.component.audioout.v1.PlayRes"
   "ponse\"3\202\323\344\223\002-\"+/viam/api/v1/component/au"
@@ -216,9 +216,12 @@ const char descriptor_table_protodef_component_2faudioout_2fv1_2faudioout_2eprot
   "am.common.v1.GetGeometriesRequest\032%.viam"
   ".common.v1.GetGeometriesResponse\"9\202\323\344\223\0023"
   "\0221/viam/api/v1/component/audioout/{name}"
-  "/geometriesBG\n\036com.viam.component.audioo"
-  "ut.v1Z%go.viam.com/api/component/audioou"
-  "t/v1b\006proto3"
+  "/geometries\022\220\001\n\013Get3DModels\022\".viam.commo"
+  "n.v1.Get3DModelsRequest\032#.viam.common.v1"
+  ".Get3DModelsResponse\"8\202\323\344\223\0022\0220/viam/api/"
+  "v1/component/audioout/{name}/3d_modelsBG"
+  "\n\036com.viam.component.audioout.v1Z%go.via"
+  "m.com/api/component/audioout/v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2faudioout_2fv1_2faudioout_2eproto_deps[3] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -227,7 +230,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2faudioou
 };
 static ::_pbi::once_flag descriptor_table_component_2faudioout_2fv1_2faudioout_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2faudioout_2fv1_2faudioout_2eproto = {
-    false, false, 1732, descriptor_table_protodef_component_2faudioout_2fv1_2faudioout_2eproto,
+    false, false, 1879, descriptor_table_protodef_component_2faudioout_2fv1_2faudioout_2eproto,
     "component/audioout/v1/audioout.proto",
     &descriptor_table_component_2faudioout_2fv1_2faudioout_2eproto_once, descriptor_table_component_2faudioout_2fv1_2faudioout_2eproto_deps, 3, 6,
     schemas, file_default_instances, TableStruct_component_2faudioout_2fv1_2faudioout_2eproto::offsets,

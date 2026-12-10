@@ -1282,6 +1282,7 @@ class Span final :
     kTraceStateFieldNumber = 3,
     kParentSpanIdFieldNumber = 4,
     kNameFieldNumber = 5,
+    kTypeFieldNumber = 17,
     kStatusFieldNumber = 15,
     kStartTimeUnixNanoFieldNumber = 7,
     kEndTimeUnixNanoFieldNumber = 8,
@@ -1415,6 +1416,20 @@ class Span final :
   std::string* _internal_mutable_name();
   public:
 
+  // string type = 17 [json_name = "type"];
+  void clear_type();
+  const std::string& type() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_type(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_type();
+  PROTOBUF_NODISCARD std::string* release_type();
+  void set_allocated_type(std::string* type);
+  private:
+  const std::string& _internal_type() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_type(const std::string& value);
+  std::string* _internal_mutable_type();
+  public:
+
   // .opentelemetry.proto.trace.v1.Status status = 15 [json_name = "status"];
   bool has_status() const;
   private:
@@ -1511,6 +1526,7 @@ class Span final :
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr trace_state_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr parent_span_id_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr name_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr type_;
   ::opentelemetry::proto::trace::v1::Status* status_;
   uint64_t start_time_unix_nano_;
   uint64_t end_time_unix_nano_;
@@ -3083,6 +3099,56 @@ inline void Span::set_allocated_status(::opentelemetry::proto::trace::v1::Status
   }
   status_ = status;
   // @@protoc_insertion_point(field_set_allocated:opentelemetry.proto.trace.v1.Span.status)
+}
+
+// string type = 17 [json_name = "type"];
+inline void Span::clear_type() {
+  type_.ClearToEmpty();
+}
+inline const std::string& Span::type() const {
+  // @@protoc_insertion_point(field_get:opentelemetry.proto.trace.v1.Span.type)
+  return _internal_type();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void Span::set_type(ArgT0&& arg0, ArgT... args) {
+ 
+ type_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:opentelemetry.proto.trace.v1.Span.type)
+}
+inline std::string* Span::mutable_type() {
+  std::string* _s = _internal_mutable_type();
+  // @@protoc_insertion_point(field_mutable:opentelemetry.proto.trace.v1.Span.type)
+  return _s;
+}
+inline const std::string& Span::_internal_type() const {
+  return type_.Get();
+}
+inline void Span::_internal_set_type(const std::string& value) {
+  
+  type_.Set(value, GetArenaForAllocation());
+}
+inline std::string* Span::_internal_mutable_type() {
+  
+  return type_.Mutable(GetArenaForAllocation());
+}
+inline std::string* Span::release_type() {
+  // @@protoc_insertion_point(field_release:opentelemetry.proto.trace.v1.Span.type)
+  return type_.Release();
+}
+inline void Span::set_allocated_type(std::string* type) {
+  if (type != nullptr) {
+    
+  } else {
+    
+  }
+  type_.SetAllocated(type, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (type_.IsDefault()) {
+    type_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:opentelemetry.proto.trace.v1.Span.type)
 }
 
 // -------------------------------------------------------------------

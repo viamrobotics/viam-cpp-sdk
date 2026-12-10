@@ -2936,6 +2936,7 @@ class ServiceConfig final :
     kApiFieldNumber = 9,
     kAttributesFieldNumber = 4,
     kLogConfigurationFieldNumber = 11,
+    kFrameFieldNumber = 12,
   };
   // repeated string depends_on = 5 [json_name = "dependsOn"];
   int depends_on_size() const;
@@ -3085,6 +3086,24 @@ class ServiceConfig final :
       ::viam::app::v1::LogConfiguration* log_configuration);
   ::viam::app::v1::LogConfiguration* unsafe_arena_release_log_configuration();
 
+  // .viam.app.v1.Frame frame = 12 [json_name = "frame"];
+  bool has_frame() const;
+  private:
+  bool _internal_has_frame() const;
+  public:
+  void clear_frame();
+  const ::viam::app::v1::Frame& frame() const;
+  PROTOBUF_NODISCARD ::viam::app::v1::Frame* release_frame();
+  ::viam::app::v1::Frame* mutable_frame();
+  void set_allocated_frame(::viam::app::v1::Frame* frame);
+  private:
+  const ::viam::app::v1::Frame& _internal_frame() const;
+  ::viam::app::v1::Frame* _internal_mutable_frame();
+  public:
+  void unsafe_arena_set_allocated_frame(
+      ::viam::app::v1::Frame* frame);
+  ::viam::app::v1::Frame* unsafe_arena_release_frame();
+
   // @@protoc_insertion_point(class_scope:viam.app.v1.ServiceConfig)
  private:
   class _Internal;
@@ -3101,6 +3120,7 @@ class ServiceConfig final :
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr api_;
   ::PROTOBUF_NAMESPACE_ID::Struct* attributes_;
   ::viam::app::v1::LogConfiguration* log_configuration_;
+  ::viam::app::v1::Frame* frame_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_app_2fv1_2frobot_2eproto;
 };
@@ -14094,6 +14114,96 @@ inline void ServiceConfig::set_allocated_log_configuration(::viam::app::v1::LogC
   }
   log_configuration_ = log_configuration;
   // @@protoc_insertion_point(field_set_allocated:viam.app.v1.ServiceConfig.log_configuration)
+}
+
+// .viam.app.v1.Frame frame = 12 [json_name = "frame"];
+inline bool ServiceConfig::_internal_has_frame() const {
+  return this != internal_default_instance() && frame_ != nullptr;
+}
+inline bool ServiceConfig::has_frame() const {
+  return _internal_has_frame();
+}
+inline void ServiceConfig::clear_frame() {
+  if (GetArenaForAllocation() == nullptr && frame_ != nullptr) {
+    delete frame_;
+  }
+  frame_ = nullptr;
+}
+inline const ::viam::app::v1::Frame& ServiceConfig::_internal_frame() const {
+  const ::viam::app::v1::Frame* p = frame_;
+  return p != nullptr ? *p : reinterpret_cast<const ::viam::app::v1::Frame&>(
+      ::viam::app::v1::_Frame_default_instance_);
+}
+inline const ::viam::app::v1::Frame& ServiceConfig::frame() const {
+  // @@protoc_insertion_point(field_get:viam.app.v1.ServiceConfig.frame)
+  return _internal_frame();
+}
+inline void ServiceConfig::unsafe_arena_set_allocated_frame(
+    ::viam::app::v1::Frame* frame) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(frame_);
+  }
+  frame_ = frame;
+  if (frame) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:viam.app.v1.ServiceConfig.frame)
+}
+inline ::viam::app::v1::Frame* ServiceConfig::release_frame() {
+  
+  ::viam::app::v1::Frame* temp = frame_;
+  frame_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::viam::app::v1::Frame* ServiceConfig::unsafe_arena_release_frame() {
+  // @@protoc_insertion_point(field_release:viam.app.v1.ServiceConfig.frame)
+  
+  ::viam::app::v1::Frame* temp = frame_;
+  frame_ = nullptr;
+  return temp;
+}
+inline ::viam::app::v1::Frame* ServiceConfig::_internal_mutable_frame() {
+  
+  if (frame_ == nullptr) {
+    auto* p = CreateMaybeMessage<::viam::app::v1::Frame>(GetArenaForAllocation());
+    frame_ = p;
+  }
+  return frame_;
+}
+inline ::viam::app::v1::Frame* ServiceConfig::mutable_frame() {
+  ::viam::app::v1::Frame* _msg = _internal_mutable_frame();
+  // @@protoc_insertion_point(field_mutable:viam.app.v1.ServiceConfig.frame)
+  return _msg;
+}
+inline void ServiceConfig::set_allocated_frame(::viam::app::v1::Frame* frame) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete frame_;
+  }
+  if (frame) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(frame);
+    if (message_arena != submessage_arena) {
+      frame = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, frame, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  frame_ = frame;
+  // @@protoc_insertion_point(field_set_allocated:viam.app.v1.ServiceConfig.frame)
 }
 
 // -------------------------------------------------------------------
