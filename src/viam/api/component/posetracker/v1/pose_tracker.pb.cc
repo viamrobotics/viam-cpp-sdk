@@ -122,7 +122,7 @@ const char descriptor_table_protodef_component_2fposetracker_2fv1_2fpose_5ftrack
   "esponse.BodyPosesEntryR\tbodyPoses\032Y\n\016Bod"
   "yPosesEntry\022\020\n\003key\030\001 \001(\tR\003key\0221\n\005value\030\002"
   " \001(\0132\033.viam.common.v1.PoseInFrameR\005value"
-  ":\0028\0012\376\004\n\022PoseTrackerService\022\245\001\n\010GetPoses"
+  ":\0028\0012\225\006\n\022PoseTrackerService\022\245\001\n\010GetPoses"
   "\022..viam.component.posetracker.v1.GetPose"
   "sRequest\032/.viam.component.posetracker.v1"
   ".GetPosesResponse\"8\202\323\344\223\0022\0220/viam/api/v1/"
@@ -138,8 +138,12 @@ const char descriptor_table_protodef_component_2fposetracker_2fv1_2fpose_5ftrack
   "v1.GetGeometriesRequest\032%.viam.common.v1"
   ".GetGeometriesResponse\"=\202\323\344\223\0027\0225/viam/ap"
   "i/v1/component/pose_tracker/{name}/geome"
-  "triesB5\n\025com.viam.component.v1Z\034go.viam."
-  "com/api/component/v1b\006proto3"
+  "tries\022\224\001\n\013Get3DModels\022\".viam.common.v1.G"
+  "et3DModelsRequest\032#.viam.common.v1.Get3D"
+  "ModelsResponse\"<\202\323\344\223\0026\0224/viam/api/v1/com"
+  "ponent/pose_tracker/{name}/3d_modelsB5\n\025"
+  "com.viam.component.v1Z\034go.viam.com/api/c"
+  "omponent/v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2fposetracker_2fv1_2fpose_5ftracker_2eproto_deps[3] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -148,7 +152,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2fposetra
 };
 static ::_pbi::once_flag descriptor_table_component_2fposetracker_2fv1_2fpose_5ftracker_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2fposetracker_2fv1_2fpose_5ftracker_2eproto = {
-    false, false, 1188, descriptor_table_protodef_component_2fposetracker_2fv1_2fpose_5ftracker_2eproto,
+    false, false, 1339, descriptor_table_protodef_component_2fposetracker_2fv1_2fpose_5ftracker_2eproto,
     "component/posetracker/v1/pose_tracker.proto",
     &descriptor_table_component_2fposetracker_2fv1_2fpose_5ftracker_2eproto_once, descriptor_table_component_2fposetracker_2fv1_2fpose_5ftracker_2eproto_deps, 3, 3,
     schemas, file_default_instances, TableStruct_component_2fposetracker_2fv1_2fpose_5ftracker_2eproto::offsets,

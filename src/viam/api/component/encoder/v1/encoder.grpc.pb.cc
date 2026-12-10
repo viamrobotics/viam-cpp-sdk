@@ -31,6 +31,7 @@ static const char* EncoderService_method_names[] = {
   "/viam.component.encoder.v1.EncoderService/DoCommand",
   "/viam.component.encoder.v1.EncoderService/GetStatus",
   "/viam.component.encoder.v1.EncoderService/GetGeometries",
+  "/viam.component.encoder.v1.EncoderService/Get3DModels",
 };
 
 std::unique_ptr< EncoderService::Stub> EncoderService::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
@@ -46,6 +47,7 @@ EncoderService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& cha
   , rpcmethod_DoCommand_(EncoderService_method_names[3], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_GetStatus_(EncoderService_method_names[4], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_GetGeometries_(EncoderService_method_names[5], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_Get3DModels_(EncoderService_method_names[6], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
 
 ::grpc::Status EncoderService::Stub::GetPosition(::grpc::ClientContext* context, const ::viam::component::encoder::v1::GetPositionRequest& request, ::viam::component::encoder::v1::GetPositionResponse* response) {
@@ -186,6 +188,29 @@ void EncoderService::Stub::async::GetGeometries(::grpc::ClientContext* context, 
   return result;
 }
 
+::grpc::Status EncoderService::Stub::Get3DModels(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest& request, ::viam::common::v1::Get3DModelsResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::viam::common::v1::Get3DModelsRequest, ::viam::common::v1::Get3DModelsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_Get3DModels_, context, request, response);
+}
+
+void EncoderService::Stub::async::Get3DModels(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest* request, ::viam::common::v1::Get3DModelsResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::viam::common::v1::Get3DModelsRequest, ::viam::common::v1::Get3DModelsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_Get3DModels_, context, request, response, std::move(f));
+}
+
+void EncoderService::Stub::async::Get3DModels(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest* request, ::viam::common::v1::Get3DModelsResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_Get3DModels_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::common::v1::Get3DModelsResponse>* EncoderService::Stub::PrepareAsyncGet3DModelsRaw(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::viam::common::v1::Get3DModelsResponse, ::viam::common::v1::Get3DModelsRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_Get3DModels_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::common::v1::Get3DModelsResponse>* EncoderService::Stub::AsyncGet3DModelsRaw(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncGet3DModelsRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
 EncoderService::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       EncoderService_method_names[0],
@@ -247,6 +272,16 @@ EncoderService::Service::Service() {
              ::viam::common::v1::GetGeometriesResponse* resp) {
                return service->GetGeometries(ctx, req, resp);
              }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      EncoderService_method_names[6],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< EncoderService::Service, ::viam::common::v1::Get3DModelsRequest, ::viam::common::v1::Get3DModelsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](EncoderService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::viam::common::v1::Get3DModelsRequest* req,
+             ::viam::common::v1::Get3DModelsResponse* resp) {
+               return service->Get3DModels(ctx, req, resp);
+             }, this)));
 }
 
 EncoderService::Service::~Service() {
@@ -288,6 +323,13 @@ EncoderService::Service::~Service() {
 }
 
 ::grpc::Status EncoderService::Service::GetGeometries(::grpc::ServerContext* context, const ::viam::common::v1::GetGeometriesRequest* request, ::viam::common::v1::GetGeometriesResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status EncoderService::Service::Get3DModels(::grpc::ServerContext* context, const ::viam::common::v1::Get3DModelsRequest* request, ::viam::common::v1::Get3DModelsResponse* response) {
   (void) context;
   (void) request;
   (void) response;

@@ -222,7 +222,8 @@ PROTOBUF_CONSTEXPR ServiceConfig::ServiceConfig(
   , model_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
   , api_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
   , attributes_(nullptr)
-  , log_configuration_(nullptr){}
+  , log_configuration_(nullptr)
+  , frame_(nullptr){}
 struct ServiceConfigDefaultTypeInternal {
   PROTOBUF_CONSTEXPR ServiceConfigDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -950,6 +951,7 @@ const uint32_t TableStruct_app_2fv1_2frobot_2eproto::offsets[] PROTOBUF_SECTION_
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::ServiceConfig, api_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::ServiceConfig, service_configs_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::ServiceConfig, log_configuration_),
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::ServiceConfig, frame_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::NetworkConfig, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1335,44 +1337,44 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 131, 139, -1, sizeof(::viam::app::v1::ProcessConfig_EnvEntry_DoNotUse)},
   { 141, -1, -1, sizeof(::viam::app::v1::ProcessConfig)},
   { 157, -1, -1, sizeof(::viam::app::v1::ServiceConfig)},
-  { 172, -1, -1, sizeof(::viam::app::v1::NetworkConfig)},
-  { 185, -1, -1, sizeof(::viam::app::v1::SessionsConfig)},
-  { 192, -1, -1, sizeof(::viam::app::v1::TrafficTunnelEndpoint)},
-  { 200, 210, -1, sizeof(::viam::app::v1::AuthConfig)},
-  { 214, -1, -1, sizeof(::viam::app::v1::UserPermission)},
-  { 223, -1, -1, sizeof(::viam::app::v1::User)},
-  { 231, -1, -1, sizeof(::viam::app::v1::Permission)},
-  { 239, -1, -1, sizeof(::viam::app::v1::JWKSFile)},
-  { 246, -1, -1, sizeof(::viam::app::v1::ExternalAuthConfig)},
-  { 253, -1, -1, sizeof(::viam::app::v1::AuthHandlerConfig)},
-  { 261, -1, -1, sizeof(::viam::app::v1::Frame)},
-  { 271, -1, -1, sizeof(::viam::app::v1::LogConfiguration)},
-  { 278, -1, -1, sizeof(::viam::app::v1::Translation)},
-  { 287, -1, -1, sizeof(::viam::app::v1::Orientation_NoOrientation)},
-  { 293, -1, -1, sizeof(::viam::app::v1::Orientation_OrientationVectorRadians)},
-  { 303, -1, -1, sizeof(::viam::app::v1::Orientation_OrientationVectorDegrees)},
-  { 313, -1, -1, sizeof(::viam::app::v1::Orientation_EulerAngles)},
-  { 322, -1, -1, sizeof(::viam::app::v1::Orientation_AxisAngles)},
-  { 332, -1, -1, sizeof(::viam::app::v1::Orientation_Quaternion)},
-  { 342, -1, -1, sizeof(::viam::app::v1::Orientation)},
-  { 355, -1, -1, sizeof(::viam::app::v1::RemoteConfig)},
-  { 372, -1, -1, sizeof(::viam::app::v1::RemoteAuth_Credentials)},
-  { 380, -1, -1, sizeof(::viam::app::v1::RemoteAuth)},
-  { 388, 404, -1, sizeof(::viam::app::v1::AgentInfo)},
-  { 414, -1, -1, sizeof(::viam::app::v1::ModuleVersionInfo)},
-  { 427, 435, -1, sizeof(::viam::app::v1::ConfigRequest)},
-  { 437, -1, -1, sizeof(::viam::app::v1::ConfigResponse)},
-  { 444, -1, -1, sizeof(::viam::app::v1::CertificateRequest)},
-  { 451, -1, -1, sizeof(::viam::app::v1::CertificateResponse)},
-  { 460, -1, -1, sizeof(::viam::app::v1::LogRequest)},
-  { 468, -1, -1, sizeof(::viam::app::v1::LogResponse)},
-  { 474, -1, -1, sizeof(::viam::app::v1::NeedsRestartRequest)},
-  { 481, -1, -1, sizeof(::viam::app::v1::NeedsRestartResponse)},
-  { 490, 498, -1, sizeof(::viam::app::v1::ModuleConfig_EnvEntry_DoNotUse)},
-  { 500, -1, -1, sizeof(::viam::app::v1::ModuleConfig)},
-  { 515, -1, -1, sizeof(::viam::app::v1::PackageConfig)},
-  { 526, -1, -1, sizeof(::viam::app::v1::MaintenanceConfig)},
-  { 535, -1, -1, sizeof(::viam::app::v1::FollowPartRef)},
+  { 173, -1, -1, sizeof(::viam::app::v1::NetworkConfig)},
+  { 186, -1, -1, sizeof(::viam::app::v1::SessionsConfig)},
+  { 193, -1, -1, sizeof(::viam::app::v1::TrafficTunnelEndpoint)},
+  { 201, 211, -1, sizeof(::viam::app::v1::AuthConfig)},
+  { 215, -1, -1, sizeof(::viam::app::v1::UserPermission)},
+  { 224, -1, -1, sizeof(::viam::app::v1::User)},
+  { 232, -1, -1, sizeof(::viam::app::v1::Permission)},
+  { 240, -1, -1, sizeof(::viam::app::v1::JWKSFile)},
+  { 247, -1, -1, sizeof(::viam::app::v1::ExternalAuthConfig)},
+  { 254, -1, -1, sizeof(::viam::app::v1::AuthHandlerConfig)},
+  { 262, -1, -1, sizeof(::viam::app::v1::Frame)},
+  { 272, -1, -1, sizeof(::viam::app::v1::LogConfiguration)},
+  { 279, -1, -1, sizeof(::viam::app::v1::Translation)},
+  { 288, -1, -1, sizeof(::viam::app::v1::Orientation_NoOrientation)},
+  { 294, -1, -1, sizeof(::viam::app::v1::Orientation_OrientationVectorRadians)},
+  { 304, -1, -1, sizeof(::viam::app::v1::Orientation_OrientationVectorDegrees)},
+  { 314, -1, -1, sizeof(::viam::app::v1::Orientation_EulerAngles)},
+  { 323, -1, -1, sizeof(::viam::app::v1::Orientation_AxisAngles)},
+  { 333, -1, -1, sizeof(::viam::app::v1::Orientation_Quaternion)},
+  { 343, -1, -1, sizeof(::viam::app::v1::Orientation)},
+  { 356, -1, -1, sizeof(::viam::app::v1::RemoteConfig)},
+  { 373, -1, -1, sizeof(::viam::app::v1::RemoteAuth_Credentials)},
+  { 381, -1, -1, sizeof(::viam::app::v1::RemoteAuth)},
+  { 389, 405, -1, sizeof(::viam::app::v1::AgentInfo)},
+  { 415, -1, -1, sizeof(::viam::app::v1::ModuleVersionInfo)},
+  { 428, 436, -1, sizeof(::viam::app::v1::ConfigRequest)},
+  { 438, -1, -1, sizeof(::viam::app::v1::ConfigResponse)},
+  { 445, -1, -1, sizeof(::viam::app::v1::CertificateRequest)},
+  { 452, -1, -1, sizeof(::viam::app::v1::CertificateResponse)},
+  { 461, -1, -1, sizeof(::viam::app::v1::LogRequest)},
+  { 469, -1, -1, sizeof(::viam::app::v1::LogResponse)},
+  { 475, -1, -1, sizeof(::viam::app::v1::NeedsRestartRequest)},
+  { 482, -1, -1, sizeof(::viam::app::v1::NeedsRestartResponse)},
+  { 491, 499, -1, sizeof(::viam::app::v1::ModuleConfig_EnvEntry_DoNotUse)},
+  { 501, -1, -1, sizeof(::viam::app::v1::ModuleConfig)},
+  { 516, -1, -1, sizeof(::viam::app::v1::PackageConfig)},
+  { 527, -1, -1, sizeof(::viam::app::v1::MaintenanceConfig)},
+  { 536, -1, -1, sizeof(::viam::app::v1::FollowPartRef)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -1509,7 +1511,7 @@ const char descriptor_table_protodef_app_2fv1_2frobot_2eproto[] PROTOBUF_SECTION
   "\0132#.viam.app.v1.ProcessConfig.EnvEntryR\003"
   "env\022\032\n\010username\030\n \001(\tR\010username\0326\n\010EnvEn"
   "try\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005va"
-  "lue:\0028\001\"\217\003\n\rServiceConfig\022\022\n\004name\030\001 \001(\tR"
+  "lue:\0028\001\"\271\003\n\rServiceConfig\022\022\n\004name\030\001 \001(\tR"
   "\004name\022\034\n\tnamespace\030\002 \001(\tR\tnamespace\022\022\n\004t"
   "ype\030\003 \001(\tR\004type\0227\n\nattributes\030\004 \001(\0132\027.go"
   "ogle.protobuf.StructR\nattributes\022\035\n\ndepe"
@@ -1519,160 +1521,161 @@ const char descriptor_table_protodef_app_2fv1_2frobot_2eproto[] PROTOBUF_SECTION
   "iceConfigB\032\232\204\236\003\025json:\"service_config\"R\016s"
   "erviceConfigs\022J\n\021log_configuration\030\013 \001(\013"
   "2\035.viam.app.v1.LogConfigurationR\020logConf"
-  "iguration\"\272\002\n\rNetworkConfig\022\022\n\004fqdn\030\001 \001("
-  "\tR\004fqdn\022!\n\014bind_address\030\002 \001(\tR\013bindAddre"
-  "ss\022\"\n\rtls_cert_file\030\003 \001(\tR\013tlsCertFile\022 "
-  "\n\014tls_key_file\030\004 \001(\tR\ntlsKeyFile\0227\n\010sess"
-  "ions\030\005 \001(\0132\033.viam.app.v1.SessionsConfigR"
-  "\010sessions\022\\\n\030traffic_tunnel_endpoints\030\006 "
-  "\003(\0132\".viam.app.v1.TrafficTunnelEndpointR"
-  "\026trafficTunnelEndpoints\022\025\n\006no_tls\030\007 \001(\010R"
-  "\005noTls\"V\n\016SessionsConfig\022D\n\020heartbeat_wi"
-  "ndow\030\001 \001(\0132\031.google.protobuf.DurationR\017h"
-  "eartbeatWindow\"u\n\025TrafficTunnelEndpoint\022"
-  "\022\n\004port\030\001 \001(\005R\004port\022H\n\022connection_timeou"
-  "t\030\002 \001(\0132\031.google.protobuf.DurationR\021conn"
-  "ectionTimeout\"\255\002\n\nAuthConfig\022:\n\010handlers"
-  "\030\001 \003(\0132\036.viam.app.v1.AuthHandlerConfigR\010"
-  "handlers\022*\n\021tls_auth_entities\030\002 \003(\tR\017tls"
-  "AuthEntities\022V\n\024external_auth_config\030\003 \001"
-  "(\0132\037.viam.app.v1.ExternalAuthConfigH\000R\022e"
-  "xternalAuthConfig\210\001\001\022F\n\020user_permissions"
-  "\030\004 \003(\0132\033.viam.app.v1.UserPermissionR\017use"
-  "rPermissionsB\027\n\025_external_auth_config\"\233\001"
-  "\n\016UserPermission\022\'\n\005users\030\003 \003(\0132\021.viam.a"
-  "pp.v1.UserR\005users\0229\n\013permissions\030\002 \003(\0132\027"
-  ".viam.app.v1.PermissionR\013permissions\022%\n\004"
-  "user\030\001 \001(\0132\021.viam.app.v1.UserR\004user\"*\n\004U"
-  "ser\022\022\n\004type\030\001 \001(\tR\004type\022\016\n\002id\030\002 \001(\tR\002id\""
-  "S\n\nPermission\022\034\n\tresources\030\001 \003(\tR\tresour"
-  "ces\022\'\n\017allowed_methods\030\002 \003(\tR\016allowedMet"
-  "hods\"7\n\010JWKSFile\022+\n\004json\030\001 \001(\0132\027.google."
-  "protobuf.StructR\004json\"\?\n\022ExternalAuthCon"
-  "fig\022)\n\004jwks\030\001 \001(\0132\025.viam.app.v1.JWKSFile"
-  "R\004jwks\"v\n\021AuthHandlerConfig\0220\n\004type\030\001 \001("
-  "\0162\034.viam.app.v1.CredentialsTypeR\004type\022/\n"
-  "\006config\030\005 \001(\0132\027.google.protobuf.StructR\006"
-  "config\"\315\001\n\005Frame\022\026\n\006parent\030\001 \001(\tR\006parent"
-  "\022:\n\013translation\030\002 \001(\0132\030.viam.app.v1.Tran"
-  "slationR\013translation\022:\n\013orientation\030\003 \001("
-  "\0132\030.viam.app.v1.OrientationR\013orientation"
-  "\0224\n\010geometry\030\004 \001(\0132\030.viam.common.v1.Geom"
-  "etryR\010geometry\"(\n\020LogConfiguration\022\024\n\005le"
-  "vel\030\001 \001(\tR\005level\"7\n\013Translation\022\014\n\001x\030\001 \001"
-  "(\001R\001x\022\014\n\001y\030\002 \001(\001R\001y\022\014\n\001z\030\003 \001(\001R\001z\"\320\007\n\013Or"
-  "ientation\022O\n\016no_orientation\030\001 \001(\0132&.viam"
-  ".app.v1.Orientation.NoOrientationH\000R\rnoO"
-  "rientation\022Z\n\016vector_radians\030\002 \001(\01321.via"
-  "m.app.v1.Orientation.OrientationVectorRa"
-  "diansH\000R\rvectorRadians\022Z\n\016vector_degrees"
-  "\030\003 \001(\01321.viam.app.v1.Orientation.Orienta"
-  "tionVectorDegreesH\000R\rvectorDegrees\022I\n\014eu"
-  "ler_angles\030\004 \001(\0132$.viam.app.v1.Orientati"
-  "on.EulerAnglesH\000R\013eulerAngles\022F\n\013axis_an"
-  "gles\030\005 \001(\0132#.viam.app.v1.Orientation.Axi"
-  "sAnglesH\000R\naxisAngles\022E\n\nquaternion\030\006 \001("
-  "\0132#.viam.app.v1.Orientation.QuaternionH\000"
-  "R\nquaternion\032\017\n\rNoOrientation\032j\n\030Orienta"
-  "tionVectorRadians\022$\n\005theta\030\001 \001(\001B\016\232\204\236\003\tj"
-  "son:\"th\"R\005theta\022\014\n\001x\030\002 \001(\001R\001x\022\014\n\001y\030\003 \001(\001"
-  "R\001y\022\014\n\001z\030\004 \001(\001R\001z\032j\n\030OrientationVectorDe"
-  "grees\022$\n\005theta\030\001 \001(\001B\016\232\204\236\003\tjson:\"th\"R\005th"
-  "eta\022\014\n\001x\030\002 \001(\001R\001x\022\014\n\001y\030\003 \001(\001R\001y\022\014\n\001z\030\004 \001"
-  "(\001R\001z\032I\n\013EulerAngles\022\022\n\004roll\030\001 \001(\001R\004roll"
-  "\022\024\n\005pitch\030\002 \001(\001R\005pitch\022\020\n\003yaw\030\003 \001(\001R\003yaw"
-  "\032\\\n\nAxisAngles\022$\n\005theta\030\001 \001(\001B\016\232\204\236\003\tjson"
-  ":\"th\"R\005theta\022\014\n\001x\030\002 \001(\001R\001x\022\014\n\001y\030\003 \001(\001R\001y"
-  "\022\014\n\001z\030\004 \001(\001R\001z\032D\n\nQuaternion\022\014\n\001w\030\001 \001(\001R"
-  "\001w\022\014\n\001x\030\002 \001(\001R\001x\022\014\n\001y\030\003 \001(\001R\001y\022\014\n\001z\030\004 \001("
-  "\001R\001zB\006\n\004type\"\215\004\n\014RemoteConfig\022\022\n\004name\030\001 "
-  "\001(\tR\004name\022\030\n\007address\030\002 \001(\tR\007address\022(\n\005f"
-  "rame\030\003 \001(\0132\022.viam.app.v1.FrameR\005frame\022+\n"
-  "\004auth\030\004 \001(\0132\027.viam.app.v1.RemoteAuthR\004au"
-  "th\022\035\n\nmanaged_by\030\005 \001(\tR\tmanagedBy\022\032\n\010ins"
-  "ecure\030\006 \001(\010R\010insecure\022U\n\031connection_chec"
-  "k_interval\030\007 \001(\0132\031.google.protobuf.Durat"
-  "ionR\027connectionCheckInterval\022H\n\022reconnec"
-  "t_interval\030\010 \001(\0132\031.google.protobuf.Durat"
-  "ionR\021reconnectInterval\022l\n\017service_config"
-  "s\030\t \003(\0132\'.viam.app.v1.ResourceLevelServi"
-  "ceConfigB\032\232\204\236\003\025json:\"service_config\"R\016se"
-  "rviceConfigs\022\026\n\006secret\030\n \001(\tR\006secret\022\026\n\006"
-  "prefix\030\013 \001(\tR\006prefix\"\306\001\n\nRemoteAuth\022E\n\013c"
-  "redentials\030\001 \001(\0132#.viam.app.v1.RemoteAut"
-  "h.CredentialsR\013credentials\022\026\n\006entity\030\002 \001"
-  "(\tR\006entity\032Y\n\013Credentials\0220\n\004type\030\001 \001(\0162"
-  "\034.viam.app.v1.CredentialsTypeR\004type\022\030\n\007p"
-  "ayload\030\002 \001(\tR\007payload\"\224\003\n\tAgentInfo\022\022\n\004h"
-  "ost\030\001 \001(\tR\004host\022\016\n\002os\030\002 \001(\tR\002os\022\020\n\003ips\030\003"
-  " \003(\tR\003ips\022\030\n\007version\030\004 \001(\tR\007version\022!\n\014g"
-  "it_revision\030\005 \001(\tR\013gitRevision\022\037\n\010platfo"
-  "rm\030\006 \001(\tH\000R\010platform\210\001\001\022#\n\rplatform_tags"
-  "\030\007 \003(\tR\014platformTags\022G\n\017module_versions\030"
-  "\010 \003(\0132\036.viam.app.v1.ModuleVersionInfoR\016m"
-  "oduleVersions\022G\n\022viam_server_uptime\030\t \001("
-  "\0132\031.google.protobuf.DurationR\020viamServer"
-  "Uptime\022/\n\023reconfigure_blocked\030\n \001(\010R\022rec"
-  "onfigureBlockedB\013\n\t_platform\"\303\002\n\021ModuleV"
-  "ersionInfo\022\033\n\tmodule_id\030\001 \001(\tR\010moduleId\022"
-  "\037\n\013module_name\030\010 \001(\tR\nmoduleName\022\'\n\017runn"
-  "ing_version\030\002 \001(\tR\016runningVersion\022:\n\013run"
-  "ning_for\030\003 \001(\0132\031.google.protobuf.Duratio"
-  "nR\nrunningFor\0227\n\005state\030\004 \001(\0162!.viam.robo"
-  "t.v1.ModuleStatus.StateR\005state\0221\n\024consec"
-  "utive_failures\030\006 \001(\rR\023consecutiveFailure"
-  "s\022\037\n\013ready_count\030\007 \001(\rR\nreadyCount\"j\n\rCo"
-  "nfigRequest\022\016\n\002id\030\001 \001(\tR\002id\022:\n\nagent_inf"
-  "o\030\002 \001(\0132\026.viam.app.v1.AgentInfoH\000R\tagent"
-  "Info\210\001\001B\r\n\013_agent_info\"B\n\016ConfigResponse"
-  "\0220\n\006config\030\001 \001(\0132\030.viam.app.v1.RobotConf"
-  "igR\006config\"$\n\022CertificateRequest\022\016\n\002id\030\001"
-  " \001(\tR\002id\"v\n\023CertificateResponse\022\016\n\002id\030\001 "
-  "\001(\tR\002id\022\'\n\017tls_certificate\030\002 \001(\tR\016tlsCer"
-  "tificate\022&\n\017tls_private_key\030\003 \001(\tR\rtlsPr"
-  "ivateKey\"J\n\nLogRequest\022\016\n\002id\030\001 \001(\tR\002id\022,"
-  "\n\004logs\030\002 \003(\0132\030.viam.common.v1.LogEntryR\004"
-  "logs\"\r\n\013LogResponse\"%\n\023NeedsRestartReque"
-  "st\022\016\n\002id\030\001 \001(\tR\002id\"\232\001\n\024NeedsRestartRespo"
-  "nse\022\016\n\002id\030\001 \001(\tR\002id\022!\n\014must_restart\030\002 \001("
-  "\010R\013mustRestart\022O\n\026restart_check_interval"
-  "\030\003 \001(\0132\031.google.protobuf.DurationR\024resta"
-  "rtCheckInterval\"\216\003\n\014ModuleConfig\022\022\n\004name"
-  "\030\001 \001(\tR\004name\022\022\n\004path\030\002 \001(\tR\004path\022\033\n\tlog_"
-  "level\030\003 \001(\tR\010logLevel\022\022\n\004type\030\004 \001(\tR\004typ"
-  "e\022\033\n\tmodule_id\030\005 \001(\tR\010moduleId\0224\n\003env\030\006 "
-  "\003(\0132\".viam.app.v1.ModuleConfig.EnvEntryR"
-  "\003env\0228\n\006status\030\007 \001(\0132 .viam.app.v1.AppVa"
-  "lidationStatusR\006status\022E\n\021first_run_time"
-  "out\030\010 \001(\0132\031.google.protobuf.DurationR\017fi"
-  "rstRunTimeout\022\031\n\010tcp_mode\030\t \001(\010R\007tcpMode"
-  "\0326\n\010EnvEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030"
-  "\002 \001(\tR\005value:\0028\001\"\245\001\n\rPackageConfig\022\022\n\004na"
-  "me\030\001 \001(\tR\004name\022\030\n\007package\030\002 \001(\tR\007package"
-  "\022\030\n\007version\030\003 \001(\tR\007version\022\022\n\004type\030\004 \001(\t"
-  "R\004type\0228\n\006status\030\005 \001(\0132 .viam.app.v1.App"
-  "ValidationStatusR\006status\"\307\001\n\021Maintenance"
-  "Config\022=\n\013sensor_name\030\001 \001(\0132\034.viam.commo"
-  "n.v1.ResourceNameR\nsensorName\0226\n\027mainten"
-  "ance_allowed_key\030\002 \001(\tR\025maintenanceAllow"
-  "edKey\022;\n\013follow_part\030\003 \001(\0132\032.viam.app.v1"
-  ".FollowPartRefR\nfollowPart\"V\n\rFollowPart"
-  "Ref\022\030\n\007address\030\001 \001(\tR\007address\022+\n\004auth\030\002 "
-  "\001(\0132\027.viam.app.v1.RemoteAuthR\004auth*\277\001\n\017C"
-  "redentialsType\022 \n\034CREDENTIALS_TYPE_UNSPE"
-  "CIFIED\020\000\022\035\n\031CREDENTIALS_TYPE_INTERNAL\020\001\022"
-  "\034\n\030CREDENTIALS_TYPE_API_KEY\020\002\022!\n\035CREDENT"
-  "IALS_TYPE_ROBOT_SECRET\020\003\022*\n&CREDENTIALS_"
-  "TYPE_ROBOT_LOCATION_SECRET\020\0042\262\002\n\014RobotSe"
-  "rvice\022A\n\006Config\022\032.viam.app.v1.ConfigRequ"
-  "est\032\033.viam.app.v1.ConfigResponse\022P\n\013Cert"
-  "ificate\022\037.viam.app.v1.CertificateRequest"
-  "\032 .viam.app.v1.CertificateResponse\0228\n\003Lo"
-  "g\022\027.viam.app.v1.LogRequest\032\030.viam.app.v1"
-  ".LogResponse\022S\n\014NeedsRestart\022 .viam.app."
-  "v1.NeedsRestartRequest\032!.viam.app.v1.Nee"
-  "dsRestartResponseB\030Z\026go.viam.com/api/app"
-  "/v1b\006proto3"
+  "iguration\022(\n\005frame\030\014 \001(\0132\022.viam.app.v1.F"
+  "rameR\005frame\"\272\002\n\rNetworkConfig\022\022\n\004fqdn\030\001 "
+  "\001(\tR\004fqdn\022!\n\014bind_address\030\002 \001(\tR\013bindAdd"
+  "ress\022\"\n\rtls_cert_file\030\003 \001(\tR\013tlsCertFile"
+  "\022 \n\014tls_key_file\030\004 \001(\tR\ntlsKeyFile\0227\n\010se"
+  "ssions\030\005 \001(\0132\033.viam.app.v1.SessionsConfi"
+  "gR\010sessions\022\\\n\030traffic_tunnel_endpoints\030"
+  "\006 \003(\0132\".viam.app.v1.TrafficTunnelEndpoin"
+  "tR\026trafficTunnelEndpoints\022\025\n\006no_tls\030\007 \001("
+  "\010R\005noTls\"V\n\016SessionsConfig\022D\n\020heartbeat_"
+  "window\030\001 \001(\0132\031.google.protobuf.DurationR"
+  "\017heartbeatWindow\"u\n\025TrafficTunnelEndpoin"
+  "t\022\022\n\004port\030\001 \001(\005R\004port\022H\n\022connection_time"
+  "out\030\002 \001(\0132\031.google.protobuf.DurationR\021co"
+  "nnectionTimeout\"\255\002\n\nAuthConfig\022:\n\010handle"
+  "rs\030\001 \003(\0132\036.viam.app.v1.AuthHandlerConfig"
+  "R\010handlers\022*\n\021tls_auth_entities\030\002 \003(\tR\017t"
+  "lsAuthEntities\022V\n\024external_auth_config\030\003"
+  " \001(\0132\037.viam.app.v1.ExternalAuthConfigH\000R"
+  "\022externalAuthConfig\210\001\001\022F\n\020user_permissio"
+  "ns\030\004 \003(\0132\033.viam.app.v1.UserPermissionR\017u"
+  "serPermissionsB\027\n\025_external_auth_config\""
+  "\233\001\n\016UserPermission\022\'\n\005users\030\003 \003(\0132\021.viam"
+  ".app.v1.UserR\005users\0229\n\013permissions\030\002 \003(\013"
+  "2\027.viam.app.v1.PermissionR\013permissions\022%"
+  "\n\004user\030\001 \001(\0132\021.viam.app.v1.UserR\004user\"*\n"
+  "\004User\022\022\n\004type\030\001 \001(\tR\004type\022\016\n\002id\030\002 \001(\tR\002i"
+  "d\"S\n\nPermission\022\034\n\tresources\030\001 \003(\tR\treso"
+  "urces\022\'\n\017allowed_methods\030\002 \003(\tR\016allowedM"
+  "ethods\"7\n\010JWKSFile\022+\n\004json\030\001 \001(\0132\027.googl"
+  "e.protobuf.StructR\004json\"\?\n\022ExternalAuthC"
+  "onfig\022)\n\004jwks\030\001 \001(\0132\025.viam.app.v1.JWKSFi"
+  "leR\004jwks\"v\n\021AuthHandlerConfig\0220\n\004type\030\001 "
+  "\001(\0162\034.viam.app.v1.CredentialsTypeR\004type\022"
+  "/\n\006config\030\005 \001(\0132\027.google.protobuf.Struct"
+  "R\006config\"\315\001\n\005Frame\022\026\n\006parent\030\001 \001(\tR\006pare"
+  "nt\022:\n\013translation\030\002 \001(\0132\030.viam.app.v1.Tr"
+  "anslationR\013translation\022:\n\013orientation\030\003 "
+  "\001(\0132\030.viam.app.v1.OrientationR\013orientati"
+  "on\0224\n\010geometry\030\004 \001(\0132\030.viam.common.v1.Ge"
+  "ometryR\010geometry\"(\n\020LogConfiguration\022\024\n\005"
+  "level\030\001 \001(\tR\005level\"7\n\013Translation\022\014\n\001x\030\001"
+  " \001(\001R\001x\022\014\n\001y\030\002 \001(\001R\001y\022\014\n\001z\030\003 \001(\001R\001z\"\320\007\n\013"
+  "Orientation\022O\n\016no_orientation\030\001 \001(\0132&.vi"
+  "am.app.v1.Orientation.NoOrientationH\000R\rn"
+  "oOrientation\022Z\n\016vector_radians\030\002 \001(\01321.v"
+  "iam.app.v1.Orientation.OrientationVector"
+  "RadiansH\000R\rvectorRadians\022Z\n\016vector_degre"
+  "es\030\003 \001(\01321.viam.app.v1.Orientation.Orien"
+  "tationVectorDegreesH\000R\rvectorDegrees\022I\n\014"
+  "euler_angles\030\004 \001(\0132$.viam.app.v1.Orienta"
+  "tion.EulerAnglesH\000R\013eulerAngles\022F\n\013axis_"
+  "angles\030\005 \001(\0132#.viam.app.v1.Orientation.A"
+  "xisAnglesH\000R\naxisAngles\022E\n\nquaternion\030\006 "
+  "\001(\0132#.viam.app.v1.Orientation.Quaternion"
+  "H\000R\nquaternion\032\017\n\rNoOrientation\032j\n\030Orien"
+  "tationVectorRadians\022$\n\005theta\030\001 \001(\001B\016\232\204\236\003"
+  "\tjson:\"th\"R\005theta\022\014\n\001x\030\002 \001(\001R\001x\022\014\n\001y\030\003 \001"
+  "(\001R\001y\022\014\n\001z\030\004 \001(\001R\001z\032j\n\030OrientationVector"
+  "Degrees\022$\n\005theta\030\001 \001(\001B\016\232\204\236\003\tjson:\"th\"R\005"
+  "theta\022\014\n\001x\030\002 \001(\001R\001x\022\014\n\001y\030\003 \001(\001R\001y\022\014\n\001z\030\004"
+  " \001(\001R\001z\032I\n\013EulerAngles\022\022\n\004roll\030\001 \001(\001R\004ro"
+  "ll\022\024\n\005pitch\030\002 \001(\001R\005pitch\022\020\n\003yaw\030\003 \001(\001R\003y"
+  "aw\032\\\n\nAxisAngles\022$\n\005theta\030\001 \001(\001B\016\232\204\236\003\tjs"
+  "on:\"th\"R\005theta\022\014\n\001x\030\002 \001(\001R\001x\022\014\n\001y\030\003 \001(\001R"
+  "\001y\022\014\n\001z\030\004 \001(\001R\001z\032D\n\nQuaternion\022\014\n\001w\030\001 \001("
+  "\001R\001w\022\014\n\001x\030\002 \001(\001R\001x\022\014\n\001y\030\003 \001(\001R\001y\022\014\n\001z\030\004 "
+  "\001(\001R\001zB\006\n\004type\"\215\004\n\014RemoteConfig\022\022\n\004name\030"
+  "\001 \001(\tR\004name\022\030\n\007address\030\002 \001(\tR\007address\022(\n"
+  "\005frame\030\003 \001(\0132\022.viam.app.v1.FrameR\005frame\022"
+  "+\n\004auth\030\004 \001(\0132\027.viam.app.v1.RemoteAuthR\004"
+  "auth\022\035\n\nmanaged_by\030\005 \001(\tR\tmanagedBy\022\032\n\010i"
+  "nsecure\030\006 \001(\010R\010insecure\022U\n\031connection_ch"
+  "eck_interval\030\007 \001(\0132\031.google.protobuf.Dur"
+  "ationR\027connectionCheckInterval\022H\n\022reconn"
+  "ect_interval\030\010 \001(\0132\031.google.protobuf.Dur"
+  "ationR\021reconnectInterval\022l\n\017service_conf"
+  "igs\030\t \003(\0132\'.viam.app.v1.ResourceLevelSer"
+  "viceConfigB\032\232\204\236\003\025json:\"service_config\"R\016"
+  "serviceConfigs\022\026\n\006secret\030\n \001(\tR\006secret\022\026"
+  "\n\006prefix\030\013 \001(\tR\006prefix\"\306\001\n\nRemoteAuth\022E\n"
+  "\013credentials\030\001 \001(\0132#.viam.app.v1.RemoteA"
+  "uth.CredentialsR\013credentials\022\026\n\006entity\030\002"
+  " \001(\tR\006entity\032Y\n\013Credentials\0220\n\004type\030\001 \001("
+  "\0162\034.viam.app.v1.CredentialsTypeR\004type\022\030\n"
+  "\007payload\030\002 \001(\tR\007payload\"\224\003\n\tAgentInfo\022\022\n"
+  "\004host\030\001 \001(\tR\004host\022\016\n\002os\030\002 \001(\tR\002os\022\020\n\003ips"
+  "\030\003 \003(\tR\003ips\022\030\n\007version\030\004 \001(\tR\007version\022!\n"
+  "\014git_revision\030\005 \001(\tR\013gitRevision\022\037\n\010plat"
+  "form\030\006 \001(\tH\000R\010platform\210\001\001\022#\n\rplatform_ta"
+  "gs\030\007 \003(\tR\014platformTags\022G\n\017module_version"
+  "s\030\010 \003(\0132\036.viam.app.v1.ModuleVersionInfoR"
+  "\016moduleVersions\022G\n\022viam_server_uptime\030\t "
+  "\001(\0132\031.google.protobuf.DurationR\020viamServ"
+  "erUptime\022/\n\023reconfigure_blocked\030\n \001(\010R\022r"
+  "econfigureBlockedB\013\n\t_platform\"\303\002\n\021Modul"
+  "eVersionInfo\022\033\n\tmodule_id\030\001 \001(\tR\010moduleI"
+  "d\022\037\n\013module_name\030\010 \001(\tR\nmoduleName\022\'\n\017ru"
+  "nning_version\030\002 \001(\tR\016runningVersion\022:\n\013r"
+  "unning_for\030\003 \001(\0132\031.google.protobuf.Durat"
+  "ionR\nrunningFor\0227\n\005state\030\004 \001(\0162!.viam.ro"
+  "bot.v1.ModuleStatus.StateR\005state\0221\n\024cons"
+  "ecutive_failures\030\006 \001(\rR\023consecutiveFailu"
+  "res\022\037\n\013ready_count\030\007 \001(\rR\nreadyCount\"j\n\r"
+  "ConfigRequest\022\016\n\002id\030\001 \001(\tR\002id\022:\n\nagent_i"
+  "nfo\030\002 \001(\0132\026.viam.app.v1.AgentInfoH\000R\tage"
+  "ntInfo\210\001\001B\r\n\013_agent_info\"B\n\016ConfigRespon"
+  "se\0220\n\006config\030\001 \001(\0132\030.viam.app.v1.RobotCo"
+  "nfigR\006config\"$\n\022CertificateRequest\022\016\n\002id"
+  "\030\001 \001(\tR\002id\"v\n\023CertificateResponse\022\016\n\002id\030"
+  "\001 \001(\tR\002id\022\'\n\017tls_certificate\030\002 \001(\tR\016tlsC"
+  "ertificate\022&\n\017tls_private_key\030\003 \001(\tR\rtls"
+  "PrivateKey\"J\n\nLogRequest\022\016\n\002id\030\001 \001(\tR\002id"
+  "\022,\n\004logs\030\002 \003(\0132\030.viam.common.v1.LogEntry"
+  "R\004logs\"\r\n\013LogResponse\"%\n\023NeedsRestartReq"
+  "uest\022\016\n\002id\030\001 \001(\tR\002id\"\232\001\n\024NeedsRestartRes"
+  "ponse\022\016\n\002id\030\001 \001(\tR\002id\022!\n\014must_restart\030\002 "
+  "\001(\010R\013mustRestart\022O\n\026restart_check_interv"
+  "al\030\003 \001(\0132\031.google.protobuf.DurationR\024res"
+  "tartCheckInterval\"\216\003\n\014ModuleConfig\022\022\n\004na"
+  "me\030\001 \001(\tR\004name\022\022\n\004path\030\002 \001(\tR\004path\022\033\n\tlo"
+  "g_level\030\003 \001(\tR\010logLevel\022\022\n\004type\030\004 \001(\tR\004t"
+  "ype\022\033\n\tmodule_id\030\005 \001(\tR\010moduleId\0224\n\003env\030"
+  "\006 \003(\0132\".viam.app.v1.ModuleConfig.EnvEntr"
+  "yR\003env\0228\n\006status\030\007 \001(\0132 .viam.app.v1.App"
+  "ValidationStatusR\006status\022E\n\021first_run_ti"
+  "meout\030\010 \001(\0132\031.google.protobuf.DurationR\017"
+  "firstRunTimeout\022\031\n\010tcp_mode\030\t \001(\010R\007tcpMo"
+  "de\0326\n\010EnvEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005valu"
+  "e\030\002 \001(\tR\005value:\0028\001\"\245\001\n\rPackageConfig\022\022\n\004"
+  "name\030\001 \001(\tR\004name\022\030\n\007package\030\002 \001(\tR\007packa"
+  "ge\022\030\n\007version\030\003 \001(\tR\007version\022\022\n\004type\030\004 \001"
+  "(\tR\004type\0228\n\006status\030\005 \001(\0132 .viam.app.v1.A"
+  "ppValidationStatusR\006status\"\307\001\n\021Maintenan"
+  "ceConfig\022=\n\013sensor_name\030\001 \001(\0132\034.viam.com"
+  "mon.v1.ResourceNameR\nsensorName\0226\n\027maint"
+  "enance_allowed_key\030\002 \001(\tR\025maintenanceAll"
+  "owedKey\022;\n\013follow_part\030\003 \001(\0132\032.viam.app."
+  "v1.FollowPartRefR\nfollowPart\"V\n\rFollowPa"
+  "rtRef\022\030\n\007address\030\001 \001(\tR\007address\022+\n\004auth\030"
+  "\002 \001(\0132\027.viam.app.v1.RemoteAuthR\004auth*\277\001\n"
+  "\017CredentialsType\022 \n\034CREDENTIALS_TYPE_UNS"
+  "PECIFIED\020\000\022\035\n\031CREDENTIALS_TYPE_INTERNAL\020"
+  "\001\022\034\n\030CREDENTIALS_TYPE_API_KEY\020\002\022!\n\035CREDE"
+  "NTIALS_TYPE_ROBOT_SECRET\020\003\022*\n&CREDENTIAL"
+  "S_TYPE_ROBOT_LOCATION_SECRET\020\0042\262\002\n\014Robot"
+  "Service\022A\n\006Config\022\032.viam.app.v1.ConfigRe"
+  "quest\032\033.viam.app.v1.ConfigResponse\022P\n\013Ce"
+  "rtificate\022\037.viam.app.v1.CertificateReque"
+  "st\032 .viam.app.v1.CertificateResponse\0228\n\003"
+  "Log\022\027.viam.app.v1.LogRequest\032\030.viam.app."
+  "v1.LogResponse\022S\n\014NeedsRestart\022 .viam.ap"
+  "p.v1.NeedsRestartRequest\032!.viam.app.v1.N"
+  "eedsRestartResponseB\030Z\026go.viam.com/api/a"
+  "pp/v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_app_2fv1_2frobot_2eproto_deps[5] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -1683,7 +1686,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_app_2fv1_2frobot_2e
 };
 static ::_pbi::once_flag descriptor_table_app_2fv1_2frobot_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_app_2fv1_2frobot_2eproto = {
-    false, false, 9731, descriptor_table_protodef_app_2fv1_2frobot_2eproto,
+    false, false, 9773, descriptor_table_protodef_app_2fv1_2frobot_2eproto,
     "app/v1/robot.proto",
     &descriptor_table_app_2fv1_2frobot_2eproto_once, descriptor_table_app_2fv1_2frobot_2eproto_deps, 5, 50,
     schemas, file_default_instances, TableStruct_app_2fv1_2frobot_2eproto::offsets,
@@ -6059,6 +6062,7 @@ class ServiceConfig::_Internal {
  public:
   static const ::PROTOBUF_NAMESPACE_ID::Struct& attributes(const ServiceConfig* msg);
   static const ::viam::app::v1::LogConfiguration& log_configuration(const ServiceConfig* msg);
+  static const ::viam::app::v1::Frame& frame(const ServiceConfig* msg);
 };
 
 const ::PROTOBUF_NAMESPACE_ID::Struct&
@@ -6068,6 +6072,10 @@ ServiceConfig::_Internal::attributes(const ServiceConfig* msg) {
 const ::viam::app::v1::LogConfiguration&
 ServiceConfig::_Internal::log_configuration(const ServiceConfig* msg) {
   return *msg->log_configuration_;
+}
+const ::viam::app::v1::Frame&
+ServiceConfig::_Internal::frame(const ServiceConfig* msg) {
+  return *msg->frame_;
 }
 void ServiceConfig::clear_attributes() {
   if (GetArenaForAllocation() == nullptr && attributes_ != nullptr) {
@@ -6138,6 +6146,11 @@ ServiceConfig::ServiceConfig(const ServiceConfig& from)
   } else {
     log_configuration_ = nullptr;
   }
+  if (from._internal_has_frame()) {
+    frame_ = new ::viam::app::v1::Frame(*from.frame_);
+  } else {
+    frame_ = nullptr;
+  }
   // @@protoc_insertion_point(copy_constructor:viam.app.v1.ServiceConfig)
 }
 
@@ -6164,8 +6177,8 @@ api_.InitDefault();
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
     reinterpret_cast<char*>(&attributes_) - reinterpret_cast<char*>(this)),
-    0, static_cast<size_t>(reinterpret_cast<char*>(&log_configuration_) -
-    reinterpret_cast<char*>(&attributes_)) + sizeof(log_configuration_));
+    0, static_cast<size_t>(reinterpret_cast<char*>(&frame_) -
+    reinterpret_cast<char*>(&attributes_)) + sizeof(frame_));
 }
 
 ServiceConfig::~ServiceConfig() {
@@ -6186,6 +6199,7 @@ inline void ServiceConfig::SharedDtor() {
   api_.Destroy();
   if (this != internal_default_instance()) delete attributes_;
   if (this != internal_default_instance()) delete log_configuration_;
+  if (this != internal_default_instance()) delete frame_;
 }
 
 void ServiceConfig::SetCachedSize(int size) const {
@@ -6213,6 +6227,10 @@ void ServiceConfig::Clear() {
     delete log_configuration_;
   }
   log_configuration_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && frame_ != nullptr) {
+    delete frame_;
+  }
+  frame_ = nullptr;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -6312,6 +6330,14 @@ const char* ServiceConfig::_InternalParse(const char* ptr, ::_pbi::ParseContext*
       case 11:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 90)) {
           ptr = ctx->ParseMessage(_internal_mutable_log_configuration(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .viam.app.v1.Frame frame = 12 [json_name = "frame"];
+      case 12:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 98)) {
+          ptr = ctx->ParseMessage(_internal_mutable_frame(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -6427,6 +6453,13 @@ uint8_t* ServiceConfig::_InternalSerialize(
         _Internal::log_configuration(this).GetCachedSize(), target, stream);
   }
 
+  // .viam.app.v1.Frame frame = 12 [json_name = "frame"];
+  if (this->_internal_has_frame()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(12, _Internal::frame(this),
+        _Internal::frame(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -6507,6 +6540,13 @@ size_t ServiceConfig::ByteSizeLong() const {
         *log_configuration_);
   }
 
+  // .viam.app.v1.Frame frame = 12 [json_name = "frame"];
+  if (this->_internal_has_frame()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *frame_);
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
 }
 
@@ -6552,6 +6592,9 @@ void ServiceConfig::MergeFrom(const ServiceConfig& from) {
   if (from._internal_has_log_configuration()) {
     _internal_mutable_log_configuration()->::viam::app::v1::LogConfiguration::MergeFrom(from._internal_log_configuration());
   }
+  if (from._internal_has_frame()) {
+    _internal_mutable_frame()->::viam::app::v1::Frame::MergeFrom(from._internal_frame());
+  }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -6594,8 +6637,8 @@ void ServiceConfig::InternalSwap(ServiceConfig* other) {
       &other->api_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(ServiceConfig, log_configuration_)
-      + sizeof(ServiceConfig::log_configuration_)
+      PROTOBUF_FIELD_OFFSET(ServiceConfig, frame_)
+      + sizeof(ServiceConfig::frame_)
       - PROTOBUF_FIELD_OFFSET(ServiceConfig, attributes_)>(
           reinterpret_cast<char*>(&attributes_),
           reinterpret_cast<char*>(&other->attributes_));

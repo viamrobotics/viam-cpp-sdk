@@ -252,7 +252,7 @@ const char descriptor_table_protodef_component_2fservo_2fv1_2fservo_2eproto[] PR
   "tus\022!\n\014position_deg\030\001 \001(\rR\013positionDeg\022\033"
   "\n\tis_moving\030\002 \001(\010R\010isMoving\"%\n\017IsMovingR"
   "equest\022\022\n\004name\030\001 \001(\tR\004name\"/\n\020IsMovingRe"
-  "sponse\022\033\n\tis_moving\030\001 \001(\010R\010isMoving2\211\010\n\014"
+  "sponse\022\033\n\tis_moving\030\001 \001(\010R\010isMoving2\231\t\n\014"
   "ServoService\022\211\001\n\004Move\022$.viam.component.s"
   "ervo.v1.MoveRequest\032%.viam.component.ser"
   "vo.v1.MoveResponse\"4\240\222)\001\202\323\344\223\002*\032(/viam/ap"
@@ -278,9 +278,13 @@ const char descriptor_table_protodef_component_2fservo_2fv1_2fservo_2eproto[] PR
   "\022\224\001\n\rGetGeometries\022$.viam.common.v1.GetG"
   "eometriesRequest\032%.viam.common.v1.GetGeo"
   "metriesResponse\"6\202\323\344\223\0020\022./viam/api/v1/co"
-  "mponent/servo/{name}/geometriesBA\n\033com.v"
-  "iam.component.servo.v1Z\"go.viam.com/api/"
-  "component/servo/v1b\006proto3"
+  "mponent/servo/{name}/geometries\022\215\001\n\013Get3"
+  "DModels\022\".viam.common.v1.Get3DModelsRequ"
+  "est\032#.viam.common.v1.Get3DModelsResponse"
+  "\"5\202\323\344\223\002/\022-/viam/api/v1/component/servo/{"
+  "name}/3d_modelsBA\n\033com.viam.component.se"
+  "rvo.v1Z\"go.viam.com/api/component/servo/"
+  "v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2fservo_2fv1_2fservo_2eproto_deps[3] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -289,7 +293,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2fservo_2
 };
 static ::_pbi::once_flag descriptor_table_component_2fservo_2fv1_2fservo_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2fservo_2fv1_2fservo_2eproto = {
-    false, false, 1786, descriptor_table_protodef_component_2fservo_2fv1_2fservo_2eproto,
+    false, false, 1930, descriptor_table_protodef_component_2fservo_2fv1_2fservo_2eproto,
     "component/servo/v1/servo.proto",
     &descriptor_table_component_2fservo_2fv1_2fservo_2eproto_once, descriptor_table_component_2fservo_2fv1_2fservo_2eproto_deps, 3, 9,
     schemas, file_default_instances, TableStruct_component_2fservo_2fv1_2fservo_2eproto::offsets,

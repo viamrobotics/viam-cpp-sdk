@@ -37,7 +37,7 @@ static constexpr ::_pb::Message* const* file_default_instances = nullptr;
 const char descriptor_table_protodef_component_2fsensor_2fv1_2fsensor_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n component/sensor/v1/sensor.proto\022\030viam"
   ".component.sensor.v1\032\026common/v1/common.p"
-  "roto\032\034google/api/annotations.proto2\317\004\n\rS"
+  "roto\032\034google/api/annotations.proto2\340\005\n\rS"
   "ensorService\022\215\001\n\013GetReadings\022\".viam.comm"
   "on.v1.GetReadingsRequest\032#.viam.common.v"
   "1.GetReadingsResponse\"5\202\323\344\223\002/\022-/viam/api"
@@ -52,9 +52,13 @@ const char descriptor_table_protodef_component_2fsensor_2fv1_2fsensor_2eproto[] 
   "\rGetGeometries\022$.viam.common.v1.GetGeome"
   "triesRequest\032%.viam.common.v1.GetGeometr"
   "iesResponse\"7\202\323\344\223\0021\022//viam/api/v1/compon"
-  "ent/sensor/{name}/geometriesBC\n\034com.viam"
-  ".component.sensor.v1Z#go.viam.com/api/co"
-  "mponent/sensor/v1b\006proto3"
+  "ent/sensor/{name}/geometries\022\216\001\n\013Get3DMo"
+  "dels\022\".viam.common.v1.Get3DModelsRequest"
+  "\032#.viam.common.v1.Get3DModelsResponse\"6\202"
+  "\323\344\223\0020\022./viam/api/v1/component/sensor/{na"
+  "me}/3d_modelsBC\n\034com.viam.component.sens"
+  "or.v1Z#go.viam.com/api/component/sensor/"
+  "v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2fsensor_2fv1_2fsensor_2eproto_deps[2] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -62,7 +66,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2fsensor_
 };
 static ::_pbi::once_flag descriptor_table_component_2fsensor_2fv1_2fsensor_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2fsensor_2fv1_2fsensor_2eproto = {
-    false, false, 785, descriptor_table_protodef_component_2fsensor_2fv1_2fsensor_2eproto,
+    false, false, 930, descriptor_table_protodef_component_2fsensor_2fv1_2fsensor_2eproto,
     "component/sensor/v1/sensor.proto",
     &descriptor_table_component_2fsensor_2fv1_2fsensor_2eproto_once, descriptor_table_component_2fsensor_2fv1_2fsensor_2eproto_deps, 2, 0,
     schemas, file_default_instances, TableStruct_component_2fsensor_2fv1_2fsensor_2eproto::offsets,
