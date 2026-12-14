@@ -1,0 +1,23 @@
+{
+    "network": {
+        "fqdn": "something-unique",
+        "bind_address": ":8080"
+    },
+    "modules": [
+        {
+            "name": "MultiModule",
+            "executable_path": "$PWD/build/install/bin/multi_module"
+        }
+    ],
+    "components": [
+        {
+            "name": "encoded1",
+            "api": "rdk:component:motor",
+            "model": "viam:multi:encoded-motor",
+            "attributes": {
+                "ticks_per_rotation": ${TICKS_PER_ROTATION}
+            },
+            "depends_on": []
+        }
+    ]
+}

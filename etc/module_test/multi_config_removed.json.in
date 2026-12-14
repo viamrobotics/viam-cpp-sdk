@@ -1,0 +1,13 @@
+{
+    "network": {
+        "fqdn": "something-unique",
+        "bind_address": ":8080"
+    },
+    "modules": [
+        {
+            "name": "MultiModule",
+            "executable_path": "$PWD/build/install/bin/multi_module"
+        }
+    ],
+    "components": []
+}
