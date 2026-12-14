@@ -28,6 +28,7 @@
 #include <viam/sdk/rpc/server.hpp>
 #include <viam/sdk/services/framesystem.hpp>
 #include <viam/sdk/tests/mocks/mock_motor.hpp>
+#include <viam/sdk/tests/mocks/mock_multi_resource.hpp>
 #include <viam/sdk/tests/mocks/mock_robot.hpp>
 #include <viam/sdk/tests/test_utils.hpp>
 
@@ -152,7 +153,9 @@ std::unique_ptr<viam::module::v1::ModuleService::Stub> connect_and_ready(
 // then drives the module over gRPC the way viam-server does: Ready first, then whatever the test
 // case sends through the module stub it is handed.
 template <typename F>
-void module_to_mock_parent_pipeline(const Model& model, F&& test_case) {
+void module_to_mock_parent_pipeline(const std::vector<API>& apis,
+                                    const Model& model,
+                                    F&& test_case) {
     char dir_template[] = "/tmp/viam_cpp_sdk_test_module_XXXXXX";
     BOOST_REQUIRE(mkdtemp(dir_template));
     const std::string dir(dir_template);
@@ -183,7 +186,9 @@ void module_to_mock_parent_pipeline(const Model& model, F&& test_case) {
 
     {
         ModuleService module(module_sock);
-        module.add_model_from_registry(API::get<Sensor>(), model);
+        for (const API& api : apis) {
+            module.add_model_from_registry(api, model);
+        }
         // ModuleService blocked SIGTERM on this thread when it was constructed and the serving
         // thread inherits that mask, which is what lets serve pick the signal up with sigwait.
         ServeThread serving(module);
@@ -193,6 +198,29 @@ void module_to_mock_parent_pipeline(const Model& model, F&& test_case) {
     }
 
     parent_server->shutdown();
+}
+
+template <typename F>
+void module_to_mock_parent_pipeline(const Model& model, F&& test_case) {
+    module_to_mock_parent_pipeline({API::get<Sensor>()}, model, std::forward<F>(test_case));
+}
+
+grpc::Status add_resource(viam::module::v1::ModuleService::StubInterface& stub,
+                          const ResourceConfig& cfg) {
+    grpc::ClientContext ctx;
+    viam::module::v1::AddResourceRequest request;
+    *request.mutable_config() = to_proto(cfg);
+    viam::module::v1::AddResourceResponse response;
+    return stub.AddResource(&ctx, request, &response);
+}
+
+grpc::Status remove_resource(viam::module::v1::ModuleService::StubInterface& stub,
+                             const Name& name) {
+    grpc::ClientContext ctx;
+    viam::module::v1::RemoveResourceRequest request;
+    request.set_name(name.to_string());
+    viam::module::v1::RemoveResourceResponse response;
+    return stub.RemoveResource(&ctx, request, &response);
 }
 
 BOOST_AUTO_TEST_CASE(test_framesystem_seeded_into_dependencies) {
@@ -316,6 +344,70 @@ BOOST_AUTO_TEST_CASE(test_resource_log_channel) {
                 BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
             }
             check_channel(2);
+        });
+}
+
+BOOST_AUTO_TEST_CASE(test_multi_api_resource_add_and_remove) {
+    using multi_resource::MockSensorServo;
+
+    Model model("viam", "test", "sensor_servo");
+    const auto reg = std::make_shared<ModelRegistration>(
+        model, [](const Dependencies&, const ResourceConfig& cfg) {
+            return std::make_shared<MockSensorServo>(cfg);
+        });
+    Registry::get().register_model(reg);
+
+    module_to_mock_parent_pipeline(
+        reg->apis(),
+        model,
+        [&](viam::module::v1::ModuleService::StubInterface& stub, robot::MockRobotService&) {
+            // viam-server configures and removes a multi-API resource under one of its APIs.
+            ResourceConfig cfg("servo", "multi", "rdk", {}, "rdk:component:servo", model);
+            const int stops_before = MockSensorServo::stop_count();
+
+            auto status = add_resource(stub, cfg);
+            BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
+            BOOST_CHECK_EQUAL(MockSensorServo::live_count(), 1);
+
+            status = add_resource(stub, cfg);
+            BOOST_CHECK(!status.ok());
+            BOOST_CHECK_EQUAL(MockSensorServo::live_count(), 1);
+
+            status = remove_resource(stub, cfg.resource_name());
+            BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
+            BOOST_CHECK_EQUAL(MockSensorServo::stop_count(), stops_before + 1);
+            // Zero only if every API's manager let go of the resource.
+            BOOST_CHECK_EQUAL(MockSensorServo::live_count(), 0);
+
+            status = remove_resource(stub, cfg.resource_name());
+            BOOST_CHECK(!status.ok());
+
+            status = add_resource(stub, cfg);
+            BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
+            BOOST_CHECK_EQUAL(MockSensorServo::live_count(), 1);
+        });
+
+    BOOST_CHECK_EQUAL(MockSensorServo::live_count(), 0);
+}
+
+BOOST_AUTO_TEST_CASE(test_add_resource_without_registration) {
+    Model model("viam", "test", "deps_sensor_registered");
+    Registry::get().register_model(std::make_shared<ModelRegistration>(
+        API::get<Sensor>(), model, [](Dependencies deps, ResourceConfig cfg) {
+            return std::make_shared<DepsSensor>(std::move(deps), cfg);
+        }));
+
+    module_to_mock_parent_pipeline(
+        model, [&](viam::module::v1::ModuleService::StubInterface& stub, robot::MockRobotService&) {
+            ResourceConfig cfg("sensor",
+                               "unregistered",
+                               "rdk",
+                               {},
+                               "rdk:component:sensor",
+                               Model("viam", "test", "not_registered"));
+
+            const auto status = add_resource(stub, cfg);
+            BOOST_CHECK_EQUAL(status.error_code(), grpc::StatusCode::INTERNAL);
         });
 }
 
