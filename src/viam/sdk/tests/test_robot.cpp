@@ -40,9 +40,10 @@ void robot_client_to_mocks_pipeline(F&& test_case) {
     // ResourceManager. Create a Server. Create a MockRobotService from the
     // ResourceManager and Server. Start the Server.
     auto rm = std::make_shared<ResourceManager>();
-    rm->add(std::string("mock_generic"), generic::MockGenericComponent::get_mock_generic());
-    rm->add(std::string("mock_motor"), motor::MockMotor::get_mock_motor());
-    rm->add(std::string("mock_camera"), camera::MockCamera::get_mock_camera());
+    rm->add({API::get<GenericComponent>(), "", "mock_generic"},
+            generic::MockGenericComponent::get_mock_generic());
+    rm->add({API::get<Motor>(), "", "mock_motor"}, motor::MockMotor::get_mock_motor());
+    rm->add({API::get<Camera>(), "", "mock_camera"}, camera::MockCamera::get_mock_camera());
     auto server = std::make_shared<sdk::Server>();
     MockRobotService service(rm, *server);
     server->start();
@@ -99,6 +100,13 @@ BOOST_AUTO_TEST_CASE(test_resource_names) {
         [](std::shared_ptr<RobotClient> client, MockRobotService& service) -> void {
             std::vector<Name> names = client->resource_names();
             auto mocks = mock_resource_names_response();
+
+            // The order of resource names is unspecified.
+            const auto by_string = [](const Name& lhs, const Name& rhs) {
+                return lhs.to_string() < rhs.to_string();
+            };
+            std::sort(names.begin(), names.end(), by_string);
+            std::sort(mocks.begin(), mocks.end(), by_string);
             BOOST_TEST(names == mocks, boost::test_tools::per_element());
         });
 }
@@ -255,7 +263,8 @@ BOOST_AUTO_TEST_CASE(test_get_machine_status) {
 BOOST_AUTO_TEST_CASE(test_stop_all) {
     robot_client_to_mocks_pipeline(
         [](std::shared_ptr<RobotClient> client, MockRobotService& service) -> void {
-            std::shared_ptr<Resource> rb = service.resource_manager()->resource("mock_motor");
+            std::shared_ptr<Resource> rb = service.resource_manager()->resource(
+                {API::get<Motor>(), "", "mock_motor"});
             auto motor = std::dynamic_pointer_cast<motor::MockMotor>(rb);
             BOOST_CHECK(motor);
 

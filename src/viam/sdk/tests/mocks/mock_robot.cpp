@@ -399,14 +399,8 @@ std::vector<ResourceName> MockRobotService::generate_metadata_() {
 }
 
 std::shared_ptr<Resource> MockRobotService::resource_by_name(const Name& name) {
-    std::shared_ptr<Resource> r;
     const std::lock_guard<std::mutex> lock(lock_);
-    auto resources = resource_manager()->resources();
-    if (resources.find(name.name()) != resources.end()) {
-        r = resources.at(name.name());
-    }
-
-    return r;
+    return resource_manager()->resource(name);
 }
 
 ::grpc::Status MockRobotService::FrameSystemConfig(

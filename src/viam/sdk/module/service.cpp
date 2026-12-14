@@ -14,6 +14,7 @@
 #include <memory>
 #include <sstream>
 #include <string>
+#include <vector>
 
 #include <google/protobuf/descriptor.h>
 #include <grpcpp/channel.h>
@@ -36,6 +37,7 @@
 #include <viam/sdk/config/resource.hpp>
 #include <viam/sdk/module/handler_map.hpp>
 #include <viam/sdk/registry/registry.hpp>
+#include <viam/sdk/resource/multi_resource.hpp>
 #include <viam/sdk/resource/resource.hpp>
 #include <viam/sdk/resource/resource_api.hpp>
 #include <viam/sdk/resource/resource_manager.hpp>
@@ -64,6 +66,12 @@ std::string get_protocol(int argc, char** argv) {
 void set_resource_log_channel(Resource& res, const ResourceConfig& cfg) {
     log_detail::logger_access::logger(res).channel(LogManager::get().module_channel_for(cfg));
 }
+
+void stop_if_stoppable(Resource& res) {
+    if (Stoppable* stoppable = stoppable_of(res)) {
+        stoppable->stop();
+    }
+}
 }  // namespace
 
 struct ModuleService::ServiceImpl : viam::module::v1::ModuleService::Service {
@@ -85,74 +93,16 @@ struct ModuleService::ServiceImpl : viam::module::v1::ModuleService::Service {
         const Dependencies deps = parent.get_dependencies_(&request->dependencies(), cfg.name());
         const std::shared_ptr<const ModelRegistration> reg =
             Registry::get().lookup_model(cfg.api(), cfg.model());
-        if (reg) {
-            try {
-                res = reg->construct_resource(deps, cfg);
-                set_resource_log_channel(*res, cfg);
-                res->set_log_level(cfg.get_log_level());
-            } catch (const std::exception& exc) {
-                return span_guard.commit(grpc::Status(::grpc::INTERNAL, exc.what()));
-            }
-        }
-
-        try {
-            parent.server_->add_resource(res, ctx->deadline());
-        } catch (const std::exception& exc) {
-            return span_guard.commit(grpc::Status(::grpc::INTERNAL, exc.what()));
-        }
-
-        return span_guard.commit(grpc::Status());
-    }
-
-    ::grpc::Status ReconfigureResource(
-        ::grpc::ServerContext* ctx,
-        const ::viam::module::v1::ReconfigureResourceRequest* request,
-        ::viam::module::v1::ReconfigureResourceResponse*) override {
-        impl::ServerSpanGuard span_guard{ctx, "ReconfigureResource"};
-
-        const viam::app::v1::ComponentConfig& proto = request->config();
-        ResourceConfig cfg = from_proto(proto);
-
-        const Dependencies deps = parent.get_dependencies_(&request->dependencies(), cfg.name());
-
-        auto resource_server = parent.server_->lookup_resource_server(cfg.api());
-        if (!resource_server) {
-            return span_guard.commit(
-                grpc::Status(grpc::UNKNOWN, "no rpc service for config: " + cfg.api().to_string()));
-        }
-        auto manager = resource_server->resource_manager();
-
-        // Explicitly open a scope to control the lifetime of the shared_ptr<Resource>, otherwise
-        // `res` below will keep the refcount high until the function exits, fouling up the order of
-        // operations for replacing a resource.
-        {
-            const std::shared_ptr<Resource> res = manager->resource(cfg.resource_name().name());
-            if (!res) {
-                return span_guard.commit(grpc::Status(grpc::UNKNOWN,
-                                                      "unable to stop resource " +
-                                                          cfg.resource_name().name() +
-                                                          " as it doesn't exist."));
-            }
-
-            if (auto stoppable = std::dynamic_pointer_cast<Stoppable>(res)) {
-                stoppable->stop();
-            }
-        }
-
-        const std::shared_ptr<const ModelRegistration> reg =
-            Registry::get().lookup_model(cfg.api(), cfg.model());
-
         if (!reg) {
             return span_guard.commit(grpc::Status(
-                ::grpc::INTERNAL, "Unable to rebuild resource: model registration not found"));
+                ::grpc::INTERNAL, "Unable to add resource: model registration not found"));
         }
 
         try {
-            manager->replace_one(cfg.resource_name(), [&reg, &deps, &cfg]() {
-                auto res = reg->construct_resource(deps, cfg);
-                set_resource_log_channel(*res, cfg);
-                return res;
-            });
+            res = reg->construct_resource(deps, cfg);
+            set_resource_log_channel(*res, cfg);
+            res->set_log_level(cfg.get_log_level());
+            parent.server_->add_resource(res, ctx->deadline());
         } catch (const std::exception& exc) {
             return span_guard.commit(grpc::Status(::grpc::INTERNAL, exc.what()));
         }
@@ -200,18 +150,19 @@ struct ModuleService::ServiceImpl : viam::module::v1::ModuleService::Service {
                 grpc::Status(grpc::UNKNOWN, "no grpc service for " + name.api().to_string()));
         }
         const std::shared_ptr<ResourceManager> manager = resource_server->resource_manager();
-        const std::shared_ptr<Resource> res = manager->resource(name.name());
+        const std::shared_ptr<Resource> res = manager->resource(name);
         if (!res) {
             return span_guard.commit(grpc::Status(
                 grpc::UNKNOWN,
                 "unable to remove resource " + name.to_string() + " as it doesn't exist."));
         }
 
-        if (auto stoppable = std::dynamic_pointer_cast<Stoppable>(res)) {
-            stoppable->stop();
-        }
+        stop_if_stoppable(*res);
 
-        manager->remove(name);
+        for (const API& api : apis_of(res)) {
+            parent.server_->lookup_resource_server(api)->resource_manager()->remove(
+                {api, name.remote_name(), name.name()});
+        }
         return span_guard.commit(grpc::Status());
     }
 
@@ -255,9 +206,8 @@ Dependencies ModuleService::get_dependencies_(
 
     // viam-server strips $framesystem from the dependency list it sends, so we seed it ourselves,
     // the same way the Go module does. Every modular resource then gets a client to the machine's
-    // frame system without being handed the whole parent RobotClient. Both AddResource and
-    // ReconfigureResource come through here, so a reconfigured resource keeps it too. With no
-    // parent address there is no viam-server to reach (VIAM_NO_MODULE_PARENT), and nothing to seed.
+    // frame system without being handed the whole parent RobotClient. With no parent address
+    // there is no viam-server to reach (VIAM_NO_MODULE_PARENT), and nothing to seed.
     if (!parent_addr_.empty()) {
         const Name frame_system_name = FrameSystem::public_name();
         deps.emplace(frame_system_name, get_parent_resource_(frame_system_name));
@@ -289,7 +239,7 @@ std::shared_ptr<Resource> ModuleService::get_parent_resource_(const Name& name) 
     // registered with viam-server after that point — including built-in
     // components configured alongside a module that depends on them —
     // won't appear unless we refresh on demand. This function is called from
-    // AddResource/ReconfigureResource (per-resource-construction frequency,
+    // AddResource (per-resource-construction frequency,
     // not data-plane), so the cost of an extra ResourceNames round-trip is
     // negligible and worth the predictable semantics.
     parent_->refresh();
@@ -327,7 +277,9 @@ ModuleService::ModuleService(int argc,
 
     for (auto&& mr : registrations) {
         Registry::get().register_model(mr);
-        add_model_from_registry(mr->api(), mr->model());
+        for (const API& api : mr->apis()) {
+            add_model_from_registry(api, mr->model());
+        }
     }
 }
 

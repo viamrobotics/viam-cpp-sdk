@@ -1,6 +1,9 @@
 #include <viam/sdk/rpc/server.hpp>
 
+#include <exception>
+#include <memory>
 #include <sstream>
+#include <vector>
 
 #include <grpcpp/impl/service_type.h>
 #include <grpcpp/security/server_credentials.h>
@@ -8,6 +11,7 @@
 
 #include <viam/sdk/common/exception.hpp>
 #include <viam/sdk/registry/registry.hpp>
+#include <viam/sdk/resource/multi_resource.hpp>
 #include <viam/sdk/rpc/message_sizes.hpp>
 
 namespace viam {
@@ -59,16 +63,35 @@ void Server::add_resource(std::shared_ptr<Resource> resource,
     if (deadline && deadline_exceeded(*deadline)) {
         throw Exception(ErrorCondition::k_general, "Deadline expired");
     }
-    auto api = resource->api();
-    if (managed_servers_.find(api) == managed_servers_.end()) {
-        std::ostringstream buffer;
-        buffer << "Attempted to add resource with API: " << api
-               << " but no matching resource server was found";
-        throw Exception(ErrorCondition::k_resource_not_found, buffer.str());
+
+    std::vector<std::shared_ptr<Resource>> parts;
+    for (const MultiResourceBase::subresource& sub : subresources_of(*resource)) {
+        parts.emplace_back(resource, &sub.resource.get());
     }
-    auto resource_server = managed_servers_.at(api);
-    auto name = resource->name();
-    resource_server->resource_manager()->add(std::move(name), std::move(resource));
+
+    for (const auto& part : parts) {
+        const API api = part->api();
+        if (managed_servers_.find(api) == managed_servers_.end()) {
+            std::ostringstream buffer;
+            buffer << "Attempted to add resource with API: " << api
+                   << " but no matching resource server was found";
+            throw Exception(ErrorCondition::k_resource_not_found, buffer.str());
+        }
+    }
+
+    std::vector<Name> added;
+    try {
+        for (auto& part : parts) {
+            const Name name(part->api(), "", part->name());
+            managed_servers_.at(name.api())->resource_manager()->add(name, std::move(part));
+            added.push_back(name);
+        }
+    } catch (const std::exception&) {
+        for (const Name& name : added) {
+            managed_servers_.at(name.api())->resource_manager()->remove(name);
+        }
+        throw;
+    }
 }
 
 void Server::start() {

@@ -125,7 +125,7 @@ BoardServer::BoardServer(std::shared_ptr<ResourceManager> manager)
                            "Called [Board::ReadAnalogReader] without a request"));
     };
 
-    const std::shared_ptr<Resource> rb = resource_manager()->resource(request->board_name());
+    const std::shared_ptr<Resource> rb = resource_manager()->resource({API::get<Board>(), "", request->board_name()});
     if (!rb) {
         return span_guard.commit(
             grpc::Status(grpc::UNKNOWN, "resource not found: " + request->board_name()));
@@ -159,7 +159,7 @@ BoardServer::BoardServer(std::shared_ptr<ResourceManager> manager)
                                                 "Called [Board::WriteAnalog] without a request"));
     };
 
-    const std::shared_ptr<Resource> rb = resource_manager()->resource(request->name());
+    const std::shared_ptr<Resource> rb = resource_manager()->resource({API::get<Board>(), "", request->name()});
     if (!rb) {
         return span_guard.commit(
             grpc::Status(grpc::UNKNOWN, "resource not found: " + request->name()));
@@ -190,7 +190,7 @@ BoardServer::BoardServer(std::shared_ptr<ResourceManager> manager)
                            "Called [Board::GetDigitalInterruptValue] without a request"));
     };
 
-    const std::shared_ptr<Resource> rb = resource_manager()->resource(request->board_name());
+    const std::shared_ptr<Resource> rb = resource_manager()->resource({API::get<Board>(), "", request->board_name()});
     if (!rb) {
         return span_guard.commit(
             grpc::Status(grpc::UNKNOWN, "resource not found: " + request->board_name()));

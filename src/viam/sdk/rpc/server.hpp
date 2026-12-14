@@ -54,9 +54,11 @@ class Server {
     void add_resource(std::shared_ptr<Resource> resource);
 
     /// @brief Adds a specific managed resource to the associated resource server
-    /// @param resource The resource to add
+    /// @param resource The resource to add. If it is any part of a `MultiResource`, every part is
+    /// added to the resource server of its own API.
     /// @param deadline Deadline after which to not add the resource
-    /// @throws `Exception` if a matching `ResourceServer` doesn't exist in the server.
+    /// @throws `Exception` if a matching `ResourceServer` doesn't exist in the server; in that
+    /// case no part is added.
     /// @throws `Exception` if the deadline is not nil and has passed
     void add_resource(std::shared_ptr<Resource> resource,
                       std::optional<std::chrono::system_clock::time_point> deadline);

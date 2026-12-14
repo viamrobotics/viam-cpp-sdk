@@ -175,7 +175,7 @@ void module_to_mock_parent_pipeline(const Model& model, F&& test_case) {
     }
 
     auto rm = std::make_shared<ResourceManager>();
-    rm->add(std::string("mock_motor"), motor::MockMotor::get_mock_motor());
+    rm->add({API::get<Motor>(), "", "mock_motor"}, motor::MockMotor::get_mock_motor());
     auto parent_server = std::make_shared<sdk::Server>();
     robot::MockRobotService parent(rm, *parent_server);
     parent_server->add_listening_port("unix:" + parent_sock);
@@ -238,11 +238,19 @@ BOOST_AUTO_TEST_CASE(test_framesystem_seeded_into_dependencies) {
 
             {
                 grpc::ClientContext ctx;
-                viam::module::v1::ReconfigureResourceRequest request;
+                viam::module::v1::RemoveResourceRequest request;
+                request.set_name(cfg.resource_name().to_string());
+                viam::module::v1::RemoveResourceResponse response;
+                const auto status = stub.RemoveResource(&ctx, request, &response);
+                BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
+            }
+            {
+                grpc::ClientContext ctx;
+                viam::module::v1::AddResourceRequest request;
                 *request.mutable_config() = to_proto(cfg);
                 request.add_dependencies(motor_name.to_string());
-                viam::module::v1::ReconfigureResourceResponse response;
-                const auto status = stub.ReconfigureResource(&ctx, request, &response);
+                viam::module::v1::AddResourceResponse response;
+                const auto status = stub.AddResource(&ctx, request, &response);
                 BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
             }
 
@@ -293,10 +301,18 @@ BOOST_AUTO_TEST_CASE(test_resource_log_channel) {
 
             {
                 grpc::ClientContext ctx;
-                viam::module::v1::ReconfigureResourceRequest request;
+                viam::module::v1::RemoveResourceRequest request;
+                request.set_name(cfg.resource_name().to_string());
+                viam::module::v1::RemoveResourceResponse response;
+                const auto status = stub.RemoveResource(&ctx, request, &response);
+                BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
+            }
+            {
+                grpc::ClientContext ctx;
+                viam::module::v1::AddResourceRequest request;
                 *request.mutable_config() = to_proto(cfg);
-                viam::module::v1::ReconfigureResourceResponse response;
-                const auto status = stub.ReconfigureResource(&ctx, request, &response);
+                viam::module::v1::AddResourceResponse response;
+                const auto status = stub.AddResource(&ctx, request, &response);
                 BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
             }
             check_channel(2);

@@ -75,27 +75,55 @@ ModelRegistration::ModelRegistration(
     API api,
     Model model,
     std::function<std::shared_ptr<Resource>(Dependencies, ResourceConfig)> constructor)
-    : construct_resource(std::move(constructor)),
+    : construct_resource(throw_on_null(std::move(constructor))),
       validate(default_validator),
       model_(std::move(model)),
-      api_(std::move(api)) {}
+      apis_{std::move(api)} {}
 
 ModelRegistration::ModelRegistration(
     API api,
     Model model,
     std::function<std::shared_ptr<Resource>(Dependencies, ResourceConfig)> constructor,
     std::function<std::vector<std::string>(ResourceConfig)> validator)
-    : construct_resource(std::move(constructor)),
+    : construct_resource(throw_on_null(std::move(constructor))),
       validate(std::move(validator)),
       model_(std::move(model)),
-      api_(std::move(api)) {}
+      apis_{std::move(api)} {}
 
 const API& ModelRegistration::api() const {
-    return api_;
+    return apis_.front();
 };
+
+const std::vector<API>& ModelRegistration::apis() const {
+    return apis_;
+}
+
 const Model& ModelRegistration::model() const {
     return model_;
 };
+
+std::function<std::shared_ptr<Resource>(Dependencies, ResourceConfig)>
+ModelRegistration::throw_on_null(
+    std::function<std::shared_ptr<Resource>(Dependencies, ResourceConfig)> constructor) {
+    return [constructor = std::move(constructor)](Dependencies deps, ResourceConfig cfg) {
+        std::string name = cfg.name();
+        std::shared_ptr<Resource> resource = constructor(std::move(deps), std::move(cfg));
+        if (!resource) {
+            throw Exception("constructor returned null for resource " + name);
+        }
+        return resource;
+    };
+}
+
+Resource& ModelRegistration::subresource_serving(MultiResourceBase& multi, const API& api) {
+    for (const MultiResourceBase::subresource& sub : multi.subresources()) {
+        if (sub.api() == api) {
+            return sub.resource;
+        }
+    }
+
+    throw Exception("constructed resource does not serve API " + api.to_string());
+}
 
 Registry& Registry::get() {
     static Registry& result = Instance::current(Instance::Creation::open_existing).impl_->registry;
@@ -104,14 +132,20 @@ Registry& Registry::get() {
 }
 
 void Registry::register_model(std::shared_ptr<const ModelRegistration> resource) {
-    std::string reg_key = resource->api().to_string() + "/" + resource->model().to_string();
-    if (resources_.find(reg_key) != resources_.end()) {
-        const std::string err = "Cannot register API/model pair" + reg_key +
-                                " as that pair has already been registered";
-        throw Exception(ErrorCondition::k_duplicate_registration, err);
+    std::vector<std::string> reg_keys;
+    for (const API& api : resource->apis()) {
+        std::string reg_key = api.to_string() + "/" + resource->model().to_string();
+        if (resources_.find(reg_key) != resources_.end()) {
+            const std::string err = "Cannot register API/model pair" + reg_key +
+                                    " as that pair has already been registered";
+            throw Exception(ErrorCondition::k_duplicate_registration, err);
+        }
+        reg_keys.push_back(std::move(reg_key));
     }
 
-    resources_.emplace(std::move(reg_key), std::move(resource));
+    for (std::string& reg_key : reg_keys) {
+        resources_.emplace(std::move(reg_key), resource);
+    }
 }
 
 void Registry::register_resource_server_(
