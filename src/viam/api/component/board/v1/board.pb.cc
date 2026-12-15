@@ -697,7 +697,7 @@ const char descriptor_table_protodef_component_2fboard_2fv1_2fboard_2eproto[] PR
   "\013\n\t_duration\"\026\n\024SetPowerModeResponse*[\n\t"
   "PowerMode\022\032\n\026POWER_MODE_UNSPECIFIED\020\000\022\025\n"
   "\021POWER_MODE_NORMAL\020\001\022\033\n\027POWER_MODE_OFFLI"
-  "NE_DEEP\020\0022\373\021\n\014BoardService\022\216\001\n\007SetGPIO\022\'"
+  "NE_DEEP\020\0022\213\023\n\014BoardService\022\216\001\n\007SetGPIO\022\'"
   ".viam.component.board.v1.SetGPIORequest\032"
   "(.viam.component.board.v1.SetGPIORespons"
   "e\"0\202\323\344\223\002*\032(/viam/api/v1/component/board/"
@@ -754,9 +754,13 @@ const char descriptor_table_protodef_component_2fboard_2fv1_2fboard_2eproto[] PR
   "\022\224\001\n\rGetGeometries\022$.viam.common.v1.GetG"
   "eometriesRequest\032%.viam.common.v1.GetGeo"
   "metriesResponse\"6\202\323\344\223\0020\022./viam/api/v1/co"
-  "mponent/board/{name}/geometriesBA\n\033com.v"
-  "iam.component.board.v1Z\"go.viam.com/api/"
-  "component/board/v1b\006proto3"
+  "mponent/board/{name}/geometries\022\215\001\n\013Get3"
+  "DModels\022\".viam.common.v1.Get3DModelsRequ"
+  "est\032#.viam.common.v1.Get3DModelsResponse"
+  "\"5\202\323\344\223\002/\022-/viam/api/v1/component/board/{"
+  "name}/3d_modelsBA\n\033com.viam.component.bo"
+  "ard.v1Z\"go.viam.com/api/component/board/"
+  "v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2fboard_2fv1_2fboard_2eproto_deps[4] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -766,7 +770,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2fboard_2
 };
 static ::_pbi::once_flag descriptor_table_component_2fboard_2fv1_2fboard_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2fboard_2fv1_2fboard_2eproto = {
-    false, false, 5026, descriptor_table_protodef_component_2fboard_2fv1_2fboard_2eproto,
+    false, false, 5170, descriptor_table_protodef_component_2fboard_2fv1_2fboard_2eproto,
     "component/board/v1/board.proto",
     &descriptor_table_component_2fboard_2fv1_2fboard_2eproto_once, descriptor_table_component_2fboard_2fv1_2fboard_2eproto_deps, 4, 25,
     schemas, file_default_instances, TableStruct_component_2fboard_2fv1_2fboard_2eproto::offsets,

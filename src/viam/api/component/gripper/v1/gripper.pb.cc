@@ -518,7 +518,7 @@ const char descriptor_table_protodef_component_2fgripper_2fv1_2fgripper_2eproto[
   "e\030\001 \001(\tR\004name\022-\n\005extra\030c \001(\0132\027.google.pr"
   "otobuf.StructR\005extra\"M\n\025GetPropertiesRes"
   "ponse\0224\n\026percent_open_supported\030\001 \001(\010R\024p"
-  "ercentOpenSupported2\352\021\n\016GripperService\022\217"
+  "ercentOpenSupported2\374\022\n\016GripperService\022\217"
   "\001\n\004Open\022&.viam.component.gripper.v1.Open"
   "Request\032\'.viam.component.gripper.v1.Open"
   "Response\"6\240\222)\001\202\323\344\223\002,\032*/viam/api/v1/compo"
@@ -571,13 +571,17 @@ const char descriptor_table_protodef_component_2fgripper_2fv1_2fgripper_2eproto[
   "\001\n\rGetGeometries\022$.viam.common.v1.GetGeo"
   "metriesRequest\032%.viam.common.v1.GetGeome"
   "triesResponse\"8\202\323\344\223\0022\0220/viam/api/v1/comp"
-  "onent/gripper/{name}/geometries\022\226\001\n\rGetK"
-  "inematics\022$.viam.common.v1.GetKinematics"
-  "Request\032%.viam.common.v1.GetKinematicsRe"
-  "sponse\"8\202\323\344\223\0022\0220/viam/api/v1/component/g"
-  "ripper/{name}/kinematicsBE\n\035com.viam.com"
-  "ponent.gripper.v1Z$go.viam.com/api/compo"
-  "nent/gripper/v1b\006proto3"
+  "onent/gripper/{name}/geometries\022\217\001\n\013Get3"
+  "DModels\022\".viam.common.v1.Get3DModelsRequ"
+  "est\032#.viam.common.v1.Get3DModelsResponse"
+  "\"7\202\323\344\223\0021\022//viam/api/v1/component/gripper"
+  "/{name}/3d_models\022\226\001\n\rGetKinematics\022$.vi"
+  "am.common.v1.GetKinematicsRequest\032%.viam"
+  ".common.v1.GetKinematicsResponse\"8\202\323\344\223\0022"
+  "\0220/viam/api/v1/component/gripper/{name}/"
+  "kinematicsBE\n\035com.viam.component.gripper"
+  ".v1Z$go.viam.com/api/component/gripper/v"
+  "1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2fgripper_2fv1_2fgripper_2eproto_deps[3] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -586,7 +590,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2fgripper
 };
 static ::_pbi::once_flag descriptor_table_component_2fgripper_2fv1_2fgripper_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2fgripper_2fv1_2fgripper_2eproto = {
-    false, false, 3943, descriptor_table_protodef_component_2fgripper_2fv1_2fgripper_2eproto,
+    false, false, 4089, descriptor_table_protodef_component_2fgripper_2fv1_2fgripper_2eproto,
     "component/gripper/v1/gripper.proto",
     &descriptor_table_component_2fgripper_2fv1_2fgripper_2eproto_once, descriptor_table_component_2fgripper_2fv1_2fgripper_2eproto_deps, 3, 20,
     schemas, file_default_instances, TableStruct_component_2fgripper_2fv1_2fgripper_2eproto::offsets,

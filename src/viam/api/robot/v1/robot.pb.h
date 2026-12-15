@@ -10086,6 +10086,7 @@ class ModuleStatus final :
   enum : int {
     kModuleNameFieldNumber = 1,
     kErrorFieldNumber = 4,
+    kVersionFieldNumber = 6,
     kLastUpdatedFieldNumber = 3,
     kStateFieldNumber = 2,
     kConsecutiveFailuresFieldNumber = 5,
@@ -10116,6 +10117,20 @@ class ModuleStatus final :
   const std::string& _internal_error() const;
   inline PROTOBUF_ALWAYS_INLINE void _internal_set_error(const std::string& value);
   std::string* _internal_mutable_error();
+  public:
+
+  // string version = 6 [json_name = "version"];
+  void clear_version();
+  const std::string& version() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_version(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_version();
+  PROTOBUF_NODISCARD std::string* release_version();
+  void set_allocated_version(std::string* version);
+  private:
+  const std::string& _internal_version() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_version(const std::string& value);
+  std::string* _internal_mutable_version();
   public:
 
   // .google.protobuf.Timestamp last_updated = 3 [json_name = "lastUpdated"];
@@ -10163,6 +10178,7 @@ class ModuleStatus final :
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr module_name_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr error_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr version_;
   ::PROTOBUF_NAMESPACE_ID::Timestamp* last_updated_;
   int state_;
   uint32_t consecutive_failures_;
@@ -16810,6 +16826,56 @@ inline void ModuleStatus::_internal_set_consecutive_failures(uint32_t value) {
 inline void ModuleStatus::set_consecutive_failures(uint32_t value) {
   _internal_set_consecutive_failures(value);
   // @@protoc_insertion_point(field_set:viam.robot.v1.ModuleStatus.consecutive_failures)
+}
+
+// string version = 6 [json_name = "version"];
+inline void ModuleStatus::clear_version() {
+  version_.ClearToEmpty();
+}
+inline const std::string& ModuleStatus::version() const {
+  // @@protoc_insertion_point(field_get:viam.robot.v1.ModuleStatus.version)
+  return _internal_version();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void ModuleStatus::set_version(ArgT0&& arg0, ArgT... args) {
+ 
+ version_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:viam.robot.v1.ModuleStatus.version)
+}
+inline std::string* ModuleStatus::mutable_version() {
+  std::string* _s = _internal_mutable_version();
+  // @@protoc_insertion_point(field_mutable:viam.robot.v1.ModuleStatus.version)
+  return _s;
+}
+inline const std::string& ModuleStatus::_internal_version() const {
+  return version_.Get();
+}
+inline void ModuleStatus::_internal_set_version(const std::string& value) {
+  
+  version_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ModuleStatus::_internal_mutable_version() {
+  
+  return version_.Mutable(GetArenaForAllocation());
+}
+inline std::string* ModuleStatus::release_version() {
+  // @@protoc_insertion_point(field_release:viam.robot.v1.ModuleStatus.version)
+  return version_.Release();
+}
+inline void ModuleStatus::set_allocated_version(std::string* version) {
+  if (version != nullptr) {
+    
+  } else {
+    
+  }
+  version_.SetAllocated(version, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (version_.IsDefault()) {
+    version_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:viam.robot.v1.ModuleStatus.version)
 }
 
 // -------------------------------------------------------------------

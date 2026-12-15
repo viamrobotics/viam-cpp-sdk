@@ -390,7 +390,7 @@ const char descriptor_table_protodef_component_2fbase_2fv1_2fbase_2eproto[] PROT
   "e\022!\n\014width_meters\030\001 \001(\001R\013widthMeters\0222\n\025"
   "turning_radius_meters\030\002 \001(\001R\023turningRadi"
   "usMeters\022<\n\032wheel_circumference_meters\030\003"
-  " \001(\001R\030wheelCircumferenceMeters2\353\013\n\013BaseS"
+  " \001(\001R\030wheelCircumferenceMeters2\372\014\n\013BaseS"
   "ervice\022\247\001\n\014MoveStraight\022+.viam.component"
   ".base.v1.MoveStraightRequest\032,.viam.comp"
   "onent.base.v1.MoveStraightResponse\"<\240\222)\001"
@@ -424,13 +424,17 @@ const char descriptor_table_protodef_component_2fbase_2fv1_2fbase_2eproto[] PROT
   "Geometries\022$.viam.common.v1.GetGeometrie"
   "sRequest\032%.viam.common.v1.GetGeometriesR"
   "esponse\"5\202\323\344\223\002/\022-/viam/api/v1/component/"
-  "base/{name}/geometries\022\243\001\n\rGetProperties"
-  "\022,.viam.component.base.v1.GetPropertiesR"
-  "equest\032-.viam.component.base.v1.GetPrope"
-  "rtiesResponse\"5\202\323\344\223\002/\022-/viam/api/v1/comp"
-  "onent/base/{name}/propertiesB\?\n\032com.viam"
-  ".component.base.v1Z!go.viam.com/api/comp"
-  "onent/base/v1b\006proto3"
+  "base/{name}/geometries\022\214\001\n\013Get3DModels\022\""
+  ".viam.common.v1.Get3DModelsRequest\032#.via"
+  "m.common.v1.Get3DModelsResponse\"4\202\323\344\223\002.\022"
+  ",/viam/api/v1/component/base/{name}/3d_m"
+  "odels\022\243\001\n\rGetProperties\022,.viam.component"
+  ".base.v1.GetPropertiesRequest\032-.viam.com"
+  "ponent.base.v1.GetPropertiesResponse\"5\202\323"
+  "\344\223\002/\022-/viam/api/v1/component/base/{name}"
+  "/propertiesB\?\n\032com.viam.component.base.v"
+  "1Z!go.viam.com/api/component/base/v1b\006pr"
+  "oto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2fbase_2fv1_2fbase_2eproto_deps[3] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -439,7 +443,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2fbase_2f
 };
 static ::_pbi::once_flag descriptor_table_component_2fbase_2fv1_2fbase_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2fbase_2fv1_2fbase_2eproto = {
-    false, false, 2941, descriptor_table_protodef_component_2fbase_2fv1_2fbase_2eproto,
+    false, false, 3084, descriptor_table_protodef_component_2fbase_2fv1_2fbase_2eproto,
     "component/base/v1/base.proto",
     &descriptor_table_component_2fbase_2fv1_2fbase_2eproto_once, descriptor_table_component_2fbase_2fv1_2fbase_2eproto_deps, 3, 14,
     schemas, file_default_instances, TableStruct_component_2fbase_2fv1_2fbase_2eproto::offsets,

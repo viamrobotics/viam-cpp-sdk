@@ -106,6 +106,7 @@ PROTOBUF_CONSTEXPR Span::Span(
   , trace_state_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
   , parent_span_id_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
   , name_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
+  , type_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
   , status_(nullptr)
   , start_time_unix_nano_(uint64_t{0u})
   , end_time_unix_nano_(uint64_t{0u})
@@ -216,6 +217,7 @@ const uint32_t TableStruct_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_2eproto::o
   PROTOBUF_FIELD_OFFSET(::opentelemetry::proto::trace::v1::Span, links_),
   PROTOBUF_FIELD_OFFSET(::opentelemetry::proto::trace::v1::Span, dropped_links_count_),
   PROTOBUF_FIELD_OFFSET(::opentelemetry::proto::trace::v1::Span, status_),
+  PROTOBUF_FIELD_OFFSET(::opentelemetry::proto::trace::v1::Span, type_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::opentelemetry::proto::trace::v1::Status, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -232,7 +234,7 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 25, -1, -1, sizeof(::opentelemetry::proto::trace::v1::Span_Event)},
   { 35, -1, -1, sizeof(::opentelemetry::proto::trace::v1::Span_Link)},
   { 47, -1, -1, sizeof(::opentelemetry::proto::trace::v1::Span)},
-  { 69, -1, -1, sizeof(::opentelemetry::proto::trace::v1::Status)},
+  { 70, -1, -1, sizeof(::opentelemetry::proto::trace::v1::Status)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -262,7 +264,7 @@ const char descriptor_table_protodef_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_
   "mmon.v1.InstrumentationScopeR\005scope\0228\n\005s"
   "pans\030\002 \003(\0132\".opentelemetry.proto.trace.v"
   "1.SpanR\005spans\022\035\n\nschema_url\030\003 \001(\tR\tschem"
-  "aUrl\"\310\n\n\004Span\022\031\n\010trace_id\030\001 \001(\014R\007traceId"
+  "aUrl\"\334\n\n\004Span\022\031\n\010trace_id\030\001 \001(\014R\007traceId"
   "\022\027\n\007span_id\030\002 \001(\014R\006spanId\022\037\n\013trace_state"
   "\030\003 \001(\tR\ntraceState\022$\n\016parent_span_id\030\004 \001"
   "(\014R\014parentSpanId\022\024\n\005flags\030\020 \001(\007R\005flags\022\022"
@@ -280,34 +282,35 @@ const char descriptor_table_protodef_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_
   "\'.opentelemetry.proto.trace.v1.Span.Link"
   "R\005links\022.\n\023dropped_links_count\030\016 \001(\rR\021dr"
   "oppedLinksCount\022<\n\006status\030\017 \001(\0132$.opente"
-  "lemetry.proto.trace.v1.StatusR\006status\032\304\001"
-  "\n\005Event\022$\n\016time_unix_nano\030\001 \001(\006R\014timeUni"
-  "xNano\022\022\n\004name\030\002 \001(\tR\004name\022G\n\nattributes\030"
-  "\003 \003(\0132\'.opentelemetry.proto.common.v1.Ke"
-  "yValueR\nattributes\0228\n\030dropped_attributes"
-  "_count\030\004 \001(\rR\026droppedAttributesCount\032\364\001\n"
-  "\004Link\022\031\n\010trace_id\030\001 \001(\014R\007traceId\022\027\n\007span"
-  "_id\030\002 \001(\014R\006spanId\022\037\n\013trace_state\030\003 \001(\tR\n"
-  "traceState\022G\n\nattributes\030\004 \003(\0132\'.opentel"
-  "emetry.proto.common.v1.KeyValueR\nattribu"
-  "tes\0228\n\030dropped_attributes_count\030\005 \001(\rR\026d"
-  "roppedAttributesCount\022\024\n\005flags\030\006 \001(\007R\005fl"
-  "ags\"\231\001\n\010SpanKind\022\031\n\025SPAN_KIND_UNSPECIFIE"
-  "D\020\000\022\026\n\022SPAN_KIND_INTERNAL\020\001\022\024\n\020SPAN_KIND"
-  "_SERVER\020\002\022\024\n\020SPAN_KIND_CLIENT\020\003\022\026\n\022SPAN_"
-  "KIND_PRODUCER\020\004\022\026\n\022SPAN_KIND_CONSUMER\020\005\""
-  "\275\001\n\006Status\022\030\n\007message\030\002 \001(\tR\007message\022C\n\004"
-  "code\030\003 \001(\0162/.opentelemetry.proto.trace.v"
-  "1.Status.StatusCodeR\004code\"N\n\nStatusCode\022"
-  "\025\n\021STATUS_CODE_UNSET\020\000\022\022\n\016STATUS_CODE_OK"
-  "\020\001\022\025\n\021STATUS_CODE_ERROR\020\002J\004\010\001\020\002*\234\001\n\tSpan"
-  "Flags\022\031\n\025SPAN_FLAGS_DO_NOT_USE\020\000\022 \n\033SPAN"
-  "_FLAGS_TRACE_FLAGS_MASK\020\377\001\022*\n%SPAN_FLAGS"
-  "_CONTEXT_HAS_IS_REMOTE_MASK\020\200\002\022&\n!SPAN_F"
-  "LAGS_CONTEXT_IS_REMOTE_MASK\020\200\004Bw\n\037io.ope"
-  "ntelemetry.proto.trace.v1B\nTraceProtoP\001Z"
-  "\'go.opentelemetry.io/proto/otlp/trace/v1"
-  "\252\002\034OpenTelemetry.Proto.Trace.V1b\006proto3"
+  "lemetry.proto.trace.v1.StatusR\006status\022\022\n"
+  "\004type\030\021 \001(\tR\004type\032\304\001\n\005Event\022$\n\016time_unix"
+  "_nano\030\001 \001(\006R\014timeUnixNano\022\022\n\004name\030\002 \001(\tR"
+  "\004name\022G\n\nattributes\030\003 \003(\0132\'.opentelemetr"
+  "y.proto.common.v1.KeyValueR\nattributes\0228"
+  "\n\030dropped_attributes_count\030\004 \001(\rR\026droppe"
+  "dAttributesCount\032\364\001\n\004Link\022\031\n\010trace_id\030\001 "
+  "\001(\014R\007traceId\022\027\n\007span_id\030\002 \001(\014R\006spanId\022\037\n"
+  "\013trace_state\030\003 \001(\tR\ntraceState\022G\n\nattrib"
+  "utes\030\004 \003(\0132\'.opentelemetry.proto.common."
+  "v1.KeyValueR\nattributes\0228\n\030dropped_attri"
+  "butes_count\030\005 \001(\rR\026droppedAttributesCoun"
+  "t\022\024\n\005flags\030\006 \001(\007R\005flags\"\231\001\n\010SpanKind\022\031\n\025"
+  "SPAN_KIND_UNSPECIFIED\020\000\022\026\n\022SPAN_KIND_INT"
+  "ERNAL\020\001\022\024\n\020SPAN_KIND_SERVER\020\002\022\024\n\020SPAN_KI"
+  "ND_CLIENT\020\003\022\026\n\022SPAN_KIND_PRODUCER\020\004\022\026\n\022S"
+  "PAN_KIND_CONSUMER\020\005\"\275\001\n\006Status\022\030\n\007messag"
+  "e\030\002 \001(\tR\007message\022C\n\004code\030\003 \001(\0162/.opentel"
+  "emetry.proto.trace.v1.Status.StatusCodeR"
+  "\004code\"N\n\nStatusCode\022\025\n\021STATUS_CODE_UNSET"
+  "\020\000\022\022\n\016STATUS_CODE_OK\020\001\022\025\n\021STATUS_CODE_ER"
+  "ROR\020\002J\004\010\001\020\002*\234\001\n\tSpanFlags\022\031\n\025SPAN_FLAGS_"
+  "DO_NOT_USE\020\000\022 \n\033SPAN_FLAGS_TRACE_FLAGS_M"
+  "ASK\020\377\001\022*\n%SPAN_FLAGS_CONTEXT_HAS_IS_REMO"
+  "TE_MASK\020\200\002\022&\n!SPAN_FLAGS_CONTEXT_IS_REMO"
+  "TE_MASK\020\200\004Bw\n\037io.opentelemetry.proto.tra"
+  "ce.v1B\nTraceProtoP\001Z\'go.opentelemetry.io"
+  "/proto/otlp/trace/v1\252\002\034OpenTelemetry.Pro"
+  "to.Trace.V1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_2eproto_deps[2] = {
   &::descriptor_table_opentelemetry_2fproto_2fcommon_2fv1_2fcommon_2eproto,
@@ -315,7 +318,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_opentelemetry_2fpro
 };
 static ::_pbi::once_flag descriptor_table_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_2eproto = {
-    false, false, 2479, descriptor_table_protodef_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_2eproto,
+    false, false, 2499, descriptor_table_protodef_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_2eproto,
     "opentelemetry/proto/trace/v1/trace.proto",
     &descriptor_table_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_2eproto_once, descriptor_table_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_2eproto_deps, 2, 7,
     schemas, file_default_instances, TableStruct_opentelemetry_2fproto_2ftrace_2fv1_2ftrace_2eproto::offsets,
@@ -1868,6 +1871,14 @@ Span::Span(const Span& from)
     name_.Set(from._internal_name(), 
       GetArenaForAllocation());
   }
+  type_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    type_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_type().empty()) {
+    type_.Set(from._internal_type(), 
+      GetArenaForAllocation());
+  }
   if (from._internal_has_status()) {
     status_ = new ::opentelemetry::proto::trace::v1::Status(*from.status_);
   } else {
@@ -1900,6 +1911,10 @@ name_.InitDefault();
 #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
   name_.Set("", GetArenaForAllocation());
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+type_.InitDefault();
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  type_.Set("", GetArenaForAllocation());
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
     reinterpret_cast<char*>(&status_) - reinterpret_cast<char*>(this)),
     0, static_cast<size_t>(reinterpret_cast<char*>(&flags_) -
@@ -1922,6 +1937,7 @@ inline void Span::SharedDtor() {
   trace_state_.Destroy();
   parent_span_id_.Destroy();
   name_.Destroy();
+  type_.Destroy();
   if (this != internal_default_instance()) delete status_;
 }
 
@@ -1943,6 +1959,7 @@ void Span::Clear() {
   trace_state_.ClearToEmpty();
   parent_span_id_.ClearToEmpty();
   name_.ClearToEmpty();
+  type_.ClearToEmpty();
   if (GetArenaForAllocation() == nullptr && status_ != nullptr) {
     delete status_;
   }
@@ -2110,6 +2127,16 @@ const char* Span::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
         } else
           goto handle_unusual;
         continue;
+      // string type = 17 [json_name = "type"];
+      case 17:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 138)) {
+          auto str = _internal_mutable_type();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "opentelemetry.proto.trace.v1.Span.type"));
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -2251,6 +2278,16 @@ uint8_t* Span::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteFixed32ToArray(16, this->_internal_flags(), target);
   }
 
+  // string type = 17 [json_name = "type"];
+  if (!this->_internal_type().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_type().data(), static_cast<int>(this->_internal_type().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "opentelemetry.proto.trace.v1.Span.type");
+    target = stream->WriteStringMaybeAliased(
+        17, this->_internal_type(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -2321,6 +2358,13 @@ size_t Span::ByteSizeLong() const {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
         this->_internal_name());
+  }
+
+  // string type = 17 [json_name = "type"];
+  if (!this->_internal_type().empty()) {
+    total_size += 2 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_type());
   }
 
   // .opentelemetry.proto.trace.v1.Status status = 15 [json_name = "status"];
@@ -2406,6 +2450,9 @@ void Span::MergeFrom(const Span& from) {
   if (!from._internal_name().empty()) {
     _internal_set_name(from._internal_name());
   }
+  if (!from._internal_type().empty()) {
+    _internal_set_type(from._internal_type());
+  }
   if (from._internal_has_status()) {
     _internal_mutable_status()->::opentelemetry::proto::trace::v1::Status::MergeFrom(from._internal_status());
   }
@@ -2471,6 +2518,10 @@ void Span::InternalSwap(Span* other) {
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
       &name_, lhs_arena,
       &other->name_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &type_, lhs_arena,
+      &other->type_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(Span, flags_)
