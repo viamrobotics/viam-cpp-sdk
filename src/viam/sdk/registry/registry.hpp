@@ -87,6 +87,7 @@ concept returns_resource_pointer =
 
 /// Not satisfied only by a type with several `Stoppable` bases and no accessible `stop` override
 /// of its own, where each base could stop differently.
+/// Registrations passing an `API` are not checked; removal then stops only the first such base.
 template <typename T>
 concept unambiguously_stoppable =
     !std::is_base_of_v<Stoppable, T> || std::convertible_to<T*, Stoppable*> ||
