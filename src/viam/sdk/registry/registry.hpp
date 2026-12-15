@@ -214,7 +214,7 @@ class Registry {
 
     /// @brief Registers a resource with the Registry.
     /// @param resource An object containing resource registration information.
-    /// @throws `Exception` if the resource has already been registered.
+    /// @throws `Exception` if the model has already been registered, under any API.
     void register_model(std::shared_ptr<const ModelRegistration> resource);
 
     /// @brief Lookup a given registered resource.

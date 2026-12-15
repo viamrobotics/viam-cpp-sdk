@@ -132,19 +132,19 @@ Registry& Registry::get() {
 }
 
 void Registry::register_model(std::shared_ptr<const ModelRegistration> resource) {
-    std::vector<std::string> reg_keys;
-    for (const API& api : resource->apis()) {
-        std::string reg_key = api.to_string() + "/" + resource->model().to_string();
-        if (resources_.find(reg_key) != resources_.end()) {
-            const std::string err = "Cannot register API/model pair" + reg_key +
-                                    " as that pair has already been registered";
-            throw Exception(ErrorCondition::k_duplicate_registration, err);
+    // viam-server treats a model offered under several APIs as one resource serving all of them,
+    // which only a single registration of a MultiResource provides.
+    for (const auto& registered : resources_) {
+        if (registered.second->model() == resource->model()) {
+            throw Exception(ErrorCondition::k_duplicate_registration,
+                            "Cannot register model " + resource->model().to_string() +
+                                " as it has already been registered; to serve one model under "
+                                "several APIs, register a single MultiResource");
         }
-        reg_keys.push_back(std::move(reg_key));
     }
 
-    for (std::string& reg_key : reg_keys) {
-        resources_.emplace(std::move(reg_key), resource);
+    for (const API& api : resource->apis()) {
+        resources_.emplace(api.to_string() + "/" + resource->model().to_string(), resource);
     }
 }
 

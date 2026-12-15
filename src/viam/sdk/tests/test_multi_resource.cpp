@@ -213,6 +213,42 @@ BOOST_AUTO_TEST_CASE(test_registration_rejects_null_from_constructor) {
         Exception);
 }
 
+BOOST_AUTO_TEST_CASE(test_registry_registers_model_once) {
+    const Model multi_model("viam", "test", "registered_sensor_servo");
+    Registry::get().register_model(std::make_shared<ModelRegistration>(
+        multi_model, [](const Dependencies&, const ResourceConfig& cfg) {
+            return std::make_shared<MockSensorServo>(cfg);
+        }));
+
+    const auto as_sensor = Registry::get().lookup_model(API::get<Sensor>(), multi_model);
+    BOOST_REQUIRE(as_sensor);
+    BOOST_CHECK(as_sensor == Registry::get().lookup_model(API::get<Servo>(), multi_model));
+
+    const Model split_model("viam", "test", "sensor_then_motor");
+    Registry::get().register_model(std::make_shared<ModelRegistration>(
+        split_model, [](const Dependencies&, const ResourceConfig&) {
+            return sensor::MockSensor::get_mock_sensor();
+        }));
+
+    // A second registration of the model is rejected even under an API not yet taken.
+    BOOST_CHECK_THROW(
+        Registry::get().register_model(std::make_shared<ModelRegistration>(
+            split_model,
+            [](const Dependencies&, const ResourceConfig&) {
+                return motor::MockMotor::get_mock_motor();
+            })),
+        Exception);
+    BOOST_CHECK(!Registry::get().lookup_model(API::get<Motor>(), split_model));
+
+    BOOST_CHECK_THROW(
+        Registry::get().register_model(std::make_shared<ModelRegistration>(
+            split_model,
+            [](const Dependencies&, const ResourceConfig&) {
+                return sensor::MockSensor::get_mock_sensor();
+            })),
+        Exception);
+}
+
 BOOST_AUTO_TEST_CASE(test_server_adds_every_part) {
     Server server;
     const auto multi = make_sensor_servo("multi");
