@@ -35,6 +35,7 @@ static const char* GantryService_method_names[] = {
   "/viam.component.gantry.v1.GantryService/GetStatus",
   "/viam.component.gantry.v1.GantryService/GetKinematics",
   "/viam.component.gantry.v1.GantryService/GetGeometries",
+  "/viam.component.gantry.v1.GantryService/Get3DModels",
 };
 
 std::unique_ptr< GantryService::Stub> GantryService::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
@@ -54,6 +55,7 @@ GantryService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& chan
   , rpcmethod_GetStatus_(GantryService_method_names[7], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_GetKinematics_(GantryService_method_names[8], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_GetGeometries_(GantryService_method_names[9], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_Get3DModels_(GantryService_method_names[10], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
 
 ::grpc::Status GantryService::Stub::GetPosition(::grpc::ClientContext* context, const ::viam::component::gantry::v1::GetPositionRequest& request, ::viam::component::gantry::v1::GetPositionResponse* response) {
@@ -286,6 +288,29 @@ void GantryService::Stub::async::GetGeometries(::grpc::ClientContext* context, c
   return result;
 }
 
+::grpc::Status GantryService::Stub::Get3DModels(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest& request, ::viam::common::v1::Get3DModelsResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::viam::common::v1::Get3DModelsRequest, ::viam::common::v1::Get3DModelsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_Get3DModels_, context, request, response);
+}
+
+void GantryService::Stub::async::Get3DModels(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest* request, ::viam::common::v1::Get3DModelsResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::viam::common::v1::Get3DModelsRequest, ::viam::common::v1::Get3DModelsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_Get3DModels_, context, request, response, std::move(f));
+}
+
+void GantryService::Stub::async::Get3DModels(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest* request, ::viam::common::v1::Get3DModelsResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_Get3DModels_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::common::v1::Get3DModelsResponse>* GantryService::Stub::PrepareAsyncGet3DModelsRaw(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::viam::common::v1::Get3DModelsResponse, ::viam::common::v1::Get3DModelsRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_Get3DModels_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::viam::common::v1::Get3DModelsResponse>* GantryService::Stub::AsyncGet3DModelsRaw(::grpc::ClientContext* context, const ::viam::common::v1::Get3DModelsRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncGet3DModelsRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
 GantryService::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       GantryService_method_names[0],
@@ -387,6 +412,16 @@ GantryService::Service::Service() {
              ::viam::common::v1::GetGeometriesResponse* resp) {
                return service->GetGeometries(ctx, req, resp);
              }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      GantryService_method_names[10],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< GantryService::Service, ::viam::common::v1::Get3DModelsRequest, ::viam::common::v1::Get3DModelsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](GantryService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::viam::common::v1::Get3DModelsRequest* req,
+             ::viam::common::v1::Get3DModelsResponse* resp) {
+               return service->Get3DModels(ctx, req, resp);
+             }, this)));
 }
 
 GantryService::Service::~Service() {
@@ -456,6 +491,13 @@ GantryService::Service::~Service() {
 }
 
 ::grpc::Status GantryService::Service::GetGeometries(::grpc::ServerContext* context, const ::viam::common::v1::GetGeometriesRequest* request, ::viam::common::v1::GetGeometriesResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status GantryService::Service::Get3DModels(::grpc::ServerContext* context, const ::viam::common::v1::Get3DModelsRequest* request, ::viam::common::v1::Get3DModelsResponse* response) {
   (void) context;
   (void) request;
   (void) response;

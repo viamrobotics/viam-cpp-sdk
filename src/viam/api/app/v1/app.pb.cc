@@ -2729,6 +2729,31 @@ struct MLModelMetadataDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 MLModelMetadataDefaultTypeInternal _MLModelMetadata_default_instance_;
+PROTOBUF_CONSTEXPR FileVersion::FileVersion(
+    ::_pbi::ConstantInitialized)
+  : version_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
+  , created_on_(nullptr){}
+struct FileVersionDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR FileVersionDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~FileVersionDefaultTypeInternal() {}
+  union {
+    FileVersion _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FileVersionDefaultTypeInternal _FileVersion_default_instance_;
+PROTOBUF_CONSTEXPR FileMetadata::FileMetadata(
+    ::_pbi::ConstantInitialized)
+  : versions_(){}
+struct FileMetadataDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR FileMetadataDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~FileMetadataDefaultTypeInternal() {}
+  union {
+    FileMetadata _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FileMetadataDefaultTypeInternal _FileMetadata_default_instance_;
 PROTOBUF_CONSTEXPR MLTrainingVersion::MLTrainingVersion(
     ::_pbi::ConstantInitialized)
   : version_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
@@ -4236,7 +4261,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 }  // namespace v1
 }  // namespace app
 }  // namespace viam
-static ::_pb::Metadata file_level_metadata_app_2fv1_2fapp_2eproto[316];
+static ::_pb::Metadata file_level_metadata_app_2fv1_2fapp_2eproto[318];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_app_2fv1_2fapp_2eproto[16];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_app_2fv1_2fapp_2eproto = nullptr;
 
@@ -6089,6 +6114,21 @@ const uint32_t TableStruct_app_2fv1_2fapp_2eproto::offsets[] PROTOBUF_SECTION_VA
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::MLModelMetadata, detailed_versions_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::MLModelMetadata, deployment_modular_resources_),
   ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::FileVersion, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::FileVersion, version_),
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::FileVersion, created_on_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::FileMetadata, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::FileMetadata, versions_),
+  ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::MLTrainingVersion, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
@@ -6152,11 +6192,13 @@ const uint32_t TableStruct_app_2fv1_2fapp_2eproto::offsets[] PROTOBUF_SECTION_VA
   ::_pbi::kInvalidFieldOffsetTag,
   ::_pbi::kInvalidFieldOffsetTag,
   ::_pbi::kInvalidFieldOffsetTag,
+  ::_pbi::kInvalidFieldOffsetTag,
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::RegistryItem, created_at_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::RegistryItem, updated_at_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::RegistryItem, deprecated_status_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::RegistryItem, billing_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::RegistryItem, metadata_),
+  ~0u,
   ~0u,
   ~0u,
   ~0u,
@@ -7351,117 +7393,119 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 1804, 1819, -1, sizeof(::viam::app::v1::ModuleMetadata)},
   { 1828, -1, -1, sizeof(::viam::app::v1::MLModelVersion)},
   { 1836, -1, -1, sizeof(::viam::app::v1::MLModelMetadata)},
-  { 1847, -1, -1, sizeof(::viam::app::v1::MLTrainingVersion)},
-  { 1855, -1, -1, sizeof(::viam::app::v1::MLTrainingMetadata)},
-  { 1866, -1, -1, sizeof(::viam::app::v1::DeprecatedStatus)},
-  { 1874, -1, -1, sizeof(::viam::app::v1::RegistryItemBilling)},
-  { 1883, -1, -1, sizeof(::viam::app::v1::RegistryItemCostByResource)},
-  { 1890, 1916, -1, sizeof(::viam::app::v1::RegistryItem)},
-  { 1935, 1943, -1, sizeof(::viam::app::v1::GetRegistryItemRequest)},
-  { 1945, -1, -1, sizeof(::viam::app::v1::GetRegistryItemResponse)},
-  { 1952, -1, -1, sizeof(::viam::app::v1::CreateRegistryItemRequest)},
-  { 1961, -1, -1, sizeof(::viam::app::v1::CreateRegistryItemResponse)},
-  { 1967, 1984, -1, sizeof(::viam::app::v1::UpdateRegistryItemRequest)},
-  { 1994, -1, -1, sizeof(::viam::app::v1::UpdateRegistryItemResponse)},
-  { 2000, 2018, -1, sizeof(::viam::app::v1::ListRegistryItemsRequest)},
-  { 2030, -1, -1, sizeof(::viam::app::v1::ListRegistryItemsResponse)},
-  { 2037, -1, -1, sizeof(::viam::app::v1::DeleteRegistryItemRequest)},
-  { 2044, -1, -1, sizeof(::viam::app::v1::DeleteRegistryItemResponse)},
-  { 2050, -1, -1, sizeof(::viam::app::v1::RenameRegistryItemRequest)},
-  { 2058, -1, -1, sizeof(::viam::app::v1::RenameRegistryItemResponse)},
-  { 2065, -1, -1, sizeof(::viam::app::v1::TransferRegistryItemRequest)},
-  { 2073, -1, -1, sizeof(::viam::app::v1::TransferRegistryItemResponse)},
-  { 2079, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemRequest)},
-  { 2087, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemResponse)},
-  { 2093, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemRequest)},
-  { 2100, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemResponse)},
-  { 2106, -1, -1, sizeof(::viam::app::v1::CreateModuleRequest)},
-  { 2114, -1, -1, sizeof(::viam::app::v1::CreateModuleResponse)},
-  { 2122, 2137, -1, sizeof(::viam::app::v1::UpdateModuleRequest)},
-  { 2146, -1, -1, sizeof(::viam::app::v1::AllowedOrgIDs)},
-  { 2153, 2166, -1, sizeof(::viam::app::v1::App)},
-  { 2173, -1, -1, sizeof(::viam::app::v1::UpdateModuleResponse)},
-  { 2180, 2192, -1, sizeof(::viam::app::v1::UpdateModuleMetadata)},
-  { 2198, -1, -1, sizeof(::viam::app::v1::UpdateMLModelMetadata)},
-  { 2207, -1, -1, sizeof(::viam::app::v1::UpdateMLTrainingMetadata)},
-  { 2217, 2229, -1, sizeof(::viam::app::v1::Model)},
-  { 2235, -1, -1, sizeof(::viam::app::v1::ModuleFileInfo)},
-  { 2245, -1, -1, sizeof(::viam::app::v1::UploadModuleFileRequest)},
-  { 2254, -1, -1, sizeof(::viam::app::v1::UploadModuleFileResponse)},
-  { 2261, 2269, -1, sizeof(::viam::app::v1::GetModuleRequest)},
-  { 2271, -1, -1, sizeof(::viam::app::v1::GetModuleResponse)},
-  { 2278, 2300, -1, sizeof(::viam::app::v1::Module)},
-  { 2316, 2330, -1, sizeof(::viam::app::v1::VersionHistory)},
-  { 2338, -1, -1, sizeof(::viam::app::v1::Uploads)},
-  { 2346, 2354, -1, sizeof(::viam::app::v1::ListModulesRequest)},
-  { 2356, -1, -1, sizeof(::viam::app::v1::ListModulesResponse)},
-  { 2363, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemVersionRequest)},
-  { 2372, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemVersionResponse)},
-  { 2378, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemVersionRequest)},
-  { 2386, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemVersionResponse)},
-  { 2392, -1, -1, sizeof(::viam::app::v1::GetUserIDByEmailRequest)},
-  { 2399, -1, -1, sizeof(::viam::app::v1::GetUserIDByEmailResponse)},
-  { 2406, -1, -1, sizeof(::viam::app::v1::ListOrganizationsByUserRequest)},
-  { 2413, 2424, -1, sizeof(::viam::app::v1::OrgDetails)},
-  { 2429, -1, -1, sizeof(::viam::app::v1::ListOrganizationsByUserResponse)},
-  { 2436, 2446, -1, sizeof(::viam::app::v1::SearchOrganizationsRequest)},
-  { 2450, -1, -1, sizeof(::viam::app::v1::SearchOrganizationsResponse)},
-  { 2457, -1, -1, sizeof(::viam::app::v1::CreateKeyRequest)},
-  { 2465, -1, -1, sizeof(::viam::app::v1::CreateKeyResponse)},
-  { 2473, -1, -1, sizeof(::viam::app::v1::DeleteKeyRequest)},
-  { 2480, -1, -1, sizeof(::viam::app::v1::DeleteKeyResponse)},
-  { 2486, -1, -1, sizeof(::viam::app::v1::RenameKeyRequest)},
-  { 2494, -1, -1, sizeof(::viam::app::v1::RenameKeyResponse)},
-  { 2502, -1, -1, sizeof(::viam::app::v1::AuthorizationDetails)},
-  { 2513, -1, -1, sizeof(::viam::app::v1::APIKeyWithAuthorizations)},
-  { 2521, -1, -1, sizeof(::viam::app::v1::ListKeysRequest)},
-  { 2528, -1, -1, sizeof(::viam::app::v1::ListKeysResponse)},
-  { 2535, -1, -1, sizeof(::viam::app::v1::RotateKeyRequest)},
-  { 2542, -1, -1, sizeof(::viam::app::v1::RotateKeyResponse)},
-  { 2550, -1, -1, sizeof(::viam::app::v1::CreateKeyFromExistingKeyAuthorizationsRequest)},
-  { 2557, -1, -1, sizeof(::viam::app::v1::CreateKeyFromExistingKeyAuthorizationsResponse)},
-  { 2565, -1, -1, sizeof(::viam::app::v1::GetAppContentRequest)},
-  { 2573, -1, -1, sizeof(::viam::app::v1::GetAppContentResponse)},
-  { 2583, -1, -1, sizeof(::viam::app::v1::OrganizationSetLogoRequest)},
-  { 2591, -1, -1, sizeof(::viam::app::v1::OrganizationSetLogoResponse)},
-  { 2597, -1, -1, sizeof(::viam::app::v1::OrganizationGetLogoRequest)},
-  { 2604, -1, -1, sizeof(::viam::app::v1::OrganizationGetLogoResponse)},
-  { 2611, -1, -1, sizeof(::viam::app::v1::EnableAuthServiceRequest)},
-  { 2618, -1, -1, sizeof(::viam::app::v1::EnableAuthServiceResponse)},
-  { 2624, -1, -1, sizeof(::viam::app::v1::DisableAuthServiceRequest)},
-  { 2631, -1, -1, sizeof(::viam::app::v1::DisableAuthServiceResponse)},
-  { 2637, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppRequest)},
-  { 2646, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppResponse)},
-  { 2654, -1, -1, sizeof(::viam::app::v1::ReadOAuthAppRequest)},
-  { 2662, -1, -1, sizeof(::viam::app::v1::ReadOAuthAppResponse)},
-  { 2671, -1, -1, sizeof(::viam::app::v1::UpdateOAuthAppRequest)},
-  { 2681, -1, -1, sizeof(::viam::app::v1::UpdateOAuthAppResponse)},
-  { 2687, -1, -1, sizeof(::viam::app::v1::DeleteOAuthAppRequest)},
-  { 2695, -1, -1, sizeof(::viam::app::v1::DeleteOAuthAppResponse)},
-  { 2701, -1, -1, sizeof(::viam::app::v1::ListOAuthAppsRequest)},
-  { 2708, -1, -1, sizeof(::viam::app::v1::ListOAuthAppsResponse)},
-  { 2715, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppUserRequest)},
-  { 2727, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppUserResponse)},
-  { 2737, -1, -1, sizeof(::viam::app::v1::OAuthConfig)},
-  { 2751, -1, -1, sizeof(::viam::app::v1::GetAppBrandingRequest)},
-  { 2759, 2767, -1, sizeof(::viam::app::v1::TextOverrides_FieldsEntry_DoNotUse)},
-  { 2769, -1, -1, sizeof(::viam::app::v1::TextOverrides)},
-  { 2776, 2784, -1, sizeof(::viam::app::v1::GetAppBrandingResponse_TextCustomizationsEntry_DoNotUse)},
-  { 2786, 2796, -1, sizeof(::viam::app::v1::GetAppBrandingResponse)},
-  { 2800, -1, -1, sizeof(::viam::app::v1::AppCustomizations)},
-  { 2807, 2815, -1, sizeof(::viam::app::v1::MachinePickerCustomizations)},
-  { 2817, -1, -1, sizeof(::viam::app::v1::UploadDevicePushTokenRequest)},
-  { 2826, -1, -1, sizeof(::viam::app::v1::UploadDevicePushTokenResponse)},
-  { 2832, -1, -1, sizeof(::viam::app::v1::DeleteDevicePushTokenRequest)},
-  { 2840, -1, -1, sizeof(::viam::app::v1::DeleteDevicePushTokenResponse)},
-  { 2846, -1, -1, sizeof(::viam::app::v1::GetDevicePushTokensRequest)},
-  { 2853, -1, -1, sizeof(::viam::app::v1::GetDevicePushTokensResponse)},
-  { 2860, -1, -1, sizeof(::viam::app::v1::SetFirebaseConfigRequest)},
-  { 2869, -1, -1, sizeof(::viam::app::v1::SetFirebaseConfigResponse)},
-  { 2875, -1, -1, sizeof(::viam::app::v1::GetFirebaseConfigRequest)},
-  { 2882, -1, -1, sizeof(::viam::app::v1::GetFirebaseConfigResponse)},
-  { 2889, -1, -1, sizeof(::viam::app::v1::DeleteFirebaseConfigRequest)},
-  { 2897, -1, -1, sizeof(::viam::app::v1::DeleteFirebaseConfigResponse)},
+  { 1847, -1, -1, sizeof(::viam::app::v1::FileVersion)},
+  { 1855, -1, -1, sizeof(::viam::app::v1::FileMetadata)},
+  { 1862, -1, -1, sizeof(::viam::app::v1::MLTrainingVersion)},
+  { 1870, -1, -1, sizeof(::viam::app::v1::MLTrainingMetadata)},
+  { 1881, -1, -1, sizeof(::viam::app::v1::DeprecatedStatus)},
+  { 1889, -1, -1, sizeof(::viam::app::v1::RegistryItemBilling)},
+  { 1898, -1, -1, sizeof(::viam::app::v1::RegistryItemCostByResource)},
+  { 1905, 1932, -1, sizeof(::viam::app::v1::RegistryItem)},
+  { 1952, 1960, -1, sizeof(::viam::app::v1::GetRegistryItemRequest)},
+  { 1962, -1, -1, sizeof(::viam::app::v1::GetRegistryItemResponse)},
+  { 1969, -1, -1, sizeof(::viam::app::v1::CreateRegistryItemRequest)},
+  { 1978, -1, -1, sizeof(::viam::app::v1::CreateRegistryItemResponse)},
+  { 1984, 2001, -1, sizeof(::viam::app::v1::UpdateRegistryItemRequest)},
+  { 2011, -1, -1, sizeof(::viam::app::v1::UpdateRegistryItemResponse)},
+  { 2017, 2035, -1, sizeof(::viam::app::v1::ListRegistryItemsRequest)},
+  { 2047, -1, -1, sizeof(::viam::app::v1::ListRegistryItemsResponse)},
+  { 2054, -1, -1, sizeof(::viam::app::v1::DeleteRegistryItemRequest)},
+  { 2061, -1, -1, sizeof(::viam::app::v1::DeleteRegistryItemResponse)},
+  { 2067, -1, -1, sizeof(::viam::app::v1::RenameRegistryItemRequest)},
+  { 2075, -1, -1, sizeof(::viam::app::v1::RenameRegistryItemResponse)},
+  { 2082, -1, -1, sizeof(::viam::app::v1::TransferRegistryItemRequest)},
+  { 2090, -1, -1, sizeof(::viam::app::v1::TransferRegistryItemResponse)},
+  { 2096, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemRequest)},
+  { 2104, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemResponse)},
+  { 2110, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemRequest)},
+  { 2117, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemResponse)},
+  { 2123, -1, -1, sizeof(::viam::app::v1::CreateModuleRequest)},
+  { 2131, -1, -1, sizeof(::viam::app::v1::CreateModuleResponse)},
+  { 2139, 2154, -1, sizeof(::viam::app::v1::UpdateModuleRequest)},
+  { 2163, -1, -1, sizeof(::viam::app::v1::AllowedOrgIDs)},
+  { 2170, 2183, -1, sizeof(::viam::app::v1::App)},
+  { 2190, -1, -1, sizeof(::viam::app::v1::UpdateModuleResponse)},
+  { 2197, 2209, -1, sizeof(::viam::app::v1::UpdateModuleMetadata)},
+  { 2215, -1, -1, sizeof(::viam::app::v1::UpdateMLModelMetadata)},
+  { 2224, -1, -1, sizeof(::viam::app::v1::UpdateMLTrainingMetadata)},
+  { 2234, 2246, -1, sizeof(::viam::app::v1::Model)},
+  { 2252, -1, -1, sizeof(::viam::app::v1::ModuleFileInfo)},
+  { 2262, -1, -1, sizeof(::viam::app::v1::UploadModuleFileRequest)},
+  { 2271, -1, -1, sizeof(::viam::app::v1::UploadModuleFileResponse)},
+  { 2278, 2286, -1, sizeof(::viam::app::v1::GetModuleRequest)},
+  { 2288, -1, -1, sizeof(::viam::app::v1::GetModuleResponse)},
+  { 2295, 2317, -1, sizeof(::viam::app::v1::Module)},
+  { 2333, 2347, -1, sizeof(::viam::app::v1::VersionHistory)},
+  { 2355, -1, -1, sizeof(::viam::app::v1::Uploads)},
+  { 2363, 2371, -1, sizeof(::viam::app::v1::ListModulesRequest)},
+  { 2373, -1, -1, sizeof(::viam::app::v1::ListModulesResponse)},
+  { 2380, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemVersionRequest)},
+  { 2389, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemVersionResponse)},
+  { 2395, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemVersionRequest)},
+  { 2403, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemVersionResponse)},
+  { 2409, -1, -1, sizeof(::viam::app::v1::GetUserIDByEmailRequest)},
+  { 2416, -1, -1, sizeof(::viam::app::v1::GetUserIDByEmailResponse)},
+  { 2423, -1, -1, sizeof(::viam::app::v1::ListOrganizationsByUserRequest)},
+  { 2430, 2441, -1, sizeof(::viam::app::v1::OrgDetails)},
+  { 2446, -1, -1, sizeof(::viam::app::v1::ListOrganizationsByUserResponse)},
+  { 2453, 2463, -1, sizeof(::viam::app::v1::SearchOrganizationsRequest)},
+  { 2467, -1, -1, sizeof(::viam::app::v1::SearchOrganizationsResponse)},
+  { 2474, -1, -1, sizeof(::viam::app::v1::CreateKeyRequest)},
+  { 2482, -1, -1, sizeof(::viam::app::v1::CreateKeyResponse)},
+  { 2490, -1, -1, sizeof(::viam::app::v1::DeleteKeyRequest)},
+  { 2497, -1, -1, sizeof(::viam::app::v1::DeleteKeyResponse)},
+  { 2503, -1, -1, sizeof(::viam::app::v1::RenameKeyRequest)},
+  { 2511, -1, -1, sizeof(::viam::app::v1::RenameKeyResponse)},
+  { 2519, -1, -1, sizeof(::viam::app::v1::AuthorizationDetails)},
+  { 2530, -1, -1, sizeof(::viam::app::v1::APIKeyWithAuthorizations)},
+  { 2538, -1, -1, sizeof(::viam::app::v1::ListKeysRequest)},
+  { 2545, -1, -1, sizeof(::viam::app::v1::ListKeysResponse)},
+  { 2552, -1, -1, sizeof(::viam::app::v1::RotateKeyRequest)},
+  { 2559, -1, -1, sizeof(::viam::app::v1::RotateKeyResponse)},
+  { 2567, -1, -1, sizeof(::viam::app::v1::CreateKeyFromExistingKeyAuthorizationsRequest)},
+  { 2574, -1, -1, sizeof(::viam::app::v1::CreateKeyFromExistingKeyAuthorizationsResponse)},
+  { 2582, -1, -1, sizeof(::viam::app::v1::GetAppContentRequest)},
+  { 2590, -1, -1, sizeof(::viam::app::v1::GetAppContentResponse)},
+  { 2600, -1, -1, sizeof(::viam::app::v1::OrganizationSetLogoRequest)},
+  { 2608, -1, -1, sizeof(::viam::app::v1::OrganizationSetLogoResponse)},
+  { 2614, -1, -1, sizeof(::viam::app::v1::OrganizationGetLogoRequest)},
+  { 2621, -1, -1, sizeof(::viam::app::v1::OrganizationGetLogoResponse)},
+  { 2628, -1, -1, sizeof(::viam::app::v1::EnableAuthServiceRequest)},
+  { 2635, -1, -1, sizeof(::viam::app::v1::EnableAuthServiceResponse)},
+  { 2641, -1, -1, sizeof(::viam::app::v1::DisableAuthServiceRequest)},
+  { 2648, -1, -1, sizeof(::viam::app::v1::DisableAuthServiceResponse)},
+  { 2654, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppRequest)},
+  { 2663, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppResponse)},
+  { 2671, -1, -1, sizeof(::viam::app::v1::ReadOAuthAppRequest)},
+  { 2679, -1, -1, sizeof(::viam::app::v1::ReadOAuthAppResponse)},
+  { 2688, -1, -1, sizeof(::viam::app::v1::UpdateOAuthAppRequest)},
+  { 2698, -1, -1, sizeof(::viam::app::v1::UpdateOAuthAppResponse)},
+  { 2704, -1, -1, sizeof(::viam::app::v1::DeleteOAuthAppRequest)},
+  { 2712, -1, -1, sizeof(::viam::app::v1::DeleteOAuthAppResponse)},
+  { 2718, -1, -1, sizeof(::viam::app::v1::ListOAuthAppsRequest)},
+  { 2725, -1, -1, sizeof(::viam::app::v1::ListOAuthAppsResponse)},
+  { 2732, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppUserRequest)},
+  { 2744, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppUserResponse)},
+  { 2754, -1, -1, sizeof(::viam::app::v1::OAuthConfig)},
+  { 2768, -1, -1, sizeof(::viam::app::v1::GetAppBrandingRequest)},
+  { 2776, 2784, -1, sizeof(::viam::app::v1::TextOverrides_FieldsEntry_DoNotUse)},
+  { 2786, -1, -1, sizeof(::viam::app::v1::TextOverrides)},
+  { 2793, 2801, -1, sizeof(::viam::app::v1::GetAppBrandingResponse_TextCustomizationsEntry_DoNotUse)},
+  { 2803, 2813, -1, sizeof(::viam::app::v1::GetAppBrandingResponse)},
+  { 2817, -1, -1, sizeof(::viam::app::v1::AppCustomizations)},
+  { 2824, 2832, -1, sizeof(::viam::app::v1::MachinePickerCustomizations)},
+  { 2834, -1, -1, sizeof(::viam::app::v1::UploadDevicePushTokenRequest)},
+  { 2843, -1, -1, sizeof(::viam::app::v1::UploadDevicePushTokenResponse)},
+  { 2849, -1, -1, sizeof(::viam::app::v1::DeleteDevicePushTokenRequest)},
+  { 2857, -1, -1, sizeof(::viam::app::v1::DeleteDevicePushTokenResponse)},
+  { 2863, -1, -1, sizeof(::viam::app::v1::GetDevicePushTokensRequest)},
+  { 2870, -1, -1, sizeof(::viam::app::v1::GetDevicePushTokensResponse)},
+  { 2877, -1, -1, sizeof(::viam::app::v1::SetFirebaseConfigRequest)},
+  { 2886, -1, -1, sizeof(::viam::app::v1::SetFirebaseConfigResponse)},
+  { 2892, -1, -1, sizeof(::viam::app::v1::GetFirebaseConfigRequest)},
+  { 2899, -1, -1, sizeof(::viam::app::v1::GetFirebaseConfigResponse)},
+  { 2906, -1, -1, sizeof(::viam::app::v1::DeleteFirebaseConfigRequest)},
+  { 2914, -1, -1, sizeof(::viam::app::v1::DeleteFirebaseConfigResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -7670,6 +7714,8 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::viam::app::v1::_ModuleMetadata_default_instance_._instance,
   &::viam::app::v1::_MLModelVersion_default_instance_._instance,
   &::viam::app::v1::_MLModelMetadata_default_instance_._instance,
+  &::viam::app::v1::_FileVersion_default_instance_._instance,
+  &::viam::app::v1::_FileMetadata_default_instance_._instance,
   &::viam::app::v1::_MLTrainingVersion_default_instance_._instance,
   &::viam::app::v1::_MLTrainingMetadata_default_instance_._instance,
   &::viam::app::v1::_DeprecatedStatus_default_instance_._instance,
@@ -8463,767 +8509,773 @@ const char descriptor_table_protodef_app_2fv1_2fapp_2eproto[] PROTOBUF_SECTION_V
   "elFramework\022H\n\021detailed_versions\030\004 \003(\0132\033"
   ".viam.app.v1.MLModelVersionR\020detailedVer"
   "sions\022@\n\034deployment_modular_resources\030\005 "
-  "\003(\tR\032deploymentModularResources\"h\n\021MLTra"
-  "iningVersion\022\030\n\007version\030\001 \001(\tR\007version\0229"
-  "\n\ncreated_on\030\002 \001(\0132\032.google.protobuf.Tim"
-  "estampR\tcreatedOn\"\301\002\n\022MLTrainingMetadata"
-  "\022:\n\010versions\030\005 \003(\0132\036.viam.app.v1.MLTrain"
-  "ingVersionR\010versions\022@\n\nmodel_type\030\002 \001(\016"
-  "2!.viam.app.mltraining.v1.ModelTypeR\tmod"
-  "elType\022O\n\017model_framework\030\003 \001(\0162&.viam.a"
-  "pp.mltraining.v1.ModelFrameworkR\016modelFr"
-  "amework\022\024\n\005draft\030\004 \001(\010R\005draft\022@\n\034deploym"
-  "ent_modular_resources\030\006 \003(\tR\032deploymentM"
-  "odularResourcesJ\004\010\001\020\002\"m\n\020DeprecatedStatu"
-  "s\022\?\n\rdeprecated_at\030\001 \001(\0132\032.google.protob"
-  "uf.TimestampR\014deprecatedAt\022\030\n\007message\030\002 "
-  "\001(\tR\007message\"\302\001\n\023RegistryItemBilling\022O\n\016"
-  "cost_per_month\030\001 \001(\0132\'.viam.app.v1.Regis"
-  "tryItemCostByResourceH\000R\014costPerMonth\022M\n"
-  "\rcost_per_year\030\002 \001(\0132\'.viam.app.v1.Regis"
-  "tryItemCostByResourceH\000R\013costPerYearB\013\n\t"
-  "frequency\"=\n\032RegistryItemCostByResource\022"
-  "\037\n\013per_machine\030\001 \001(\001R\nperMachine\"\300\010\n\014Reg"
-  "istryItem\022\027\n\007item_id\030\001 \001(\tR\006itemId\022\'\n\017or"
-  "ganization_id\030\002 \001(\tR\016organizationId\022)\n\020p"
-  "ublic_namespace\030\003 \001(\tR\017publicNamespace\022\022"
-  "\n\004name\030\004 \001(\tR\004name\0225\n\004type\030\005 \001(\0162!.viam."
-  "app.packages.v1.PackageTypeR\004type\0227\n\nvis"
-  "ibility\030\006 \001(\0162\027.viam.app.v1.VisibilityR\n"
-  "visibility\022\020\n\003url\030\007 \001(\tR\003url\022 \n\013descript"
-  "ion\030\010 \001(\tR\013description\022*\n\021total_robot_us"
-  "age\030\t \001(\003R\017totalRobotUsage\022;\n\032total_exte"
-  "rnal_robot_usage\030\r \001(\003R\027totalExternalRob"
-  "otUsage\0228\n\030total_organization_usage\030\n \001("
-  "\003R\026totalOrganizationUsage\022I\n!total_exter"
-  "nal_organization_usage\030\016 \001(\003R\036totalExter"
-  "nalOrganizationUsage\022F\n\017module_metadata\030"
-  "\013 \001(\0132\033.viam.app.v1.ModuleMetadataH\000R\016mo"
-  "duleMetadata\022J\n\021ml_model_metadata\030\014 \001(\0132"
-  "\034.viam.app.v1.MLModelMetadataH\000R\017mlModel"
-  "Metadata\022S\n\024ml_training_metadata\030\022 \001(\0132\037"
-  ".viam.app.v1.MLTrainingMetadataH\000R\022mlTra"
-  "iningMetadata\0229\n\ncreated_at\030\017 \001(\0132\032.goog"
-  "le.protobuf.TimestampR\tcreatedAt\0229\n\nupda"
-  "ted_at\030\020 \001(\0132\032.google.protobuf.Timestamp"
-  "R\tupdatedAt\022O\n\021deprecated_status\030\021 \001(\0132\035"
-  ".viam.app.v1.DeprecatedStatusH\001R\020depreca"
-  "tedStatus\210\001\001\022\?\n\007billing\030\023 \001(\0132 .viam.app"
-  ".v1.RegistryItemBillingH\002R\007billing\210\001\001B\n\n"
-  "\010metadataB\024\n\022_deprecated_statusB\n\n\010_bill"
-  "ing\"\237\001\n\026GetRegistryItemRequest\022\027\n\007item_i"
-  "d\030\001 \001(\tR\006itemId\022I\n\036include_markdown_docu"
-  "mentation\030\002 \001(\010H\000R\034includeMarkdownDocume"
-  "ntation\210\001\001B!\n\037_include_markdown_document"
-  "ation\"H\n\027GetRegistryItemResponse\022-\n\004item"
-  "\030\001 \001(\0132\031.viam.app.v1.RegistryItemR\004item\""
-  "\217\001\n\031CreateRegistryItemRequest\022\'\n\017organiz"
-  "ation_id\030\001 \001(\tR\016organizationId\022\022\n\004name\030\002"
-  " \001(\tR\004name\0225\n\004type\030\003 \001(\0162!.viam.app.pack"
-  "ages.v1.PackageTypeR\004type\"\034\n\032CreateRegis"
-  "tryItemResponse\"\261\005\n\031UpdateRegistryItemRe"
-  "quest\022\027\n\007item_id\030\001 \001(\tR\006itemId\0225\n\004type\030\002"
-  " \001(\0162!.viam.app.packages.v1.PackageTypeR"
-  "\004type\022 \n\013description\030\003 \001(\tR\013description\022"
-  "7\n\nvisibility\030\004 \001(\0162\027.viam.app.v1.Visibi"
-  "lityR\nvisibility\022\025\n\003url\030\005 \001(\tH\001R\003url\210\001\001\022"
-  "Y\n\026update_module_metadata\030\006 \001(\0132!.viam.a"
-  "pp.v1.UpdateModuleMetadataH\000R\024updateModu"
-  "leMetadata\022]\n\030update_ml_model_metadata\030\007"
-  " \001(\0132\".viam.app.v1.UpdateMLModelMetadata"
-  "H\000R\025updateMlModelMetadata\022f\n\033update_ml_t"
-  "raining_metadata\030\010 \001(\0132%.viam.app.v1.Upd"
-  "ateMLTrainingMetadataH\000R\030updateMlTrainin"
-  "gMetadata\0226\n\024markdown_description\030\t \001(\tH"
-  "\002R\023markdownDescription\210\001\001\022\?\n\007billing\030\n \001"
-  "(\0132 .viam.app.v1.RegistryItemBillingH\003R\007"
-  "billing\210\001\001B\n\n\010metadataB\006\n\004_urlB\027\n\025_markd"
-  "own_descriptionB\n\n\010_billing\"\034\n\032UpdateReg"
-  "istryItemResponse\"\233\006\n\030ListRegistryItemsR"
-  "equest\022,\n\017organization_id\030\001 \001(\tH\000R\016organ"
-  "izationId\210\001\001\0227\n\005types\030\002 \003(\0162!.viam.app.p"
-  "ackages.v1.PackageTypeR\005types\022;\n\014visibil"
-  "ities\030\003 \003(\0162\027.viam.app.v1.VisibilityR\014vi"
-  "sibilities\022\034\n\tplatforms\030\004 \003(\tR\tplatforms"
-  "\022;\n\010statuses\030\005 \003(\0162\037.viam.app.v1.Registr"
-  "yItemStatusR\010statuses\022$\n\013search_term\030\006 \001"
-  "(\tH\001R\nsearchTerm\210\001\001\022\"\n\npage_token\030\007 \001(\tH"
-  "\002R\tpageToken\210\001\001\022+\n\021public_namespaces\030\010 \003"
-  "(\tR\020publicNamespaces\022I\n\036include_markdown"
-  "_documentation\030\t \001(\010H\003R\034includeMarkdownD"
-  "ocumentation\210\001\001\022M\n\023module_source_types\030\n"
-  " \003(\0162\035.viam.app.v1.ModuleSourceTypeR\021mod"
-  "uleSourceTypes\022F\n\020module_languages\030\013 \003(\016"
-  "2\033.viam.app.v1.ModuleLanguageR\017moduleLan"
-  "guages\0227\n\025show_owned_deprecated\030\014 \001(\010H\004R"
-  "\023showOwnedDeprecated\210\001\001B\022\n\020_organization"
-  "_idB\016\n\014_search_termB\r\n\013_page_tokenB!\n\037_i"
-  "nclude_markdown_documentationB\030\n\026_show_o"
-  "wned_deprecated\"L\n\031ListRegistryItemsResp"
-  "onse\022/\n\005items\030\001 \003(\0132\031.viam.app.v1.Regist"
-  "ryItemR\005items\"4\n\031DeleteRegistryItemReque"
-  "st\022\027\n\007item_id\030\001 \001(\tR\006itemId\"\034\n\032DeleteReg"
-  "istryItemResponse\"O\n\031RenameRegistryItemR"
-  "equest\022\027\n\007item_id\030\001 \001(\tR\006itemId\022\031\n\010new_n"
-  "ame\030\002 \001(\tR\007newName\"K\n\032RenameRegistryItem"
-  "Response\022-\n\004item\030\001 \001(\0132\031.viam.app.v1.Reg"
-  "istryItemR\004item\"h\n\033TransferRegistryItemR"
-  "equest\022\027\n\007item_id\030\001 \001(\tR\006itemId\0220\n\024new_p"
-  "ublic_namespace\030\002 \001(\tR\022newPublicNamespac"
-  "e\"\036\n\034TransferRegistryItemResponse\"Q\n\034Dep"
-  "recateRegistryItemRequest\022\027\n\007item_id\030\001 \001"
-  "(\tR\006itemId\022\030\n\007message\030\002 \001(\tR\007message\"\037\n\035"
-  "DeprecateRegistryItemResponse\"9\n\036Undepre"
-  "cateRegistryItemRequest\022\027\n\007item_id\030\001 \001(\t"
-  "R\006itemId\"!\n\037UndeprecateRegistryItemRespo"
-  "nse\"R\n\023CreateModuleRequest\022\'\n\017organizati"
-  "on_id\030\001 \001(\tR\016organizationId\022\022\n\004name\030\002 \001("
-  "\tR\004name\"E\n\024CreateModuleResponse\022\033\n\tmodul"
-  "e_id\030\001 \001(\tR\010moduleId\022\020\n\003url\030\002 \001(\tR\003url\"\222"
-  "\003\n\023UpdateModuleRequest\022\033\n\tmodule_id\030\001 \001("
-  "\tR\010moduleId\0227\n\nvisibility\030\002 \001(\0162\027.viam.a"
-  "pp.v1.VisibilityR\nvisibility\022\020\n\003url\030\003 \001("
-  "\tR\003url\022 \n\013description\030\004 \001(\tR\013description"
-  "\022*\n\006models\030\005 \003(\0132\022.viam.app.v1.ModelR\006mo"
-  "dels\022\036\n\nentrypoint\030\006 \001(\tR\nentrypoint\022 \n\t"
-  "first_run\030\007 \001(\tH\000R\010firstRun\210\001\001\022$\n\004apps\030\010"
-  " \003(\0132\020.viam.app.v1.AppR\004apps\0226\n\024markdown"
-  "_description\030\t \001(\tH\001R\023markdownDescriptio"
-  "n\210\001\001B\014\n\n_first_runB\027\n\025_markdown_descript"
-  "ion\"!\n\rAllowedOrgIDs\022\020\n\003ids\030\001 \003(\tR\003ids\"\305"
-  "\002\n\003App\022\022\n\004name\030\001 \001(\tR\004name\022\022\n\004type\030\002 \001(\t"
-  "R\004type\022\036\n\nentrypoint\030\003 \001(\tR\nentrypoint\022!"
-  "\n\014fragment_ids\030\004 \003(\tR\013fragmentIds\022 \n\tlog"
-  "o_path\030\005 \001(\tH\000R\010logoPath\210\001\001\022F\n\016customiza"
-  "tions\030\006 \001(\0132\036.viam.app.v1.AppCustomizati"
-  "onsR\016customizations\022G\n\017allowed_org_ids\030\007"
-  " \001(\0132\032.viam.app.v1.AllowedOrgIDsH\001R\rallo"
-  "wedOrgIds\210\001\001B\014\n\n_logo_pathB\022\n\020_allowed_o"
-  "rg_ids\"(\n\024UpdateModuleResponse\022\020\n\003url\030\001 "
-  "\001(\tR\003url\"\200\003\n\024UpdateModuleMetadata\022*\n\006mod"
-  "els\030\001 \003(\0132\022.viam.app.v1.ModelR\006models\022\036\n"
-  "\nentrypoint\030\002 \001(\tR\nentrypoint\022$\n\004apps\030\003 "
-  "\003(\0132\020.viam.app.v1.AppR\004apps\022C\n\013source_ty"
-  "pe\030\004 \001(\0162\035.viam.app.v1.ModuleSourceTypeH"
-  "\000R\nsourceType\210\001\001\022<\n\010language\030\005 \001(\0162\033.via"
-  "m.app.v1.ModuleLanguageH\001R\010language\210\001\001\022:"
-  "\n\027min_viam_server_version\030\006 \001(\tH\002R\024minVi"
-  "amServerVersion\210\001\001B\016\n\014_source_typeB\013\n\t_l"
-  "anguageB\032\n\030_min_viam_server_version\"\354\001\n\025"
-  "UpdateMLModelMetadata\022@\n\nmodel_type\030\001 \001("
-  "\0162!.viam.app.mltraining.v1.ModelTypeR\tmo"
-  "delType\022O\n\017model_framework\030\002 \001(\0162&.viam."
-  "app.mltraining.v1.ModelFrameworkR\016modelF"
-  "ramework\022@\n\034deployment_modular_resources"
-  "\030\003 \003(\tR\032deploymentModularResources\"\205\002\n\030U"
-  "pdateMLTrainingMetadata\022@\n\nmodel_type\030\001 "
-  "\001(\0162!.viam.app.mltraining.v1.ModelTypeR\t"
-  "modelType\022O\n\017model_framework\030\002 \001(\0162&.via"
-  "m.app.mltraining.v1.ModelFrameworkR\016mode"
-  "lFramework\022\024\n\005draft\030\003 \001(\010R\005draft\022@\n\034depl"
-  "oyment_modular_resources\030\004 \003(\tR\032deployme"
-  "ntModularResources\"\200\002\n\005Model\022\020\n\003api\030\001 \001("
-  "\tR\003api\022\024\n\005model\030\002 \001(\tR\005model\022:\n\026markdown"
-  "_documentation\030\003 \001(\tH\000R\025markdownDocument"
-  "ation\210\001\001\022%\n\013description\030\004 \001(\tH\001R\013descrip"
-  "tion\210\001\001\022-\n\022supported_hardware\030\005 \003(\tR\021sup"
-  "portedHardware\022\022\n\004apis\030\006 \003(\tR\004apisB\031\n\027_m"
-  "arkdown_documentationB\016\n\014_description\"\210\001"
-  "\n\016ModuleFileInfo\022\033\n\tmodule_id\030\001 \001(\tR\010mod"
-  "uleId\022\030\n\007version\030\002 \001(\tR\007version\022\032\n\010platf"
-  "orm\030\003 \001(\tR\010platform\022#\n\rplatform_tags\030\005 \003"
-  "(\tR\014platformTags\"\207\001\n\027UploadModuleFileReq"
-  "uest\022G\n\020module_file_info\030\001 \001(\0132\033.viam.ap"
-  "p.v1.ModuleFileInfoH\000R\016moduleFileInfo\022\024\n"
-  "\004file\030\002 \001(\014H\000R\004fileB\r\n\013module_file\",\n\030Up"
-  "loadModuleFileResponse\022\020\n\003url\030\001 \001(\tR\003url"
-  "\"\235\001\n\020GetModuleRequest\022\033\n\tmodule_id\030\001 \001(\t"
-  "R\010moduleId\022I\n\036include_markdown_documenta"
-  "tion\030\002 \001(\010H\000R\034includeMarkdownDocumentati"
-  "on\210\001\001B!\n\037_include_markdown_documentation"
-  "\"@\n\021GetModuleResponse\022+\n\006module\030\001 \001(\0132\023."
-  "viam.app.v1.ModuleR\006module\"\363\005\n\006Module\022\033\n"
-  "\tmodule_id\030\001 \001(\tR\010moduleId\022\022\n\004name\030\002 \001(\t"
-  "R\004name\0227\n\nvisibility\030\003 \001(\0162\027.viam.app.v1"
-  ".VisibilityR\nvisibility\0227\n\010versions\030\004 \003("
-  "\0132\033.viam.app.v1.VersionHistoryR\010versions"
-  "\022\020\n\003url\030\005 \001(\tR\003url\022 \n\013description\030\006 \001(\tR"
-  "\013description\022*\n\006models\030\007 \003(\0132\022.viam.app."
-  "v1.ModelR\006models\022*\n\021total_robot_usage\030\010 "
-  "\001(\003R\017totalRobotUsage\0228\n\030total_organizati"
-  "on_usage\030\t \001(\003R\026totalOrganizationUsage\022\'"
-  "\n\017organization_id\030\n \001(\tR\016organizationId\022"
-  "\036\n\nentrypoint\030\013 \001(\tR\nentrypoint\022)\n\020publi"
-  "c_namespace\030\014 \001(\tR\017publicNamespace\022 \n\tfi"
-  "rst_run\030\r \001(\tH\000R\010firstRun\210\001\001\0226\n\024markdown"
-  "_description\030\016 \001(\tH\001R\023markdownDescriptio"
-  "n\210\001\001\022$\n\004apps\030\017 \003(\0132\020.viam.app.v1.AppR\004ap"
-  "ps\022O\n\021deprecated_status\030\020 \001(\0132\035.viam.app"
-  ".v1.DeprecatedStatusH\002R\020deprecatedStatus"
-  "\210\001\001B\014\n\n_first_runB\027\n\025_markdown_descripti"
-  "onB\024\n\022_deprecated_status\"\260\003\n\016VersionHist"
-  "ory\022\030\n\007version\030\001 \001(\tR\007version\022*\n\005files\030\002"
-  " \003(\0132\024.viam.app.v1.UploadsR\005files\022*\n\006mod"
-  "els\030\003 \003(\0132\022.viam.app.v1.ModelR\006models\022\036\n"
-  "\nentrypoint\030\004 \001(\tR\nentrypoint\022 \n\tfirst_r"
-  "un\030\005 \001(\tH\000R\010firstRun\210\001\001\0226\n\024markdown_desc"
-  "ription\030\006 \001(\tH\001R\023markdownDescription\210\001\001\022"
-  "$\n\004apps\030\007 \003(\0132\020.viam.app.v1.AppR\004apps\022O\n"
-  "\021deprecated_status\030\010 \001(\0132\035.viam.app.v1.D"
-  "eprecatedStatusH\002R\020deprecatedStatus\210\001\001B\014"
-  "\n\n_first_runB\027\n\025_markdown_descriptionB\024\n"
-  "\022_deprecated_status\"b\n\007Uploads\022\032\n\010platfo"
-  "rm\030\001 \001(\tR\010platform\022;\n\013uploaded_at\030\002 \001(\0132"
-  "\032.google.protobuf.TimestampR\nuploadedAt\""
-  "\304\001\n\022ListModulesRequest\022,\n\017organization_i"
-  "d\030\001 \001(\tH\000R\016organizationId\210\001\001\022I\n\036include_"
-  "markdown_documentation\030\002 \001(\010H\001R\034includeM"
-  "arkdownDocumentation\210\001\001B\022\n\020_organization"
-  "_idB!\n\037_include_markdown_documentation\"D"
-  "\n\023ListModulesResponse\022-\n\007modules\030\001 \003(\0132\023"
-  ".viam.app.v1.ModuleR\007modules\"r\n#Deprecat"
-  "eRegistryItemVersionRequest\022\027\n\007item_id\030\001"
-  " \001(\tR\006itemId\022\030\n\007version\030\002 \001(\tR\007version\022\030"
-  "\n\007message\030\003 \001(\tR\007message\"&\n$DeprecateReg"
-  "istryItemVersionResponse\"Z\n%UndeprecateR"
-  "egistryItemVersionRequest\022\027\n\007item_id\030\001 \001"
-  "(\tR\006itemId\022\030\n\007version\030\002 \001(\tR\007version\"(\n&"
-  "UndeprecateRegistryItemVersionResponse\"/"
-  "\n\027GetUserIDByEmailRequest\022\024\n\005email\030\001 \001(\t"
-  "R\005email\"3\n\030GetUserIDByEmailResponse\022\027\n\007u"
-  "ser_id\030\001 \001(\tR\006userId\"9\n\036ListOrganization"
-  "sByUserRequest\022\027\n\007user_id\030\001 \001(\tR\006userId\""
-  "\346\001\n\nOrgDetails\022\025\n\006org_id\030\001 \001(\tR\005orgId\022\031\n"
-  "\010org_name\030\002 \001(\tR\007orgName\022\034\n\007org_cid\030\003 \001("
-  "\tH\000R\006orgCid\210\001\001\022.\n\020public_namespace\030\004 \001(\t"
-  "H\001R\017publicNamespace\210\001\001\022&\n\014billing_tier\030\005"
-  " \001(\tH\002R\013billingTier\210\001\001B\n\n\010_org_cidB\023\n\021_p"
-  "ublic_namespaceB\017\n\r_billing_tier\"N\n\037List"
-  "OrganizationsByUserResponse\022+\n\004orgs\030\001 \003("
-  "\0132\027.viam.app.v1.OrgDetailsR\004orgs\"\324\001\n\032Sea"
-  "rchOrganizationsRequest\022\032\n\006org_id\030\001 \001(\tH"
-  "\000R\005orgId\210\001\001\022\036\n\010org_name\030\002 \001(\tH\001R\007orgName"
-  "\210\001\001\022\025\n\003cid\030\003 \001(\tH\002R\003cid\210\001\001\022.\n\020public_nam"
-  "espace\030\004 \001(\tH\003R\017publicNamespace\210\001\001B\t\n\007_o"
-  "rg_idB\013\n\t_org_nameB\006\n\004_cidB\023\n\021_public_na"
-  "mespace\"\\\n\033SearchOrganizationsResponse\022="
-  "\n\rorganizations\030\001 \003(\0132\027.viam.app.v1.OrgD"
-  "etailsR\rorganizations\"j\n\020CreateKeyReques"
-  "t\022B\n\016authorizations\030\001 \003(\0132\032.viam.app.v1."
-  "AuthorizationR\016authorizations\022\022\n\004name\030\002 "
-  "\001(\tR\004name\"5\n\021CreateKeyResponse\022\020\n\003key\030\001 "
-  "\001(\tR\003key\022\016\n\002id\030\002 \001(\tR\002id\"\"\n\020DeleteKeyReq"
-  "uest\022\016\n\002id\030\001 \001(\tR\002id\"\023\n\021DeleteKeyRespons"
-  "e\"6\n\020RenameKeyRequest\022\016\n\002id\030\001 \001(\tR\002id\022\022\n"
-  "\004name\030\002 \001(\tR\004name\"7\n\021RenameKeyResponse\022\016"
-  "\n\002id\030\001 \001(\tR\002id\022\022\n\004name\030\002 \001(\tR\004name\"\315\001\n\024A"
-  "uthorizationDetails\022-\n\022authorization_typ"
-  "e\030\001 \001(\tR\021authorizationType\022)\n\020authorizat"
-  "ion_id\030\002 \001(\tR\017authorizationId\022#\n\rresourc"
-  "e_type\030\003 \001(\tR\014resourceType\022\037\n\013resource_i"
-  "d\030\004 \001(\tR\nresourceId\022\025\n\006org_id\030\005 \001(\tR\005org"
-  "Id\"\223\001\n\030APIKeyWithAuthorizations\022,\n\007api_k"
-  "ey\030\001 \001(\0132\023.viam.app.v1.APIKeyR\006apiKey\022I\n"
-  "\016authorizations\030\002 \003(\0132!.viam.app.v1.Auth"
-  "orizationDetailsR\016authorizations\"(\n\017List"
-  "KeysRequest\022\025\n\006org_id\030\001 \001(\tR\005orgId\"T\n\020Li"
-  "stKeysResponse\022@\n\010api_keys\030\001 \003(\0132%.viam."
-  "app.v1.APIKeyWithAuthorizationsR\007apiKeys"
-  "\"\"\n\020RotateKeyRequest\022\016\n\002id\030\001 \001(\tR\002id\"5\n\021"
-  "RotateKeyResponse\022\016\n\002id\030\001 \001(\tR\002id\022\020\n\003key"
-  "\030\002 \001(\tR\003key\"\?\n-CreateKeyFromExistingKeyA"
-  "uthorizationsRequest\022\016\n\002id\030\001 \001(\tR\002id\"R\n."
-  "CreateKeyFromExistingKeyAuthorizationsRe"
-  "sponse\022\016\n\002id\030\001 \001(\tR\002id\022\020\n\003key\030\002 \001(\tR\003key"
-  "\"U\n\024GetAppContentRequest\022)\n\020public_names"
-  "pace\030\001 \001(\tR\017publicNamespace\022\022\n\004name\030\002 \001("
-  "\tR\004name\"\235\001\n\025GetAppContentResponse\022\033\n\tblo"
-  "b_path\030\001 \001(\tR\010blobPath\022\036\n\nentrypoint\030\002 \001"
-  "(\tR\nentrypoint\022/\n\010app_type\030\003 \001(\0162\024.viam."
-  "app.v1.AppTypeR\007appType\022\026\n\006public\030\004 \001(\010R"
-  "\006public\"G\n\032OrganizationSetLogoRequest\022\025\n"
-  "\006org_id\030\001 \001(\tR\005orgId\022\022\n\004logo\030\002 \001(\014R\004logo"
-  "\"\035\n\033OrganizationSetLogoResponse\"3\n\032Organ"
-  "izationGetLogoRequest\022\025\n\006org_id\030\001 \001(\tR\005o"
-  "rgId\"/\n\033OrganizationGetLogoResponse\022\020\n\003u"
-  "rl\030\001 \001(\tR\003url\"1\n\030EnableAuthServiceReques"
-  "t\022\025\n\006org_id\030\001 \001(\tR\005orgId\"\033\n\031EnableAuthSe"
-  "rviceResponse\"2\n\031DisableAuthServiceReque"
-  "st\022\025\n\006org_id\030\001 \001(\tR\005orgId\"\034\n\032DisableAuth"
-  "ServiceResponse\"\214\001\n\025CreateOAuthAppReques"
-  "t\022\025\n\006org_id\030\001 \001(\tR\005orgId\022\037\n\013client_name\030"
-  "\002 \001(\tR\nclientName\022;\n\014oauth_config\030\003 \001(\0132"
-  "\030.viam.app.v1.OAuthConfigR\013oauthConfig\"Z"
-  "\n\026CreateOAuthAppResponse\022\033\n\tclient_id\030\001 "
-  "\001(\tR\010clientId\022#\n\rclient_secret\030\002 \001(\tR\014cl"
-  "ientSecret\"I\n\023ReadOAuthAppRequest\022\025\n\006org"
-  "_id\030\001 \001(\tR\005orgId\022\033\n\tclient_id\030\002 \001(\tR\010cli"
-  "entId\"\231\001\n\024ReadOAuthAppResponse\022\037\n\013client"
-  "_name\030\001 \001(\tR\nclientName\022#\n\rclient_secret"
-  "\030\002 \001(\tR\014clientSecret\022;\n\014oauth_config\030\003 \001"
-  "(\0132\030.viam.app.v1.OAuthConfigR\013oauthConfi"
-  "g\"\251\001\n\025UpdateOAuthAppRequest\022\025\n\006org_id\030\001 "
-  "\001(\tR\005orgId\022\033\n\tclient_id\030\002 \001(\tR\010clientId\022"
-  "\037\n\013client_name\030\003 \001(\tR\nclientName\022;\n\014oaut"
-  "h_config\030\004 \001(\0132\030.viam.app.v1.OAuthConfig"
-  "R\013oauthConfig\"\030\n\026UpdateOAuthAppResponse\""
-  "K\n\025DeleteOAuthAppRequest\022\025\n\006org_id\030\001 \001(\t"
-  "R\005orgId\022\033\n\tclient_id\030\002 \001(\tR\010clientId\"\030\n\026"
-  "DeleteOAuthAppResponse\"-\n\024ListOAuthAppsR"
-  "equest\022\025\n\006org_id\030\001 \001(\tR\005orgId\"6\n\025ListOAu"
-  "thAppsResponse\022\035\n\nclient_ids\030\001 \003(\tR\tclie"
-  "ntIds\"\307\001\n\031CreateOAuthAppUserRequest\022\025\n\006o"
-  "rg_id\030\001 \001(\tR\005orgId\022%\n\016application_id\030\002 \001"
-  "(\tR\rapplicationId\022\024\n\005email\030\003 \001(\tR\005email\022"
-  "\035\n\nfirst_name\030\004 \001(\tR\tfirstName\022\033\n\tlast_n"
-  "ame\030\005 \001(\tR\010lastName\022\032\n\010password\030\006 \001(\tR\010p"
-  "assword\"\242\001\n\032CreateOAuthAppUserResponse\022\035"
-  "\n\nauth_token\030\001 \001(\tR\tauthToken\022\'\n\017registr"
-  "ation_id\030\002 \001(\tR\016registrationId\022\027\n\007user_i"
-  "d\030\003 \001(\tR\006userId\022#\n\rrefresh_token\030\004 \001(\tR\014"
-  "refreshToken\"\246\003\n\013OAuthConfig\022V\n\025client_a"
-  "uthentication\030\001 \001(\0162!.viam.app.v1.Client"
-  "AuthenticationR\024clientAuthentication\022%\n\004"
-  "pkce\030\002 \001(\0162\021.viam.app.v1.PKCER\004pkce\022A\n\016u"
-  "rl_validation\030\003 \001(\0162\032.viam.app.v1.URLVal"
-  "idationR\rurlValidation\022\037\n\013origin_uris\030\004 "
-  "\003(\tR\noriginUris\022#\n\rredirect_uris\030\005 \003(\tR\014"
-  "redirectUris\022\035\n\nlogout_uri\030\006 \001(\tR\tlogout"
-  "Uri\022@\n\016enabled_grants\030\007 \003(\0162\031.viam.app.v"
-  "1.EnabledGrantR\renabledGrants\022.\n\023invite_"
-  "redirect_uri\030\010 \001(\tR\021inviteRedirectUri\"V\n"
-  "\025GetAppBrandingRequest\022)\n\020public_namespa"
-  "ce\030\001 \001(\tR\017publicNamespace\022\022\n\004name\030\002 \001(\tR"
-  "\004name\"\212\001\n\rTextOverrides\022>\n\006fields\030\001 \003(\0132"
-  "&.viam.app.v1.TextOverrides.FieldsEntryR"
-  "\006fields\0329\n\013FieldsEntry\022\020\n\003key\030\001 \001(\tR\003key"
-  "\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\344\002\n\026GetAppBra"
-  "ndingResponse\022 \n\tlogo_path\030\001 \001(\tH\000R\010logo"
-  "Path\210\001\001\022l\n\023text_customizations\030\002 \003(\0132;.v"
-  "iam.app.v1.GetAppBrandingResponse.TextCu"
-  "stomizationsEntryR\022textCustomizations\022!\n"
-  "\014fragment_ids\030\003 \003(\tR\013fragmentIds\022&\n\017allo"
-  "wed_org_ids\030\004 \003(\tR\rallowedOrgIds\032a\n\027Text"
-  "CustomizationsEntry\022\020\n\003key\030\001 \001(\tR\003key\0220\n"
-  "\005value\030\002 \001(\0132\032.viam.app.v1.TextOverrides"
-  "R\005value:\0028\001B\014\n\n_logo_path\"d\n\021AppCustomiz"
-  "ations\022O\n\016machine_picker\030\001 \001(\0132(.viam.ap"
-  "p.v1.MachinePickerCustomizationsR\rmachin"
-  "ePicker\"|\n\033MachinePickerCustomizations\022\035"
-  "\n\007heading\030\001 \001(\tH\000R\007heading\210\001\001\022#\n\nsubhead"
-  "ing\030\002 \001(\tH\001R\nsubheading\210\001\001B\n\n\010_headingB\r"
-  "\n\013_subheading\"y\n\034UploadDevicePushTokenRe"
-  "quest\022\025\n\006app_id\030\001 \001(\tR\005appId\022!\n\014device_t"
-  "oken\030\002 \001(\tR\013deviceToken\022\037\n\013device_uuid\030\003"
-  " \001(\tR\ndeviceUuid\"\037\n\035UploadDevicePushToke"
-  "nResponse\"V\n\034DeleteDevicePushTokenReques"
-  "t\022\025\n\006app_id\030\001 \001(\tR\005appId\022\037\n\013device_uuid\030"
-  "\002 \001(\tR\ndeviceUuid\"\037\n\035DeleteDevicePushTok"
-  "enResponse\"3\n\032GetDevicePushTokensRequest"
-  "\022\025\n\006app_id\030\001 \001(\tR\005appId\"B\n\033GetDevicePush"
-  "TokensResponse\022#\n\rdevice_tokens\030\001 \003(\tR\014d"
-  "eviceTokens\"i\n\030SetFirebaseConfigRequest\022"
-  "\025\n\006org_id\030\001 \001(\tR\005orgId\022\025\n\006app_id\030\002 \001(\tR\005"
-  "appId\022\037\n\013config_json\030\003 \001(\tR\nconfigJson\"\033"
-  "\n\031SetFirebaseConfigResponse\"1\n\030GetFireba"
-  "seConfigRequest\022\025\n\006org_id\030\001 \001(\tR\005orgId\"2"
-  "\n\031GetFirebaseConfigResponse\022\025\n\006app_id\030\001 "
-  "\001(\tR\005appId\"K\n\033DeleteFirebaseConfigReques"
-  "t\022\025\n\006org_id\030\001 \001(\tR\005orgId\022\025\n\006app_id\030\002 \001(\t"
-  "R\005appId\"\036\n\034DeleteFirebaseConfigResponse*"
-  "\177\n\013OnlineState\022\034\n\030ONLINE_STATE_UNSPECIFI"
-  "ED\020\000\022\027\n\023ONLINE_STATE_ONLINE\020\001\022\030\n\024ONLINE_"
-  "STATE_OFFLINE\020\002\022\037\n\033ONLINE_STATE_AWAITING"
-  "_SETUP\020\003*\321\001\n\022AuthenticationType\022#\n\037AUTHE"
-  "NTICATION_TYPE_UNSPECIFIED\020\000\022!\n\035AUTHENTI"
-  "CATION_TYPE_WEB_OAUTH\020\001\022\037\n\033AUTHENTICATIO"
-  "N_TYPE_API_KEY\020\002\022)\n%AUTHENTICATION_TYPE_"
-  "ROBOT_PART_SECRET\020\003\022\'\n#AUTHENTICATION_TY"
-  "PE_LOCATION_SECRET\020\004*\220\001\n\013LoginMethod\022\034\n\030"
-  "LOGIN_METHOD_UNSPECIFIED\020\000\022\031\n\025LOGIN_METH"
-  "OD_PASSWORD\020\001\022\027\n\023LOGIN_METHOD_GOOGLE\020\002\022\027"
-  "\n\023LOGIN_METHOD_GITHUB\020\003\022\026\n\022LOGIN_METHOD_"
-  "APPLE\020\004*X\n\010LogOrder\022\031\n\025LOG_ORDER_UNSPECI"
-  "FIED\020\000\022\027\n\023LOG_ORDER_ASCENDING\020\001\022\030\n\024LOG_O"
-  "RDER_DESCENDING\020\002*\243\001\n\022FragmentVisibility"
-  "\022#\n\037FRAGMENT_VISIBILITY_UNSPECIFIED\020\000\022\037\n"
-  "\033FRAGMENT_VISIBILITY_PRIVATE\020\001\022\036\n\032FRAGME"
-  "NT_VISIBILITY_PUBLIC\020\002\022\'\n#FRAGMENT_VISIB"
-  "ILITY_PUBLIC_UNLISTED\020\003*\335\001\n\021FragmentErro"
-  "rType\022#\n\037FRAGMENT_ERROR_TYPE_UNSPECIFIED"
-  "\020\000\022!\n\035FRAGMENT_ERROR_TYPE_NO_ACCESS\020\001\022.\n"
-  "*FRAGMENT_ERROR_TYPE_NESTING_LIMIT_EXCEE"
-  "DED\020\002\022(\n$FRAGMENT_ERROR_TYPE_CHILD_ID_IN"
-  "VALID\020\003\022&\n\"FRAGMENT_ERROR_TYPE_CYCLE_DET"
-  "ECTED\020\004*{\n\020ModuleSourceType\022\"\n\036MODULE_SO"
-  "URCE_TYPE_UNSPECIFIED\020\000\022\037\n\033MODULE_SOURCE"
-  "_TYPE_EXTERNAL\020\001\022\"\n\036MODULE_SOURCE_TYPE_V"
-  "IAM_HOSTED\020\002*\202\001\n\016ModuleLanguage\022\037\n\033MODUL"
-  "E_LANGUAGE_UNSPECIFIED\020\000\022\032\n\026MODULE_LANGU"
-  "AGE_GOLANG\020\001\022\032\n\026MODULE_LANGUAGE_PYTHON\020\002"
-  "\022\027\n\023MODULE_LANGUAGE_CPP\020\003*\207\001\n\022RegistryIt"
-  "emStatus\022$\n REGISTRY_ITEM_STATUS_UNSPECI"
-  "FIED\020\000\022\"\n\036REGISTRY_ITEM_STATUS_PUBLISHED"
-  "\020\001\022\'\n#REGISTRY_ITEM_STATUS_IN_DEVELOPMEN"
-  "T\020\002*w\n\nVisibility\022\032\n\026VISIBILITY_UNSPECIF"
-  "IED\020\000\022\026\n\022VISIBILITY_PRIVATE\020\001\022\025\n\021VISIBIL"
-  "ITY_PUBLIC\020\002\022\036\n\032VISIBILITY_PUBLIC_UNLIST"
-  "ED\020\003*\\\n\007AppType\022\030\n\024APP_TYPE_UNSPECIFIED\020"
-  "\000\022\033\n\027APP_TYPE_SINGLE_MACHINE\020\001\022\032\n\026APP_TY"
-  "PE_MULTI_MACHINE\020\002*\301\001\n\024ClientAuthenticat"
-  "ion\022%\n!CLIENT_AUTHENTICATION_UNSPECIFIED"
-  "\020\000\022\"\n\036CLIENT_AUTHENTICATION_REQUIRED\020\001\022&"
-  "\n\"CLIENT_AUTHENTICATION_NOT_REQUIRED\020\002\0226"
-  "\n2CLIENT_AUTHENTICATION_NOT_REQUIRED_WHE"
-  "N_USING_PKCE\020\003*~\n\004PKCE\022\024\n\020PKCE_UNSPECIFI"
-  "ED\020\000\022\021\n\rPKCE_REQUIRED\020\001\022\025\n\021PKCE_NOT_REQU"
-  "IRED\020\002\0226\n2PKCE_NOT_REQUIRED_WHEN_USING_C"
-  "LIENT_AUTHENTICATION\020\003*s\n\rURLValidation\022"
-  "\036\n\032URL_VALIDATION_UNSPECIFIED\020\000\022\036\n\032URL_V"
-  "ALIDATION_EXACT_MATCH\020\001\022\"\n\036URL_VALIDATIO"
-  "N_ALLOW_WILDCARDS\020\002*\313\001\n\014EnabledGrant\022\035\n\031"
-  "ENABLED_GRANT_UNSPECIFIED\020\000\022$\n ENABLED_G"
-  "RANT_AUTHORIZATION_CODE\020\001\022\032\n\026ENABLED_GRA"
-  "NT_IMPLICIT\020\002\022\032\n\026ENABLED_GRANT_PASSWORD\020"
-  "\003\022\037\n\033ENABLED_GRANT_REFRESH_TOKEN\020\004\022\035\n\031EN"
-  "ABLED_GRANT_DEVICE_CODE\020\0052\214i\n\nAppService"
-  "\022_\n\020GetUserIDByEmail\022$.viam.app.v1.GetUs"
-  "erIDByEmailRequest\032%.viam.app.v1.GetUser"
-  "IDByEmailResponse\022e\n\022CreateOrganization\022"
-  "&.viam.app.v1.CreateOrganizationRequest\032"
-  "\'.viam.app.v1.CreateOrganizationResponse"
-  "\022b\n\021ListOrganizations\022%.viam.app.v1.List"
-  "OrganizationsRequest\032&.viam.app.v1.ListO"
-  "rganizationsResponse\022\233\001\n$GetOrganization"
-  "sWithAccessToLocation\0228.viam.app.v1.GetO"
-  "rganizationsWithAccessToLocationRequest\032"
-  "9.viam.app.v1.GetOrganizationsWithAccess"
-  "ToLocationResponse\022t\n\027ListOrganizationsB"
-  "yUser\022+.viam.app.v1.ListOrganizationsByU"
-  "serRequest\032,.viam.app.v1.ListOrganizatio"
-  "nsByUserResponse\022h\n\023SearchOrganizations\022"
-  "\'.viam.app.v1.SearchOrganizationsRequest"
-  "\032(.viam.app.v1.SearchOrganizationsRespon"
-  "se\022\\\n\017GetOrganization\022#.viam.app.v1.GetO"
-  "rganizationRequest\032$.viam.app.v1.GetOrga"
-  "nizationResponse\022\233\001\n$GetOrganizationName"
-  "spaceAvailability\0228.viam.app.v1.GetOrgan"
-  "izationNamespaceAvailabilityRequest\0329.vi"
-  "am.app.v1.GetOrganizationNamespaceAvaila"
-  "bilityResponse\022e\n\022UpdateOrganization\022&.v"
-  "iam.app.v1.UpdateOrganizationRequest\032\'.v"
-  "iam.app.v1.UpdateOrganizationResponse\022\200\001"
-  "\n\033UpdateOrganizationNamespace\022/.viam.app"
-  ".v1.UpdateOrganizationNamespaceRequest\0320"
-  ".viam.app.v1.UpdateOrganizationNamespace"
-  "Response\022e\n\022DeleteOrganization\022&.viam.ap"
-  "p.v1.DeleteOrganizationRequest\032\'.viam.ap"
-  "p.v1.DeleteOrganizationResponse\022t\n\027GetOr"
-  "ganizationMetadata\022+.viam.app.v1.GetOrga"
-  "nizationMetadataRequest\032,.viam.app.v1.Ge"
-  "tOrganizationMetadataResponse\022}\n\032UpdateO"
-  "rganizationMetadata\022..viam.app.v1.Update"
-  "OrganizationMetadataRequest\032/.viam.app.v"
-  "1.UpdateOrganizationMetadataResponse\022t\n\027"
-  "ListOrganizationMembers\022+.viam.app.v1.Li"
-  "stOrganizationMembersRequest\032,.viam.app."
-  "v1.ListOrganizationMembersResponse\022w\n\030Cr"
-  "eateOrganizationInvite\022,.viam.app.v1.Cre"
-  "ateOrganizationInviteRequest\032-.viam.app."
-  "v1.CreateOrganizationInviteResponse\022\241\001\n&"
-  "UpdateOrganizationInviteAuthorizations\022:"
-  ".viam.app.v1.UpdateOrganizationInviteAut"
-  "horizationsRequest\032;.viam.app.v1.UpdateO"
-  "rganizationInviteAuthorizationsResponse\022"
-  "w\n\030DeleteOrganizationMember\022,.viam.app.v"
-  "1.DeleteOrganizationMemberRequest\032-.viam"
-  ".app.v1.DeleteOrganizationMemberResponse"
-  "\022w\n\030DeleteOrganizationInvite\022,.viam.app."
-  "v1.DeleteOrganizationInviteRequest\032-.via"
-  "m.app.v1.DeleteOrganizationInviteRespons"
-  "e\022w\n\030ResendOrganizationInvite\022,.viam.app"
-  ".v1.ResendOrganizationInviteRequest\032-.vi"
-  "am.app.v1.ResendOrganizationInviteRespon"
-  "se\022k\n\024EnableBillingService\022(.viam.app.v1"
-  ".EnableBillingServiceRequest\032).viam.app."
-  "v1.EnableBillingServiceResponse\022n\n\025Disab"
-  "leBillingService\022).viam.app.v1.DisableBi"
-  "llingServiceRequest\032*.viam.app.v1.Disabl"
-  "eBillingServiceResponse\022k\n\024UpdateBilling"
-  "Service\022(.viam.app.v1.UpdateBillingServi"
-  "ceRequest\032).viam.app.v1.UpdateBillingSer"
-  "viceResponse\022t\n\027GetBillingServiceConfig\022"
-  "+.viam.app.v1.GetBillingServiceConfigReq"
-  "uest\032,.viam.app.v1.GetBillingServiceConf"
-  "igResponse\022\200\001\n\033OrganizationSetSupportEma"
-  "il\022/.viam.app.v1.OrganizationSetSupportE"
-  "mailRequest\0320.viam.app.v1.OrganizationSe"
-  "tSupportEmailResponse\022\200\001\n\033OrganizationGe"
-  "tSupportEmail\022/.viam.app.v1.Organization"
-  "GetSupportEmailRequest\0320.viam.app.v1.Org"
-  "anizationGetSupportEmailResponse\022h\n\023Orga"
-  "nizationSetLogo\022\'.viam.app.v1.Organizati"
-  "onSetLogoRequest\032(.viam.app.v1.Organizat"
-  "ionSetLogoResponse\022h\n\023OrganizationGetLog"
-  "o\022\'.viam.app.v1.OrganizationGetLogoReque"
-  "st\032(.viam.app.v1.OrganizationGetLogoResp"
-  "onse\022b\n\021EnableAuthService\022%.viam.app.v1."
-  "EnableAuthServiceRequest\032&.viam.app.v1.E"
-  "nableAuthServiceResponse\022e\n\022DisableAuthS"
-  "ervice\022&.viam.app.v1.DisableAuthServiceR"
-  "equest\032\'.viam.app.v1.DisableAuthServiceR"
-  "esponse\022Y\n\016CreateOAuthApp\022\".viam.app.v1."
-  "CreateOAuthAppRequest\032#.viam.app.v1.Crea"
-  "teOAuthAppResponse\022S\n\014ReadOAuthApp\022 .via"
-  "m.app.v1.ReadOAuthAppRequest\032!.viam.app."
-  "v1.ReadOAuthAppResponse\022Y\n\016UpdateOAuthAp"
-  "p\022\".viam.app.v1.UpdateOAuthAppRequest\032#."
-  "viam.app.v1.UpdateOAuthAppResponse\022Y\n\016De"
-  "leteOAuthApp\022\".viam.app.v1.DeleteOAuthAp"
-  "pRequest\032#.viam.app.v1.DeleteOAuthAppRes"
-  "ponse\022V\n\rListOAuthApps\022!.viam.app.v1.Lis"
-  "tOAuthAppsRequest\032\".viam.app.v1.ListOAut"
-  "hAppsResponse\022e\n\022CreateOAuthAppUser\022&.vi"
-  "am.app.v1.CreateOAuthAppUserRequest\032\'.vi"
-  "am.app.v1.CreateOAuthAppUserResponse\022Y\n\016"
-  "CreateLocation\022\".viam.app.v1.CreateLocat"
-  "ionRequest\032#.viam.app.v1.CreateLocationR"
-  "esponse\022P\n\013GetLocation\022\037.viam.app.v1.Get"
-  "LocationRequest\032 .viam.app.v1.GetLocatio"
-  "nResponse\022Y\n\016UpdateLocation\022\".viam.app.v"
-  "1.UpdateLocationRequest\032#.viam.app.v1.Up"
-  "dateLocationResponse\022Y\n\016DeleteLocation\022\""
-  ".viam.app.v1.DeleteLocationRequest\032#.via"
-  "m.app.v1.DeleteLocationResponse\022h\n\023GetLo"
-  "cationMetadata\022\'.viam.app.v1.GetLocation"
-  "MetadataRequest\032(.viam.app.v1.GetLocatio"
-  "nMetadataResponse\022q\n\026UpdateLocationMetad"
-  "ata\022*.viam.app.v1.UpdateLocationMetadata"
-  "Request\032+.viam.app.v1.UpdateLocationMeta"
-  "dataResponse\022V\n\rListLocations\022!.viam.app"
-  ".v1.ListLocationsRequest\032\".viam.app.v1.L"
-  "istLocationsResponse\022V\n\rShareLocation\022!."
-  "viam.app.v1.ShareLocationRequest\032\".viam."
-  "app.v1.ShareLocationResponse\022\\\n\017UnshareL"
-  "ocation\022#.viam.app.v1.UnshareLocationReq"
-  "uest\032$.viam.app.v1.UnshareLocationRespon"
-  "se\022S\n\014LocationAuth\022 .viam.app.v1.Locatio"
-  "nAuthRequest\032!.viam.app.v1.LocationAuthR"
-  "esponse\022k\n\024CreateLocationSecret\022(.viam.a"
-  "pp.v1.CreateLocationSecretRequest\032).viam"
-  ".app.v1.CreateLocationSecretResponse\022k\n\024"
-  "DeleteLocationSecret\022(.viam.app.v1.Delet"
-  "eLocationSecretRequest\032).viam.app.v1.Del"
-  "eteLocationSecretResponse\022G\n\010GetRobot\022\034."
-  "viam.app.v1.GetRobotRequest\032\035.viam.app.v"
-  "1.GetRobotResponse\022_\n\020GetRobotMetadata\022$"
-  ".viam.app.v1.GetRobotMetadataRequest\032%.v"
-  "iam.app.v1.GetRobotMetadataResponse\022h\n\023U"
-  "pdateRobotMetadata\022\'.viam.app.v1.UpdateR"
-  "obotMetadataRequest\032(.viam.app.v1.Update"
-  "RobotMetadataResponse\022k\n\024GetRoverRentalR"
-  "obots\022(.viam.app.v1.GetRoverRentalRobots"
-  "Request\032).viam.app.v1.GetRoverRentalRobo"
-  "tsResponse\022V\n\rGetRobotParts\022!.viam.app.v"
-  "1.GetRobotPartsRequest\032\".viam.app.v1.Get"
-  "RobotPartsResponse\022S\n\014GetRobotPart\022 .via"
-  "m.app.v1.GetRobotPartRequest\032!.viam.app."
-  "v1.GetRobotPartResponse\022\206\001\n\035GetRobotPart"
-  "ByNameAndLocation\0221.viam.app.v1.GetRobot"
-  "PartByNameAndLocationRequest\0322.viam.app."
-  "v1.GetRobotPartByNameAndLocationResponse"
-  "\022_\n\020GetRobotPartLogs\022$.viam.app.v1.GetRo"
-  "botPartLogsRequest\032%.viam.app.v1.GetRobo"
-  "tPartLogsResponse\022d\n\021TailRobotPartLogs\022%"
-  ".viam.app.v1.TailRobotPartLogsRequest\032&."
-  "viam.app.v1.TailRobotPartLogsResponse0\001\022"
-  "h\n\023GetRobotPartHistory\022\'.viam.app.v1.Get"
-  "RobotPartHistoryRequest\032(.viam.app.v1.Ge"
-  "tRobotPartHistoryResponse\022\\\n\017UpdateRobot"
-  "Part\022#.viam.app.v1.UpdateRobotPartReques"
-  "t\032$.viam.app.v1.UpdateRobotPartResponse\022"
-  "b\n\021SetConfigProperty\022%.viam.app.v1.SetCo"
-  "nfigPropertyRequest\032&.viam.app.v1.SetCon"
-  "figPropertyResponse\022S\n\014NewRobotPart\022 .vi"
-  "am.app.v1.NewRobotPartRequest\032!.viam.app"
-  ".v1.NewRobotPartResponse\022\\\n\017DeleteRobotP"
-  "art\022#.viam.app.v1.DeleteRobotPartRequest"
-  "\032$.viam.app.v1.DeleteRobotPartResponse\022k"
-  "\n\024GetRobotPartMetadata\022(.viam.app.v1.Get"
-  "RobotPartMetadataRequest\032).viam.app.v1.G"
-  "etRobotPartMetadataResponse\022t\n\027UpdateRob"
-  "otPartMetadata\022+.viam.app.v1.UpdateRobot"
-  "PartMetadataRequest\032,.viam.app.v1.Update"
-  "RobotPartMetadataResponse\022\\\n\017GetRobotAPI"
-  "Keys\022#.viam.app.v1.GetRobotAPIKeysReques"
-  "t\032$.viam.app.v1.GetRobotAPIKeysResponse\022"
-  "Y\n\016MarkPartAsMain\022\".viam.app.v1.MarkPart"
-  "AsMainRequest\032#.viam.app.v1.MarkPartAsMa"
-  "inResponse\022e\n\022MarkPartForRestart\022&.viam."
-  "app.v1.MarkPartForRestartRequest\032\'.viam."
-  "app.v1.MarkPartForRestartResponse\022n\n\025Cre"
-  "ateRobotPartSecret\022).viam.app.v1.CreateR"
-  "obotPartSecretRequest\032*.viam.app.v1.Crea"
-  "teRobotPartSecretResponse\022n\n\025DeleteRobot"
-  "PartSecret\022).viam.app.v1.DeleteRobotPart"
-  "SecretRequest\032*.viam.app.v1.DeleteRobotP"
-  "artSecretResponse\022M\n\nListRobots\022\036.viam.a"
-  "pp.v1.ListRobotsRequest\032\037.viam.app.v1.Li"
-  "stRobotsResponse\022q\n\026ListRobotsForLocatio"
-  "ns\022*.viam.app.v1.ListRobotsForLocationsR"
-  "equest\032+.viam.app.v1.ListRobotsForLocati"
-  "onsResponse\022_\n\020ListRobotsForOrg\022$.viam.a"
-  "pp.v1.ListRobotsForOrgRequest\032%.viam.app"
-  ".v1.ListRobotsForOrgResponse\022G\n\010NewRobot"
-  "\022\034.viam.app.v1.NewRobotRequest\032\035.viam.ap"
-  "p.v1.NewRobotResponse\022P\n\013UpdateRobot\022\037.v"
-  "iam.app.v1.UpdateRobotRequest\032 .viam.app"
-  ".v1.UpdateRobotResponse\022P\n\013DeleteRobot\022\037"
-  ".viam.app.v1.DeleteRobotRequest\032 .viam.a"
-  "pp.v1.DeleteRobotResponse\022e\n\022AddFavorite"
-  "Machine\022&.viam.app.v1.AddFavoriteMachine"
-  "Request\032\'.viam.app.v1.AddFavoriteMachine"
-  "Response\022n\n\025RemoveFavoriteMachine\022).viam"
-  ".app.v1.RemoveFavoriteMachineRequest\032*.v"
-  "iam.app.v1.RemoveFavoriteMachineResponse"
-  "\022k\n\024ListFavoriteMachines\022(.viam.app.v1.L"
-  "istFavoriteMachinesRequest\032).viam.app.v1"
-  ".ListFavoriteMachinesResponse\022V\n\rListFra"
-  "gments\022!.viam.app.v1.ListFragmentsReques"
-  "t\032\".viam.app.v1.ListFragmentsResponse\022P\n"
-  "\013GetFragment\022\037.viam.app.v1.GetFragmentRe"
-  "quest\032 .viam.app.v1.GetFragmentResponse\022"
-  "Y\n\016CreateFragment\022\".viam.app.v1.CreateFr"
-  "agmentRequest\032#.viam.app.v1.CreateFragme"
-  "ntResponse\022Y\n\016UpdateFragment\022\".viam.app."
-  "v1.UpdateFragmentRequest\032#.viam.app.v1.U"
-  "pdateFragmentResponse\022Y\n\016DeleteFragment\022"
-  "\".viam.app.v1.DeleteFragmentRequest\032#.vi"
-  "am.app.v1.DeleteFragmentResponse\022h\n\023List"
-  "NestedFragments\022\'.viam.app.v1.ListNested"
-  "FragmentsRequest\032(.viam.app.v1.ListNeste"
-  "dFragmentsResponse\022k\n\024ListMachineFragmen"
-  "ts\022(.viam.app.v1.ListMachineFragmentsReq"
-  "uest\032).viam.app.v1.ListMachineFragmentsR"
-  "esponse\022k\n\024ListMachineSummaries\022(.viam.a"
-  "pp.v1.ListMachineSummariesRequest\032).viam"
-  ".app.v1.ListMachineSummariesResponse\022e\n\022"
-  "GetFragmentHistory\022&.viam.app.v1.GetFrag"
-  "mentHistoryRequest\032\'.viam.app.v1.GetFrag"
-  "mentHistoryResponse\022_\n\020GetFragmentUsage\022"
-  "$.viam.app.v1.GetFragmentUsageRequest\032%."
-  "viam.app.v1.GetFragmentUsageResponse\022Y\n\016"
-  "SetFragmentTag\022\".viam.app.v1.SetFragment"
-  "TagRequest\032#.viam.app.v1.SetFragmentTagR"
-  "esponse\022b\n\021DeleteFragmentTag\022%.viam.app."
-  "v1.DeleteFragmentTagRequest\032&.viam.app.v"
-  "1.DeleteFragmentTagResponse\022D\n\007AddRole\022\033"
-  ".viam.app.v1.AddRoleRequest\032\034.viam.app.v"
-  "1.AddRoleResponse\022M\n\nRemoveRole\022\036.viam.a"
-  "pp.v1.RemoveRoleRequest\032\037.viam.app.v1.Re"
-  "moveRoleResponse\022M\n\nChangeRole\022\036.viam.ap"
-  "p.v1.ChangeRoleRequest\032\037.viam.app.v1.Cha"
-  "ngeRoleResponse\022e\n\022ListAuthorizations\022&."
-  "viam.app.v1.ListAuthorizationsRequest\032\'."
-  "viam.app.v1.ListAuthorizationsResponse\022_"
-  "\n\020CheckPermissions\022$.viam.app.v1.CheckPe"
-  "rmissionsRequest\032%.viam.app.v1.CheckPerm"
-  "issionsResponse\022\\\n\017GetRegistryItem\022#.via"
-  "m.app.v1.GetRegistryItemRequest\032$.viam.a"
-  "pp.v1.GetRegistryItemResponse\022e\n\022CreateR"
-  "egistryItem\022&.viam.app.v1.CreateRegistry"
-  "ItemRequest\032\'.viam.app.v1.CreateRegistry"
-  "ItemResponse\022e\n\022UpdateRegistryItem\022&.via"
-  "m.app.v1.UpdateRegistryItemRequest\032\'.via"
-  "m.app.v1.UpdateRegistryItemResponse\022b\n\021L"
-  "istRegistryItems\022%.viam.app.v1.ListRegis"
-  "tryItemsRequest\032&.viam.app.v1.ListRegist"
-  "ryItemsResponse\022e\n\022DeleteRegistryItem\022&."
-  "viam.app.v1.DeleteRegistryItemRequest\032\'."
-  "viam.app.v1.DeleteRegistryItemResponse\022e"
-  "\n\022RenameRegistryItem\022&.viam.app.v1.Renam"
-  "eRegistryItemRequest\032\'.viam.app.v1.Renam"
-  "eRegistryItemResponse\022k\n\024TransferRegistr"
-  "yItem\022(.viam.app.v1.TransferRegistryItem"
-  "Request\032).viam.app.v1.TransferRegistryIt"
-  "emResponse\022n\n\025DeprecateRegistryItem\022).vi"
-  "am.app.v1.DeprecateRegistryItemRequest\032*"
-  ".viam.app.v1.DeprecateRegistryItemRespon"
-  "se\022t\n\027UndeprecateRegistryItem\022+.viam.app"
-  ".v1.UndeprecateRegistryItemRequest\032,.via"
-  "m.app.v1.UndeprecateRegistryItemResponse"
-  "\022S\n\014CreateModule\022 .viam.app.v1.CreateMod"
-  "uleRequest\032!.viam.app.v1.CreateModuleRes"
-  "ponse\022S\n\014UpdateModule\022 .viam.app.v1.Upda"
-  "teModuleRequest\032!.viam.app.v1.UpdateModu"
-  "leResponse\022a\n\020UploadModuleFile\022$.viam.ap"
-  "p.v1.UploadModuleFileRequest\032%.viam.app."
-  "v1.UploadModuleFileResponse(\001\022J\n\tGetModu"
-  "le\022\035.viam.app.v1.GetModuleRequest\032\036.viam"
-  ".app.v1.GetModuleResponse\022P\n\013ListModules"
-  "\022\037.viam.app.v1.ListModulesRequest\032 .viam"
-  ".app.v1.ListModulesResponse\022\203\001\n\034Deprecat"
-  "eRegistryItemVersion\0220.viam.app.v1.Depre"
-  "cateRegistryItemVersionRequest\0321.viam.ap"
-  "p.v1.DeprecateRegistryItemVersionRespons"
-  "e\022\211\001\n\036UndeprecateRegistryItemVersion\0222.v"
-  "iam.app.v1.UndeprecateRegistryItemVersio"
-  "nRequest\0323.viam.app.v1.UndeprecateRegist"
-  "ryItemVersionResponse\022J\n\tCreateKey\022\035.via"
-  "m.app.v1.CreateKeyRequest\032\036.viam.app.v1."
-  "CreateKeyResponse\022J\n\tDeleteKey\022\035.viam.ap"
-  "p.v1.DeleteKeyRequest\032\036.viam.app.v1.Dele"
-  "teKeyResponse\022G\n\010ListKeys\022\034.viam.app.v1."
-  "ListKeysRequest\032\035.viam.app.v1.ListKeysRe"
-  "sponse\022J\n\tRenameKey\022\035.viam.app.v1.Rename"
-  "KeyRequest\032\036.viam.app.v1.RenameKeyRespon"
-  "se\022J\n\tRotateKey\022\035.viam.app.v1.RotateKeyR"
-  "equest\032\036.viam.app.v1.RotateKeyResponse\022\241"
-  "\001\n&CreateKeyFromExistingKeyAuthorization"
-  "s\022:.viam.app.v1.CreateKeyFromExistingKey"
-  "AuthorizationsRequest\032;.viam.app.v1.Crea"
+  "\003(\tR\032deploymentModularResources\"b\n\013FileV"
+  "ersion\022\030\n\007version\030\001 \001(\tR\007version\0229\n\ncrea"
+  "ted_on\030\002 \001(\0132\032.google.protobuf.Timestamp"
+  "R\tcreatedOn\"D\n\014FileMetadata\0224\n\010versions\030"
+  "\001 \003(\0132\030.viam.app.v1.FileVersionR\010version"
+  "s\"h\n\021MLTrainingVersion\022\030\n\007version\030\001 \001(\tR"
+  "\007version\0229\n\ncreated_on\030\002 \001(\0132\032.google.pr"
+  "otobuf.TimestampR\tcreatedOn\"\301\002\n\022MLTraini"
+  "ngMetadata\022:\n\010versions\030\005 \003(\0132\036.viam.app."
+  "v1.MLTrainingVersionR\010versions\022@\n\nmodel_"
+  "type\030\002 \001(\0162!.viam.app.mltraining.v1.Mode"
+  "lTypeR\tmodelType\022O\n\017model_framework\030\003 \001("
+  "\0162&.viam.app.mltraining.v1.ModelFramewor"
+  "kR\016modelFramework\022\024\n\005draft\030\004 \001(\010R\005draft\022"
+  "@\n\034deployment_modular_resources\030\006 \003(\tR\032d"
+  "eploymentModularResourcesJ\004\010\001\020\002\"m\n\020Depre"
+  "catedStatus\022\?\n\rdeprecated_at\030\001 \001(\0132\032.goo"
+  "gle.protobuf.TimestampR\014deprecatedAt\022\030\n\007"
+  "message\030\002 \001(\tR\007message\"\302\001\n\023RegistryItemB"
+  "illing\022O\n\016cost_per_month\030\001 \001(\0132\'.viam.ap"
+  "p.v1.RegistryItemCostByResourceH\000R\014costP"
+  "erMonth\022M\n\rcost_per_year\030\002 \001(\0132\'.viam.ap"
+  "p.v1.RegistryItemCostByResourceH\000R\013costP"
+  "erYearB\013\n\tfrequency\"=\n\032RegistryItemCostB"
+  "yResource\022\037\n\013per_machine\030\001 \001(\001R\nperMachi"
+  "ne\"\202\t\n\014RegistryItem\022\027\n\007item_id\030\001 \001(\tR\006it"
+  "emId\022\'\n\017organization_id\030\002 \001(\tR\016organizat"
+  "ionId\022)\n\020public_namespace\030\003 \001(\tR\017publicN"
+  "amespace\022\022\n\004name\030\004 \001(\tR\004name\0225\n\004type\030\005 \001"
+  "(\0162!.viam.app.packages.v1.PackageTypeR\004t"
+  "ype\0227\n\nvisibility\030\006 \001(\0162\027.viam.app.v1.Vi"
+  "sibilityR\nvisibility\022\020\n\003url\030\007 \001(\tR\003url\022 "
+  "\n\013description\030\010 \001(\tR\013description\022*\n\021tota"
+  "l_robot_usage\030\t \001(\003R\017totalRobotUsage\022;\n\032"
+  "total_external_robot_usage\030\r \001(\003R\027totalE"
+  "xternalRobotUsage\0228\n\030total_organization_"
+  "usage\030\n \001(\003R\026totalOrganizationUsage\022I\n!t"
+  "otal_external_organization_usage\030\016 \001(\003R\036"
+  "totalExternalOrganizationUsage\022F\n\017module"
+  "_metadata\030\013 \001(\0132\033.viam.app.v1.ModuleMeta"
+  "dataH\000R\016moduleMetadata\022J\n\021ml_model_metad"
+  "ata\030\014 \001(\0132\034.viam.app.v1.MLModelMetadataH"
+  "\000R\017mlModelMetadata\022S\n\024ml_training_metada"
+  "ta\030\022 \001(\0132\037.viam.app.v1.MLTrainingMetadat"
+  "aH\000R\022mlTrainingMetadata\022@\n\rfile_metadata"
+  "\030\024 \001(\0132\031.viam.app.v1.FileMetadataH\000R\014fil"
+  "eMetadata\0229\n\ncreated_at\030\017 \001(\0132\032.google.p"
+  "rotobuf.TimestampR\tcreatedAt\0229\n\nupdated_"
+  "at\030\020 \001(\0132\032.google.protobuf.TimestampR\tup"
+  "datedAt\022O\n\021deprecated_status\030\021 \001(\0132\035.via"
+  "m.app.v1.DeprecatedStatusH\001R\020deprecatedS"
+  "tatus\210\001\001\022\?\n\007billing\030\023 \001(\0132 .viam.app.v1."
+  "RegistryItemBillingH\002R\007billing\210\001\001B\n\n\010met"
+  "adataB\024\n\022_deprecated_statusB\n\n\010_billing\""
+  "\237\001\n\026GetRegistryItemRequest\022\027\n\007item_id\030\001 "
+  "\001(\tR\006itemId\022I\n\036include_markdown_document"
+  "ation\030\002 \001(\010H\000R\034includeMarkdownDocumentat"
+  "ion\210\001\001B!\n\037_include_markdown_documentatio"
+  "n\"H\n\027GetRegistryItemResponse\022-\n\004item\030\001 \001"
+  "(\0132\031.viam.app.v1.RegistryItemR\004item\"\217\001\n\031"
+  "CreateRegistryItemRequest\022\'\n\017organizatio"
+  "n_id\030\001 \001(\tR\016organizationId\022\022\n\004name\030\002 \001(\t"
+  "R\004name\0225\n\004type\030\003 \001(\0162!.viam.app.packages"
+  ".v1.PackageTypeR\004type\"\034\n\032CreateRegistryI"
+  "temResponse\"\261\005\n\031UpdateRegistryItemReques"
+  "t\022\027\n\007item_id\030\001 \001(\tR\006itemId\0225\n\004type\030\002 \001(\016"
+  "2!.viam.app.packages.v1.PackageTypeR\004typ"
+  "e\022 \n\013description\030\003 \001(\tR\013description\0227\n\nv"
+  "isibility\030\004 \001(\0162\027.viam.app.v1.Visibility"
+  "R\nvisibility\022\025\n\003url\030\005 \001(\tH\001R\003url\210\001\001\022Y\n\026u"
+  "pdate_module_metadata\030\006 \001(\0132!.viam.app.v"
+  "1.UpdateModuleMetadataH\000R\024updateModuleMe"
+  "tadata\022]\n\030update_ml_model_metadata\030\007 \001(\013"
+  "2\".viam.app.v1.UpdateMLModelMetadataH\000R\025"
+  "updateMlModelMetadata\022f\n\033update_ml_train"
+  "ing_metadata\030\010 \001(\0132%.viam.app.v1.UpdateM"
+  "LTrainingMetadataH\000R\030updateMlTrainingMet"
+  "adata\0226\n\024markdown_description\030\t \001(\tH\002R\023m"
+  "arkdownDescription\210\001\001\022\?\n\007billing\030\n \001(\0132 "
+  ".viam.app.v1.RegistryItemBillingH\003R\007bill"
+  "ing\210\001\001B\n\n\010metadataB\006\n\004_urlB\027\n\025_markdown_"
+  "descriptionB\n\n\010_billing\"\034\n\032UpdateRegistr"
+  "yItemResponse\"\233\006\n\030ListRegistryItemsReque"
+  "st\022,\n\017organization_id\030\001 \001(\tH\000R\016organizat"
+  "ionId\210\001\001\0227\n\005types\030\002 \003(\0162!.viam.app.packa"
+  "ges.v1.PackageTypeR\005types\022;\n\014visibilitie"
+  "s\030\003 \003(\0162\027.viam.app.v1.VisibilityR\014visibi"
+  "lities\022\034\n\tplatforms\030\004 \003(\tR\tplatforms\022;\n\010"
+  "statuses\030\005 \003(\0162\037.viam.app.v1.RegistryIte"
+  "mStatusR\010statuses\022$\n\013search_term\030\006 \001(\tH\001"
+  "R\nsearchTerm\210\001\001\022\"\n\npage_token\030\007 \001(\tH\002R\tp"
+  "ageToken\210\001\001\022+\n\021public_namespaces\030\010 \003(\tR\020"
+  "publicNamespaces\022I\n\036include_markdown_doc"
+  "umentation\030\t \001(\010H\003R\034includeMarkdownDocum"
+  "entation\210\001\001\022M\n\023module_source_types\030\n \003(\016"
+  "2\035.viam.app.v1.ModuleSourceTypeR\021moduleS"
+  "ourceTypes\022F\n\020module_languages\030\013 \003(\0162\033.v"
+  "iam.app.v1.ModuleLanguageR\017moduleLanguag"
+  "es\0227\n\025show_owned_deprecated\030\014 \001(\010H\004R\023sho"
+  "wOwnedDeprecated\210\001\001B\022\n\020_organization_idB"
+  "\016\n\014_search_termB\r\n\013_page_tokenB!\n\037_inclu"
+  "de_markdown_documentationB\030\n\026_show_owned"
+  "_deprecated\"L\n\031ListRegistryItemsResponse"
+  "\022/\n\005items\030\001 \003(\0132\031.viam.app.v1.RegistryIt"
+  "emR\005items\"4\n\031DeleteRegistryItemRequest\022\027"
+  "\n\007item_id\030\001 \001(\tR\006itemId\"\034\n\032DeleteRegistr"
+  "yItemResponse\"O\n\031RenameRegistryItemReque"
+  "st\022\027\n\007item_id\030\001 \001(\tR\006itemId\022\031\n\010new_name\030"
+  "\002 \001(\tR\007newName\"K\n\032RenameRegistryItemResp"
+  "onse\022-\n\004item\030\001 \001(\0132\031.viam.app.v1.Registr"
+  "yItemR\004item\"h\n\033TransferRegistryItemReque"
+  "st\022\027\n\007item_id\030\001 \001(\tR\006itemId\0220\n\024new_publi"
+  "c_namespace\030\002 \001(\tR\022newPublicNamespace\"\036\n"
+  "\034TransferRegistryItemResponse\"Q\n\034Depreca"
+  "teRegistryItemRequest\022\027\n\007item_id\030\001 \001(\tR\006"
+  "itemId\022\030\n\007message\030\002 \001(\tR\007message\"\037\n\035Depr"
+  "ecateRegistryItemResponse\"9\n\036Undeprecate"
+  "RegistryItemRequest\022\027\n\007item_id\030\001 \001(\tR\006it"
+  "emId\"!\n\037UndeprecateRegistryItemResponse\""
+  "R\n\023CreateModuleRequest\022\'\n\017organization_i"
+  "d\030\001 \001(\tR\016organizationId\022\022\n\004name\030\002 \001(\tR\004n"
+  "ame\"E\n\024CreateModuleResponse\022\033\n\tmodule_id"
+  "\030\001 \001(\tR\010moduleId\022\020\n\003url\030\002 \001(\tR\003url\"\222\003\n\023U"
+  "pdateModuleRequest\022\033\n\tmodule_id\030\001 \001(\tR\010m"
+  "oduleId\0227\n\nvisibility\030\002 \001(\0162\027.viam.app.v"
+  "1.VisibilityR\nvisibility\022\020\n\003url\030\003 \001(\tR\003u"
+  "rl\022 \n\013description\030\004 \001(\tR\013description\022*\n\006"
+  "models\030\005 \003(\0132\022.viam.app.v1.ModelR\006models"
+  "\022\036\n\nentrypoint\030\006 \001(\tR\nentrypoint\022 \n\tfirs"
+  "t_run\030\007 \001(\tH\000R\010firstRun\210\001\001\022$\n\004apps\030\010 \003(\013"
+  "2\020.viam.app.v1.AppR\004apps\0226\n\024markdown_des"
+  "cription\030\t \001(\tH\001R\023markdownDescription\210\001\001"
+  "B\014\n\n_first_runB\027\n\025_markdown_description\""
+  "!\n\rAllowedOrgIDs\022\020\n\003ids\030\001 \003(\tR\003ids\"\305\002\n\003A"
+  "pp\022\022\n\004name\030\001 \001(\tR\004name\022\022\n\004type\030\002 \001(\tR\004ty"
+  "pe\022\036\n\nentrypoint\030\003 \001(\tR\nentrypoint\022!\n\014fr"
+  "agment_ids\030\004 \003(\tR\013fragmentIds\022 \n\tlogo_pa"
+  "th\030\005 \001(\tH\000R\010logoPath\210\001\001\022F\n\016customization"
+  "s\030\006 \001(\0132\036.viam.app.v1.AppCustomizationsR"
+  "\016customizations\022G\n\017allowed_org_ids\030\007 \001(\013"
+  "2\032.viam.app.v1.AllowedOrgIDsH\001R\rallowedO"
+  "rgIds\210\001\001B\014\n\n_logo_pathB\022\n\020_allowed_org_i"
+  "ds\"(\n\024UpdateModuleResponse\022\020\n\003url\030\001 \001(\tR"
+  "\003url\"\200\003\n\024UpdateModuleMetadata\022*\n\006models\030"
+  "\001 \003(\0132\022.viam.app.v1.ModelR\006models\022\036\n\nent"
+  "rypoint\030\002 \001(\tR\nentrypoint\022$\n\004apps\030\003 \003(\0132"
+  "\020.viam.app.v1.AppR\004apps\022C\n\013source_type\030\004"
+  " \001(\0162\035.viam.app.v1.ModuleSourceTypeH\000R\ns"
+  "ourceType\210\001\001\022<\n\010language\030\005 \001(\0162\033.viam.ap"
+  "p.v1.ModuleLanguageH\001R\010language\210\001\001\022:\n\027mi"
+  "n_viam_server_version\030\006 \001(\tH\002R\024minViamSe"
+  "rverVersion\210\001\001B\016\n\014_source_typeB\013\n\t_langu"
+  "ageB\032\n\030_min_viam_server_version\"\354\001\n\025Upda"
+  "teMLModelMetadata\022@\n\nmodel_type\030\001 \001(\0162!."
+  "viam.app.mltraining.v1.ModelTypeR\tmodelT"
+  "ype\022O\n\017model_framework\030\002 \001(\0162&.viam.app."
+  "mltraining.v1.ModelFrameworkR\016modelFrame"
+  "work\022@\n\034deployment_modular_resources\030\003 \003"
+  "(\tR\032deploymentModularResources\"\205\002\n\030Updat"
+  "eMLTrainingMetadata\022@\n\nmodel_type\030\001 \001(\0162"
+  "!.viam.app.mltraining.v1.ModelTypeR\tmode"
+  "lType\022O\n\017model_framework\030\002 \001(\0162&.viam.ap"
+  "p.mltraining.v1.ModelFrameworkR\016modelFra"
+  "mework\022\024\n\005draft\030\003 \001(\010R\005draft\022@\n\034deployme"
+  "nt_modular_resources\030\004 \003(\tR\032deploymentMo"
+  "dularResources\"\200\002\n\005Model\022\020\n\003api\030\001 \001(\tR\003a"
+  "pi\022\024\n\005model\030\002 \001(\tR\005model\022:\n\026markdown_doc"
+  "umentation\030\003 \001(\tH\000R\025markdownDocumentatio"
+  "n\210\001\001\022%\n\013description\030\004 \001(\tH\001R\013description"
+  "\210\001\001\022-\n\022supported_hardware\030\005 \003(\tR\021support"
+  "edHardware\022\022\n\004apis\030\006 \003(\tR\004apisB\031\n\027_markd"
+  "own_documentationB\016\n\014_description\"\210\001\n\016Mo"
+  "duleFileInfo\022\033\n\tmodule_id\030\001 \001(\tR\010moduleI"
+  "d\022\030\n\007version\030\002 \001(\tR\007version\022\032\n\010platform\030"
+  "\003 \001(\tR\010platform\022#\n\rplatform_tags\030\005 \003(\tR\014"
+  "platformTags\"\207\001\n\027UploadModuleFileRequest"
+  "\022G\n\020module_file_info\030\001 \001(\0132\033.viam.app.v1"
+  ".ModuleFileInfoH\000R\016moduleFileInfo\022\024\n\004fil"
+  "e\030\002 \001(\014H\000R\004fileB\r\n\013module_file\",\n\030Upload"
+  "ModuleFileResponse\022\020\n\003url\030\001 \001(\tR\003url\"\235\001\n"
+  "\020GetModuleRequest\022\033\n\tmodule_id\030\001 \001(\tR\010mo"
+  "duleId\022I\n\036include_markdown_documentation"
+  "\030\002 \001(\010H\000R\034includeMarkdownDocumentation\210\001"
+  "\001B!\n\037_include_markdown_documentation\"@\n\021"
+  "GetModuleResponse\022+\n\006module\030\001 \001(\0132\023.viam"
+  ".app.v1.ModuleR\006module\"\363\005\n\006Module\022\033\n\tmod"
+  "ule_id\030\001 \001(\tR\010moduleId\022\022\n\004name\030\002 \001(\tR\004na"
+  "me\0227\n\nvisibility\030\003 \001(\0162\027.viam.app.v1.Vis"
+  "ibilityR\nvisibility\0227\n\010versions\030\004 \003(\0132\033."
+  "viam.app.v1.VersionHistoryR\010versions\022\020\n\003"
+  "url\030\005 \001(\tR\003url\022 \n\013description\030\006 \001(\tR\013des"
+  "cription\022*\n\006models\030\007 \003(\0132\022.viam.app.v1.M"
+  "odelR\006models\022*\n\021total_robot_usage\030\010 \001(\003R"
+  "\017totalRobotUsage\0228\n\030total_organization_u"
+  "sage\030\t \001(\003R\026totalOrganizationUsage\022\'\n\017or"
+  "ganization_id\030\n \001(\tR\016organizationId\022\036\n\ne"
+  "ntrypoint\030\013 \001(\tR\nentrypoint\022)\n\020public_na"
+  "mespace\030\014 \001(\tR\017publicNamespace\022 \n\tfirst_"
+  "run\030\r \001(\tH\000R\010firstRun\210\001\001\0226\n\024markdown_des"
+  "cription\030\016 \001(\tH\001R\023markdownDescription\210\001\001"
+  "\022$\n\004apps\030\017 \003(\0132\020.viam.app.v1.AppR\004apps\022O"
+  "\n\021deprecated_status\030\020 \001(\0132\035.viam.app.v1."
+  "DeprecatedStatusH\002R\020deprecatedStatus\210\001\001B"
+  "\014\n\n_first_runB\027\n\025_markdown_descriptionB\024"
+  "\n\022_deprecated_status\"\260\003\n\016VersionHistory\022"
+  "\030\n\007version\030\001 \001(\tR\007version\022*\n\005files\030\002 \003(\013"
+  "2\024.viam.app.v1.UploadsR\005files\022*\n\006models\030"
+  "\003 \003(\0132\022.viam.app.v1.ModelR\006models\022\036\n\nent"
+  "rypoint\030\004 \001(\tR\nentrypoint\022 \n\tfirst_run\030\005"
+  " \001(\tH\000R\010firstRun\210\001\001\0226\n\024markdown_descript"
+  "ion\030\006 \001(\tH\001R\023markdownDescription\210\001\001\022$\n\004a"
+  "pps\030\007 \003(\0132\020.viam.app.v1.AppR\004apps\022O\n\021dep"
+  "recated_status\030\010 \001(\0132\035.viam.app.v1.Depre"
+  "catedStatusH\002R\020deprecatedStatus\210\001\001B\014\n\n_f"
+  "irst_runB\027\n\025_markdown_descriptionB\024\n\022_de"
+  "precated_status\"b\n\007Uploads\022\032\n\010platform\030\001"
+  " \001(\tR\010platform\022;\n\013uploaded_at\030\002 \001(\0132\032.go"
+  "ogle.protobuf.TimestampR\nuploadedAt\"\304\001\n\022"
+  "ListModulesRequest\022,\n\017organization_id\030\001 "
+  "\001(\tH\000R\016organizationId\210\001\001\022I\n\036include_mark"
+  "down_documentation\030\002 \001(\010H\001R\034includeMarkd"
+  "ownDocumentation\210\001\001B\022\n\020_organization_idB"
+  "!\n\037_include_markdown_documentation\"D\n\023Li"
+  "stModulesResponse\022-\n\007modules\030\001 \003(\0132\023.via"
+  "m.app.v1.ModuleR\007modules\"r\n#DeprecateReg"
+  "istryItemVersionRequest\022\027\n\007item_id\030\001 \001(\t"
+  "R\006itemId\022\030\n\007version\030\002 \001(\tR\007version\022\030\n\007me"
+  "ssage\030\003 \001(\tR\007message\"&\n$DeprecateRegistr"
+  "yItemVersionResponse\"Z\n%UndeprecateRegis"
+  "tryItemVersionRequest\022\027\n\007item_id\030\001 \001(\tR\006"
+  "itemId\022\030\n\007version\030\002 \001(\tR\007version\"(\n&Unde"
+  "precateRegistryItemVersionResponse\"/\n\027Ge"
+  "tUserIDByEmailRequest\022\024\n\005email\030\001 \001(\tR\005em"
+  "ail\"3\n\030GetUserIDByEmailResponse\022\027\n\007user_"
+  "id\030\001 \001(\tR\006userId\"9\n\036ListOrganizationsByU"
+  "serRequest\022\027\n\007user_id\030\001 \001(\tR\006userId\"\346\001\n\n"
+  "OrgDetails\022\025\n\006org_id\030\001 \001(\tR\005orgId\022\031\n\010org"
+  "_name\030\002 \001(\tR\007orgName\022\034\n\007org_cid\030\003 \001(\tH\000R"
+  "\006orgCid\210\001\001\022.\n\020public_namespace\030\004 \001(\tH\001R\017"
+  "publicNamespace\210\001\001\022&\n\014billing_tier\030\005 \001(\t"
+  "H\002R\013billingTier\210\001\001B\n\n\010_org_cidB\023\n\021_publi"
+  "c_namespaceB\017\n\r_billing_tier\"N\n\037ListOrga"
+  "nizationsByUserResponse\022+\n\004orgs\030\001 \003(\0132\027."
+  "viam.app.v1.OrgDetailsR\004orgs\"\324\001\n\032SearchO"
+  "rganizationsRequest\022\032\n\006org_id\030\001 \001(\tH\000R\005o"
+  "rgId\210\001\001\022\036\n\010org_name\030\002 \001(\tH\001R\007orgName\210\001\001\022"
+  "\025\n\003cid\030\003 \001(\tH\002R\003cid\210\001\001\022.\n\020public_namespa"
+  "ce\030\004 \001(\tH\003R\017publicNamespace\210\001\001B\t\n\007_org_i"
+  "dB\013\n\t_org_nameB\006\n\004_cidB\023\n\021_public_namesp"
+  "ace\"\\\n\033SearchOrganizationsResponse\022=\n\ror"
+  "ganizations\030\001 \003(\0132\027.viam.app.v1.OrgDetai"
+  "lsR\rorganizations\"j\n\020CreateKeyRequest\022B\n"
+  "\016authorizations\030\001 \003(\0132\032.viam.app.v1.Auth"
+  "orizationR\016authorizations\022\022\n\004name\030\002 \001(\tR"
+  "\004name\"5\n\021CreateKeyResponse\022\020\n\003key\030\001 \001(\tR"
+  "\003key\022\016\n\002id\030\002 \001(\tR\002id\"\"\n\020DeleteKeyRequest"
+  "\022\016\n\002id\030\001 \001(\tR\002id\"\023\n\021DeleteKeyResponse\"6\n"
+  "\020RenameKeyRequest\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004nam"
+  "e\030\002 \001(\tR\004name\"7\n\021RenameKeyResponse\022\016\n\002id"
+  "\030\001 \001(\tR\002id\022\022\n\004name\030\002 \001(\tR\004name\"\315\001\n\024Autho"
+  "rizationDetails\022-\n\022authorization_type\030\001 "
+  "\001(\tR\021authorizationType\022)\n\020authorization_"
+  "id\030\002 \001(\tR\017authorizationId\022#\n\rresource_ty"
+  "pe\030\003 \001(\tR\014resourceType\022\037\n\013resource_id\030\004 "
+  "\001(\tR\nresourceId\022\025\n\006org_id\030\005 \001(\tR\005orgId\"\223"
+  "\001\n\030APIKeyWithAuthorizations\022,\n\007api_key\030\001"
+  " \001(\0132\023.viam.app.v1.APIKeyR\006apiKey\022I\n\016aut"
+  "horizations\030\002 \003(\0132!.viam.app.v1.Authoriz"
+  "ationDetailsR\016authorizations\"(\n\017ListKeys"
+  "Request\022\025\n\006org_id\030\001 \001(\tR\005orgId\"T\n\020ListKe"
+  "ysResponse\022@\n\010api_keys\030\001 \003(\0132%.viam.app."
+  "v1.APIKeyWithAuthorizationsR\007apiKeys\"\"\n\020"
+  "RotateKeyRequest\022\016\n\002id\030\001 \001(\tR\002id\"5\n\021Rota"
+  "teKeyResponse\022\016\n\002id\030\001 \001(\tR\002id\022\020\n\003key\030\002 \001"
+  "(\tR\003key\"\?\n-CreateKeyFromExistingKeyAutho"
+  "rizationsRequest\022\016\n\002id\030\001 \001(\tR\002id\"R\n.Crea"
   "teKeyFromExistingKeyAuthorizationsRespon"
-  "se\022V\n\rGetAppContent\022!.viam.app.v1.GetApp"
-  "ContentRequest\032\".viam.app.v1.GetAppConte"
-  "ntResponse\022Y\n\016GetAppBranding\022\".viam.app."
-  "v1.GetAppBrandingRequest\032#.viam.app.v1.G"
-  "etAppBrandingResponse\022n\n\025UploadDevicePus"
-  "hToken\022).viam.app.v1.UploadDevicePushTok"
-  "enRequest\032*.viam.app.v1.UploadDevicePush"
-  "TokenResponse\022n\n\025DeleteDevicePushToken\022)"
-  ".viam.app.v1.DeleteDevicePushTokenReques"
-  "t\032*.viam.app.v1.DeleteDevicePushTokenRes"
-  "ponse\022h\n\023GetDevicePushTokens\022\'.viam.app."
-  "v1.GetDevicePushTokensRequest\032(.viam.app"
-  ".v1.GetDevicePushTokensResponse\022b\n\021SetFi"
-  "rebaseConfig\022%.viam.app.v1.SetFirebaseCo"
-  "nfigRequest\032&.viam.app.v1.SetFirebaseCon"
-  "figResponse\022b\n\021GetFirebaseConfig\022%.viam."
-  "app.v1.GetFirebaseConfigRequest\032&.viam.a"
-  "pp.v1.GetFirebaseConfigResponse\022k\n\024Delet"
-  "eFirebaseConfig\022(.viam.app.v1.DeleteFire"
-  "baseConfigRequest\032).viam.app.v1.DeleteFi"
-  "rebaseConfigResponse\022j\n\023StreamAssistantT"
-  "urn\022\'.viam.app.v1.StreamAssistantTurnReq"
-  "uest\032(.viam.app.v1.StreamAssistantTurnRe"
-  "sponse0\001\022b\n\021StopAssistantTurn\022%.viam.app"
-  ".v1.StopAssistantTurnRequest\032&.viam.app."
-  "v1.StopAssistantTurnResponse\022}\n\032ListAssi"
-  "stantConversations\022..viam.app.v1.ListAss"
-  "istantConversationsRequest\032/.viam.app.v1"
-  ".ListAssistantConversationsResponse\022w\n\030G"
-  "etAssistantConversation\022,.viam.app.v1.Ge"
-  "tAssistantConversationRequest\032-.viam.app"
-  ".v1.GetAssistantConversationResponse\022h\n\023"
-  "ListAssistantModels\022\'.viam.app.v1.ListAs"
-  "sistantModelsRequest\032(.viam.app.v1.ListA"
-  "ssistantModelsResponse\022t\n\027SubmitAssistan"
-  "tFeedback\022+.viam.app.v1.SubmitAssistantF"
-  "eedbackRequest\032,.viam.app.v1.SubmitAssis"
-  "tantFeedbackResponse\022b\n\021GetAssistantUsag"
-  "e\022%.viam.app.v1.GetAssistantUsageRequest"
-  "\032&.viam.app.v1.GetAssistantUsageResponse"
-  "B\030Z\026go.viam.com/api/app/v1b\006proto3"
+  "se\022\016\n\002id\030\001 \001(\tR\002id\022\020\n\003key\030\002 \001(\tR\003key\"U\n\024"
+  "GetAppContentRequest\022)\n\020public_namespace"
+  "\030\001 \001(\tR\017publicNamespace\022\022\n\004name\030\002 \001(\tR\004n"
+  "ame\"\235\001\n\025GetAppContentResponse\022\033\n\tblob_pa"
+  "th\030\001 \001(\tR\010blobPath\022\036\n\nentrypoint\030\002 \001(\tR\n"
+  "entrypoint\022/\n\010app_type\030\003 \001(\0162\024.viam.app."
+  "v1.AppTypeR\007appType\022\026\n\006public\030\004 \001(\010R\006pub"
+  "lic\"G\n\032OrganizationSetLogoRequest\022\025\n\006org"
+  "_id\030\001 \001(\tR\005orgId\022\022\n\004logo\030\002 \001(\014R\004logo\"\035\n\033"
+  "OrganizationSetLogoResponse\"3\n\032Organizat"
+  "ionGetLogoRequest\022\025\n\006org_id\030\001 \001(\tR\005orgId"
+  "\"/\n\033OrganizationGetLogoResponse\022\020\n\003url\030\001"
+  " \001(\tR\003url\"1\n\030EnableAuthServiceRequest\022\025\n"
+  "\006org_id\030\001 \001(\tR\005orgId\"\033\n\031EnableAuthServic"
+  "eResponse\"2\n\031DisableAuthServiceRequest\022\025"
+  "\n\006org_id\030\001 \001(\tR\005orgId\"\034\n\032DisableAuthServ"
+  "iceResponse\"\214\001\n\025CreateOAuthAppRequest\022\025\n"
+  "\006org_id\030\001 \001(\tR\005orgId\022\037\n\013client_name\030\002 \001("
+  "\tR\nclientName\022;\n\014oauth_config\030\003 \001(\0132\030.vi"
+  "am.app.v1.OAuthConfigR\013oauthConfig\"Z\n\026Cr"
+  "eateOAuthAppResponse\022\033\n\tclient_id\030\001 \001(\tR"
+  "\010clientId\022#\n\rclient_secret\030\002 \001(\tR\014client"
+  "Secret\"I\n\023ReadOAuthAppRequest\022\025\n\006org_id\030"
+  "\001 \001(\tR\005orgId\022\033\n\tclient_id\030\002 \001(\tR\010clientI"
+  "d\"\231\001\n\024ReadOAuthAppResponse\022\037\n\013client_nam"
+  "e\030\001 \001(\tR\nclientName\022#\n\rclient_secret\030\002 \001"
+  "(\tR\014clientSecret\022;\n\014oauth_config\030\003 \001(\0132\030"
+  ".viam.app.v1.OAuthConfigR\013oauthConfig\"\251\001"
+  "\n\025UpdateOAuthAppRequest\022\025\n\006org_id\030\001 \001(\tR"
+  "\005orgId\022\033\n\tclient_id\030\002 \001(\tR\010clientId\022\037\n\013c"
+  "lient_name\030\003 \001(\tR\nclientName\022;\n\014oauth_co"
+  "nfig\030\004 \001(\0132\030.viam.app.v1.OAuthConfigR\013oa"
+  "uthConfig\"\030\n\026UpdateOAuthAppResponse\"K\n\025D"
+  "eleteOAuthAppRequest\022\025\n\006org_id\030\001 \001(\tR\005or"
+  "gId\022\033\n\tclient_id\030\002 \001(\tR\010clientId\"\030\n\026Dele"
+  "teOAuthAppResponse\"-\n\024ListOAuthAppsReque"
+  "st\022\025\n\006org_id\030\001 \001(\tR\005orgId\"6\n\025ListOAuthAp"
+  "psResponse\022\035\n\nclient_ids\030\001 \003(\tR\tclientId"
+  "s\"\307\001\n\031CreateOAuthAppUserRequest\022\025\n\006org_i"
+  "d\030\001 \001(\tR\005orgId\022%\n\016application_id\030\002 \001(\tR\r"
+  "applicationId\022\024\n\005email\030\003 \001(\tR\005email\022\035\n\nf"
+  "irst_name\030\004 \001(\tR\tfirstName\022\033\n\tlast_name\030"
+  "\005 \001(\tR\010lastName\022\032\n\010password\030\006 \001(\tR\010passw"
+  "ord\"\242\001\n\032CreateOAuthAppUserResponse\022\035\n\nau"
+  "th_token\030\001 \001(\tR\tauthToken\022\'\n\017registratio"
+  "n_id\030\002 \001(\tR\016registrationId\022\027\n\007user_id\030\003 "
+  "\001(\tR\006userId\022#\n\rrefresh_token\030\004 \001(\tR\014refr"
+  "eshToken\"\246\003\n\013OAuthConfig\022V\n\025client_authe"
+  "ntication\030\001 \001(\0162!.viam.app.v1.ClientAuth"
+  "enticationR\024clientAuthentication\022%\n\004pkce"
+  "\030\002 \001(\0162\021.viam.app.v1.PKCER\004pkce\022A\n\016url_v"
+  "alidation\030\003 \001(\0162\032.viam.app.v1.URLValidat"
+  "ionR\rurlValidation\022\037\n\013origin_uris\030\004 \003(\tR"
+  "\noriginUris\022#\n\rredirect_uris\030\005 \003(\tR\014redi"
+  "rectUris\022\035\n\nlogout_uri\030\006 \001(\tR\tlogoutUri\022"
+  "@\n\016enabled_grants\030\007 \003(\0162\031.viam.app.v1.En"
+  "abledGrantR\renabledGrants\022.\n\023invite_redi"
+  "rect_uri\030\010 \001(\tR\021inviteRedirectUri\"V\n\025Get"
+  "AppBrandingRequest\022)\n\020public_namespace\030\001"
+  " \001(\tR\017publicNamespace\022\022\n\004name\030\002 \001(\tR\004nam"
+  "e\"\212\001\n\rTextOverrides\022>\n\006fields\030\001 \003(\0132&.vi"
+  "am.app.v1.TextOverrides.FieldsEntryR\006fie"
+  "lds\0329\n\013FieldsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005"
+  "value\030\002 \001(\tR\005value:\0028\001\"\344\002\n\026GetAppBrandin"
+  "gResponse\022 \n\tlogo_path\030\001 \001(\tH\000R\010logoPath"
+  "\210\001\001\022l\n\023text_customizations\030\002 \003(\0132;.viam."
+  "app.v1.GetAppBrandingResponse.TextCustom"
+  "izationsEntryR\022textCustomizations\022!\n\014fra"
+  "gment_ids\030\003 \003(\tR\013fragmentIds\022&\n\017allowed_"
+  "org_ids\030\004 \003(\tR\rallowedOrgIds\032a\n\027TextCust"
+  "omizationsEntry\022\020\n\003key\030\001 \001(\tR\003key\0220\n\005val"
+  "ue\030\002 \001(\0132\032.viam.app.v1.TextOverridesR\005va"
+  "lue:\0028\001B\014\n\n_logo_path\"d\n\021AppCustomizatio"
+  "ns\022O\n\016machine_picker\030\001 \001(\0132(.viam.app.v1"
+  ".MachinePickerCustomizationsR\rmachinePic"
+  "ker\"|\n\033MachinePickerCustomizations\022\035\n\007he"
+  "ading\030\001 \001(\tH\000R\007heading\210\001\001\022#\n\nsubheading\030"
+  "\002 \001(\tH\001R\nsubheading\210\001\001B\n\n\010_headingB\r\n\013_s"
+  "ubheading\"y\n\034UploadDevicePushTokenReques"
+  "t\022\025\n\006app_id\030\001 \001(\tR\005appId\022!\n\014device_token"
+  "\030\002 \001(\tR\013deviceToken\022\037\n\013device_uuid\030\003 \001(\t"
+  "R\ndeviceUuid\"\037\n\035UploadDevicePushTokenRes"
+  "ponse\"V\n\034DeleteDevicePushTokenRequest\022\025\n"
+  "\006app_id\030\001 \001(\tR\005appId\022\037\n\013device_uuid\030\002 \001("
+  "\tR\ndeviceUuid\"\037\n\035DeleteDevicePushTokenRe"
+  "sponse\"3\n\032GetDevicePushTokensRequest\022\025\n\006"
+  "app_id\030\001 \001(\tR\005appId\"B\n\033GetDevicePushToke"
+  "nsResponse\022#\n\rdevice_tokens\030\001 \003(\tR\014devic"
+  "eTokens\"i\n\030SetFirebaseConfigRequest\022\025\n\006o"
+  "rg_id\030\001 \001(\tR\005orgId\022\025\n\006app_id\030\002 \001(\tR\005appI"
+  "d\022\037\n\013config_json\030\003 \001(\tR\nconfigJson\"\033\n\031Se"
+  "tFirebaseConfigResponse\"1\n\030GetFirebaseCo"
+  "nfigRequest\022\025\n\006org_id\030\001 \001(\tR\005orgId\"2\n\031Ge"
+  "tFirebaseConfigResponse\022\025\n\006app_id\030\001 \001(\tR"
+  "\005appId\"K\n\033DeleteFirebaseConfigRequest\022\025\n"
+  "\006org_id\030\001 \001(\tR\005orgId\022\025\n\006app_id\030\002 \001(\tR\005ap"
+  "pId\"\036\n\034DeleteFirebaseConfigResponse*\177\n\013O"
+  "nlineState\022\034\n\030ONLINE_STATE_UNSPECIFIED\020\000"
+  "\022\027\n\023ONLINE_STATE_ONLINE\020\001\022\030\n\024ONLINE_STAT"
+  "E_OFFLINE\020\002\022\037\n\033ONLINE_STATE_AWAITING_SET"
+  "UP\020\003*\321\001\n\022AuthenticationType\022#\n\037AUTHENTIC"
+  "ATION_TYPE_UNSPECIFIED\020\000\022!\n\035AUTHENTICATI"
+  "ON_TYPE_WEB_OAUTH\020\001\022\037\n\033AUTHENTICATION_TY"
+  "PE_API_KEY\020\002\022)\n%AUTHENTICATION_TYPE_ROBO"
+  "T_PART_SECRET\020\003\022\'\n#AUTHENTICATION_TYPE_L"
+  "OCATION_SECRET\020\004*\220\001\n\013LoginMethod\022\034\n\030LOGI"
+  "N_METHOD_UNSPECIFIED\020\000\022\031\n\025LOGIN_METHOD_P"
+  "ASSWORD\020\001\022\027\n\023LOGIN_METHOD_GOOGLE\020\002\022\027\n\023LO"
+  "GIN_METHOD_GITHUB\020\003\022\026\n\022LOGIN_METHOD_APPL"
+  "E\020\004*X\n\010LogOrder\022\031\n\025LOG_ORDER_UNSPECIFIED"
+  "\020\000\022\027\n\023LOG_ORDER_ASCENDING\020\001\022\030\n\024LOG_ORDER"
+  "_DESCENDING\020\002*\243\001\n\022FragmentVisibility\022#\n\037"
+  "FRAGMENT_VISIBILITY_UNSPECIFIED\020\000\022\037\n\033FRA"
+  "GMENT_VISIBILITY_PRIVATE\020\001\022\036\n\032FRAGMENT_V"
+  "ISIBILITY_PUBLIC\020\002\022\'\n#FRAGMENT_VISIBILIT"
+  "Y_PUBLIC_UNLISTED\020\003*\335\001\n\021FragmentErrorTyp"
+  "e\022#\n\037FRAGMENT_ERROR_TYPE_UNSPECIFIED\020\000\022!"
+  "\n\035FRAGMENT_ERROR_TYPE_NO_ACCESS\020\001\022.\n*FRA"
+  "GMENT_ERROR_TYPE_NESTING_LIMIT_EXCEEDED\020"
+  "\002\022(\n$FRAGMENT_ERROR_TYPE_CHILD_ID_INVALI"
+  "D\020\003\022&\n\"FRAGMENT_ERROR_TYPE_CYCLE_DETECTE"
+  "D\020\004*{\n\020ModuleSourceType\022\"\n\036MODULE_SOURCE"
+  "_TYPE_UNSPECIFIED\020\000\022\037\n\033MODULE_SOURCE_TYP"
+  "E_EXTERNAL\020\001\022\"\n\036MODULE_SOURCE_TYPE_VIAM_"
+  "HOSTED\020\002*\202\001\n\016ModuleLanguage\022\037\n\033MODULE_LA"
+  "NGUAGE_UNSPECIFIED\020\000\022\032\n\026MODULE_LANGUAGE_"
+  "GOLANG\020\001\022\032\n\026MODULE_LANGUAGE_PYTHON\020\002\022\027\n\023"
+  "MODULE_LANGUAGE_CPP\020\003*\207\001\n\022RegistryItemSt"
+  "atus\022$\n REGISTRY_ITEM_STATUS_UNSPECIFIED"
+  "\020\000\022\"\n\036REGISTRY_ITEM_STATUS_PUBLISHED\020\001\022\'"
+  "\n#REGISTRY_ITEM_STATUS_IN_DEVELOPMENT\020\002*"
+  "w\n\nVisibility\022\032\n\026VISIBILITY_UNSPECIFIED\020"
+  "\000\022\026\n\022VISIBILITY_PRIVATE\020\001\022\025\n\021VISIBILITY_"
+  "PUBLIC\020\002\022\036\n\032VISIBILITY_PUBLIC_UNLISTED\020\003"
+  "*\\\n\007AppType\022\030\n\024APP_TYPE_UNSPECIFIED\020\000\022\033\n"
+  "\027APP_TYPE_SINGLE_MACHINE\020\001\022\032\n\026APP_TYPE_M"
+  "ULTI_MACHINE\020\002*\301\001\n\024ClientAuthentication\022"
+  "%\n!CLIENT_AUTHENTICATION_UNSPECIFIED\020\000\022\""
+  "\n\036CLIENT_AUTHENTICATION_REQUIRED\020\001\022&\n\"CL"
+  "IENT_AUTHENTICATION_NOT_REQUIRED\020\002\0226\n2CL"
+  "IENT_AUTHENTICATION_NOT_REQUIRED_WHEN_US"
+  "ING_PKCE\020\003*~\n\004PKCE\022\024\n\020PKCE_UNSPECIFIED\020\000"
+  "\022\021\n\rPKCE_REQUIRED\020\001\022\025\n\021PKCE_NOT_REQUIRED"
+  "\020\002\0226\n2PKCE_NOT_REQUIRED_WHEN_USING_CLIEN"
+  "T_AUTHENTICATION\020\003*s\n\rURLValidation\022\036\n\032U"
+  "RL_VALIDATION_UNSPECIFIED\020\000\022\036\n\032URL_VALID"
+  "ATION_EXACT_MATCH\020\001\022\"\n\036URL_VALIDATION_AL"
+  "LOW_WILDCARDS\020\002*\313\001\n\014EnabledGrant\022\035\n\031ENAB"
+  "LED_GRANT_UNSPECIFIED\020\000\022$\n ENABLED_GRANT"
+  "_AUTHORIZATION_CODE\020\001\022\032\n\026ENABLED_GRANT_I"
+  "MPLICIT\020\002\022\032\n\026ENABLED_GRANT_PASSWORD\020\003\022\037\n"
+  "\033ENABLED_GRANT_REFRESH_TOKEN\020\004\022\035\n\031ENABLE"
+  "D_GRANT_DEVICE_CODE\020\0052\214i\n\nAppService\022_\n\020"
+  "GetUserIDByEmail\022$.viam.app.v1.GetUserID"
+  "ByEmailRequest\032%.viam.app.v1.GetUserIDBy"
+  "EmailResponse\022e\n\022CreateOrganization\022&.vi"
+  "am.app.v1.CreateOrganizationRequest\032\'.vi"
+  "am.app.v1.CreateOrganizationResponse\022b\n\021"
+  "ListOrganizations\022%.viam.app.v1.ListOrga"
+  "nizationsRequest\032&.viam.app.v1.ListOrgan"
+  "izationsResponse\022\233\001\n$GetOrganizationsWit"
+  "hAccessToLocation\0228.viam.app.v1.GetOrgan"
+  "izationsWithAccessToLocationRequest\0329.vi"
+  "am.app.v1.GetOrganizationsWithAccessToLo"
+  "cationResponse\022t\n\027ListOrganizationsByUse"
+  "r\022+.viam.app.v1.ListOrganizationsByUserR"
+  "equest\032,.viam.app.v1.ListOrganizationsBy"
+  "UserResponse\022h\n\023SearchOrganizations\022\'.vi"
+  "am.app.v1.SearchOrganizationsRequest\032(.v"
+  "iam.app.v1.SearchOrganizationsResponse\022\\"
+  "\n\017GetOrganization\022#.viam.app.v1.GetOrgan"
+  "izationRequest\032$.viam.app.v1.GetOrganiza"
+  "tionResponse\022\233\001\n$GetOrganizationNamespac"
+  "eAvailability\0228.viam.app.v1.GetOrganizat"
+  "ionNamespaceAvailabilityRequest\0329.viam.a"
+  "pp.v1.GetOrganizationNamespaceAvailabili"
+  "tyResponse\022e\n\022UpdateOrganization\022&.viam."
+  "app.v1.UpdateOrganizationRequest\032\'.viam."
+  "app.v1.UpdateOrganizationResponse\022\200\001\n\033Up"
+  "dateOrganizationNamespace\022/.viam.app.v1."
+  "UpdateOrganizationNamespaceRequest\0320.via"
+  "m.app.v1.UpdateOrganizationNamespaceResp"
+  "onse\022e\n\022DeleteOrganization\022&.viam.app.v1"
+  ".DeleteOrganizationRequest\032\'.viam.app.v1"
+  ".DeleteOrganizationResponse\022t\n\027GetOrgani"
+  "zationMetadata\022+.viam.app.v1.GetOrganiza"
+  "tionMetadataRequest\032,.viam.app.v1.GetOrg"
+  "anizationMetadataResponse\022}\n\032UpdateOrgan"
+  "izationMetadata\022..viam.app.v1.UpdateOrga"
+  "nizationMetadataRequest\032/.viam.app.v1.Up"
+  "dateOrganizationMetadataResponse\022t\n\027List"
+  "OrganizationMembers\022+.viam.app.v1.ListOr"
+  "ganizationMembersRequest\032,.viam.app.v1.L"
+  "istOrganizationMembersResponse\022w\n\030Create"
+  "OrganizationInvite\022,.viam.app.v1.CreateO"
+  "rganizationInviteRequest\032-.viam.app.v1.C"
+  "reateOrganizationInviteResponse\022\241\001\n&Upda"
+  "teOrganizationInviteAuthorizations\022:.via"
+  "m.app.v1.UpdateOrganizationInviteAuthori"
+  "zationsRequest\032;.viam.app.v1.UpdateOrgan"
+  "izationInviteAuthorizationsResponse\022w\n\030D"
+  "eleteOrganizationMember\022,.viam.app.v1.De"
+  "leteOrganizationMemberRequest\032-.viam.app"
+  ".v1.DeleteOrganizationMemberResponse\022w\n\030"
+  "DeleteOrganizationInvite\022,.viam.app.v1.D"
+  "eleteOrganizationInviteRequest\032-.viam.ap"
+  "p.v1.DeleteOrganizationInviteResponse\022w\n"
+  "\030ResendOrganizationInvite\022,.viam.app.v1."
+  "ResendOrganizationInviteRequest\032-.viam.a"
+  "pp.v1.ResendOrganizationInviteResponse\022k"
+  "\n\024EnableBillingService\022(.viam.app.v1.Ena"
+  "bleBillingServiceRequest\032).viam.app.v1.E"
+  "nableBillingServiceResponse\022n\n\025DisableBi"
+  "llingService\022).viam.app.v1.DisableBillin"
+  "gServiceRequest\032*.viam.app.v1.DisableBil"
+  "lingServiceResponse\022k\n\024UpdateBillingServ"
+  "ice\022(.viam.app.v1.UpdateBillingServiceRe"
+  "quest\032).viam.app.v1.UpdateBillingService"
+  "Response\022t\n\027GetBillingServiceConfig\022+.vi"
+  "am.app.v1.GetBillingServiceConfigRequest"
+  "\032,.viam.app.v1.GetBillingServiceConfigRe"
+  "sponse\022\200\001\n\033OrganizationSetSupportEmail\022/"
+  ".viam.app.v1.OrganizationSetSupportEmail"
+  "Request\0320.viam.app.v1.OrganizationSetSup"
+  "portEmailResponse\022\200\001\n\033OrganizationGetSup"
+  "portEmail\022/.viam.app.v1.OrganizationGetS"
+  "upportEmailRequest\0320.viam.app.v1.Organiz"
+  "ationGetSupportEmailResponse\022h\n\023Organiza"
+  "tionSetLogo\022\'.viam.app.v1.OrganizationSe"
+  "tLogoRequest\032(.viam.app.v1.OrganizationS"
+  "etLogoResponse\022h\n\023OrganizationGetLogo\022\'."
+  "viam.app.v1.OrganizationGetLogoRequest\032("
+  ".viam.app.v1.OrganizationGetLogoResponse"
+  "\022b\n\021EnableAuthService\022%.viam.app.v1.Enab"
+  "leAuthServiceRequest\032&.viam.app.v1.Enabl"
+  "eAuthServiceResponse\022e\n\022DisableAuthServi"
+  "ce\022&.viam.app.v1.DisableAuthServiceReque"
+  "st\032\'.viam.app.v1.DisableAuthServiceRespo"
+  "nse\022Y\n\016CreateOAuthApp\022\".viam.app.v1.Crea"
+  "teOAuthAppRequest\032#.viam.app.v1.CreateOA"
+  "uthAppResponse\022S\n\014ReadOAuthApp\022 .viam.ap"
+  "p.v1.ReadOAuthAppRequest\032!.viam.app.v1.R"
+  "eadOAuthAppResponse\022Y\n\016UpdateOAuthApp\022\"."
+  "viam.app.v1.UpdateOAuthAppRequest\032#.viam"
+  ".app.v1.UpdateOAuthAppResponse\022Y\n\016Delete"
+  "OAuthApp\022\".viam.app.v1.DeleteOAuthAppReq"
+  "uest\032#.viam.app.v1.DeleteOAuthAppRespons"
+  "e\022V\n\rListOAuthApps\022!.viam.app.v1.ListOAu"
+  "thAppsRequest\032\".viam.app.v1.ListOAuthApp"
+  "sResponse\022e\n\022CreateOAuthAppUser\022&.viam.a"
+  "pp.v1.CreateOAuthAppUserRequest\032\'.viam.a"
+  "pp.v1.CreateOAuthAppUserResponse\022Y\n\016Crea"
+  "teLocation\022\".viam.app.v1.CreateLocationR"
+  "equest\032#.viam.app.v1.CreateLocationRespo"
+  "nse\022P\n\013GetLocation\022\037.viam.app.v1.GetLoca"
+  "tionRequest\032 .viam.app.v1.GetLocationRes"
+  "ponse\022Y\n\016UpdateLocation\022\".viam.app.v1.Up"
+  "dateLocationRequest\032#.viam.app.v1.Update"
+  "LocationResponse\022Y\n\016DeleteLocation\022\".via"
+  "m.app.v1.DeleteLocationRequest\032#.viam.ap"
+  "p.v1.DeleteLocationResponse\022h\n\023GetLocati"
+  "onMetadata\022\'.viam.app.v1.GetLocationMeta"
+  "dataRequest\032(.viam.app.v1.GetLocationMet"
+  "adataResponse\022q\n\026UpdateLocationMetadata\022"
+  "*.viam.app.v1.UpdateLocationMetadataRequ"
+  "est\032+.viam.app.v1.UpdateLocationMetadata"
+  "Response\022V\n\rListLocations\022!.viam.app.v1."
+  "ListLocationsRequest\032\".viam.app.v1.ListL"
+  "ocationsResponse\022V\n\rShareLocation\022!.viam"
+  ".app.v1.ShareLocationRequest\032\".viam.app."
+  "v1.ShareLocationResponse\022\\\n\017UnshareLocat"
+  "ion\022#.viam.app.v1.UnshareLocationRequest"
+  "\032$.viam.app.v1.UnshareLocationResponse\022S"
+  "\n\014LocationAuth\022 .viam.app.v1.LocationAut"
+  "hRequest\032!.viam.app.v1.LocationAuthRespo"
+  "nse\022k\n\024CreateLocationSecret\022(.viam.app.v"
+  "1.CreateLocationSecretRequest\032).viam.app"
+  ".v1.CreateLocationSecretResponse\022k\n\024Dele"
+  "teLocationSecret\022(.viam.app.v1.DeleteLoc"
+  "ationSecretRequest\032).viam.app.v1.DeleteL"
+  "ocationSecretResponse\022G\n\010GetRobot\022\034.viam"
+  ".app.v1.GetRobotRequest\032\035.viam.app.v1.Ge"
+  "tRobotResponse\022_\n\020GetRobotMetadata\022$.via"
+  "m.app.v1.GetRobotMetadataRequest\032%.viam."
+  "app.v1.GetRobotMetadataResponse\022h\n\023Updat"
+  "eRobotMetadata\022\'.viam.app.v1.UpdateRobot"
+  "MetadataRequest\032(.viam.app.v1.UpdateRobo"
+  "tMetadataResponse\022k\n\024GetRoverRentalRobot"
+  "s\022(.viam.app.v1.GetRoverRentalRobotsRequ"
+  "est\032).viam.app.v1.GetRoverRentalRobotsRe"
+  "sponse\022V\n\rGetRobotParts\022!.viam.app.v1.Ge"
+  "tRobotPartsRequest\032\".viam.app.v1.GetRobo"
+  "tPartsResponse\022S\n\014GetRobotPart\022 .viam.ap"
+  "p.v1.GetRobotPartRequest\032!.viam.app.v1.G"
+  "etRobotPartResponse\022\206\001\n\035GetRobotPartByNa"
+  "meAndLocation\0221.viam.app.v1.GetRobotPart"
+  "ByNameAndLocationRequest\0322.viam.app.v1.G"
+  "etRobotPartByNameAndLocationResponse\022_\n\020"
+  "GetRobotPartLogs\022$.viam.app.v1.GetRobotP"
+  "artLogsRequest\032%.viam.app.v1.GetRobotPar"
+  "tLogsResponse\022d\n\021TailRobotPartLogs\022%.via"
+  "m.app.v1.TailRobotPartLogsRequest\032&.viam"
+  ".app.v1.TailRobotPartLogsResponse0\001\022h\n\023G"
+  "etRobotPartHistory\022\'.viam.app.v1.GetRobo"
+  "tPartHistoryRequest\032(.viam.app.v1.GetRob"
+  "otPartHistoryResponse\022\\\n\017UpdateRobotPart"
+  "\022#.viam.app.v1.UpdateRobotPartRequest\032$."
+  "viam.app.v1.UpdateRobotPartResponse\022b\n\021S"
+  "etConfigProperty\022%.viam.app.v1.SetConfig"
+  "PropertyRequest\032&.viam.app.v1.SetConfigP"
+  "ropertyResponse\022S\n\014NewRobotPart\022 .viam.a"
+  "pp.v1.NewRobotPartRequest\032!.viam.app.v1."
+  "NewRobotPartResponse\022\\\n\017DeleteRobotPart\022"
+  "#.viam.app.v1.DeleteRobotPartRequest\032$.v"
+  "iam.app.v1.DeleteRobotPartResponse\022k\n\024Ge"
+  "tRobotPartMetadata\022(.viam.app.v1.GetRobo"
+  "tPartMetadataRequest\032).viam.app.v1.GetRo"
+  "botPartMetadataResponse\022t\n\027UpdateRobotPa"
+  "rtMetadata\022+.viam.app.v1.UpdateRobotPart"
+  "MetadataRequest\032,.viam.app.v1.UpdateRobo"
+  "tPartMetadataResponse\022\\\n\017GetRobotAPIKeys"
+  "\022#.viam.app.v1.GetRobotAPIKeysRequest\032$."
+  "viam.app.v1.GetRobotAPIKeysResponse\022Y\n\016M"
+  "arkPartAsMain\022\".viam.app.v1.MarkPartAsMa"
+  "inRequest\032#.viam.app.v1.MarkPartAsMainRe"
+  "sponse\022e\n\022MarkPartForRestart\022&.viam.app."
+  "v1.MarkPartForRestartRequest\032\'.viam.app."
+  "v1.MarkPartForRestartResponse\022n\n\025CreateR"
+  "obotPartSecret\022).viam.app.v1.CreateRobot"
+  "PartSecretRequest\032*.viam.app.v1.CreateRo"
+  "botPartSecretResponse\022n\n\025DeleteRobotPart"
+  "Secret\022).viam.app.v1.DeleteRobotPartSecr"
+  "etRequest\032*.viam.app.v1.DeleteRobotPartS"
+  "ecretResponse\022M\n\nListRobots\022\036.viam.app.v"
+  "1.ListRobotsRequest\032\037.viam.app.v1.ListRo"
+  "botsResponse\022q\n\026ListRobotsForLocations\022*"
+  ".viam.app.v1.ListRobotsForLocationsReque"
+  "st\032+.viam.app.v1.ListRobotsForLocationsR"
+  "esponse\022_\n\020ListRobotsForOrg\022$.viam.app.v"
+  "1.ListRobotsForOrgRequest\032%.viam.app.v1."
+  "ListRobotsForOrgResponse\022G\n\010NewRobot\022\034.v"
+  "iam.app.v1.NewRobotRequest\032\035.viam.app.v1"
+  ".NewRobotResponse\022P\n\013UpdateRobot\022\037.viam."
+  "app.v1.UpdateRobotRequest\032 .viam.app.v1."
+  "UpdateRobotResponse\022P\n\013DeleteRobot\022\037.via"
+  "m.app.v1.DeleteRobotRequest\032 .viam.app.v"
+  "1.DeleteRobotResponse\022e\n\022AddFavoriteMach"
+  "ine\022&.viam.app.v1.AddFavoriteMachineRequ"
+  "est\032\'.viam.app.v1.AddFavoriteMachineResp"
+  "onse\022n\n\025RemoveFavoriteMachine\022).viam.app"
+  ".v1.RemoveFavoriteMachineRequest\032*.viam."
+  "app.v1.RemoveFavoriteMachineResponse\022k\n\024"
+  "ListFavoriteMachines\022(.viam.app.v1.ListF"
+  "avoriteMachinesRequest\032).viam.app.v1.Lis"
+  "tFavoriteMachinesResponse\022V\n\rListFragmen"
+  "ts\022!.viam.app.v1.ListFragmentsRequest\032\"."
+  "viam.app.v1.ListFragmentsResponse\022P\n\013Get"
+  "Fragment\022\037.viam.app.v1.GetFragmentReques"
+  "t\032 .viam.app.v1.GetFragmentResponse\022Y\n\016C"
+  "reateFragment\022\".viam.app.v1.CreateFragme"
+  "ntRequest\032#.viam.app.v1.CreateFragmentRe"
+  "sponse\022Y\n\016UpdateFragment\022\".viam.app.v1.U"
+  "pdateFragmentRequest\032#.viam.app.v1.Updat"
+  "eFragmentResponse\022Y\n\016DeleteFragment\022\".vi"
+  "am.app.v1.DeleteFragmentRequest\032#.viam.a"
+  "pp.v1.DeleteFragmentResponse\022h\n\023ListNest"
+  "edFragments\022\'.viam.app.v1.ListNestedFrag"
+  "mentsRequest\032(.viam.app.v1.ListNestedFra"
+  "gmentsResponse\022k\n\024ListMachineFragments\022("
+  ".viam.app.v1.ListMachineFragmentsRequest"
+  "\032).viam.app.v1.ListMachineFragmentsRespo"
+  "nse\022k\n\024ListMachineSummaries\022(.viam.app.v"
+  "1.ListMachineSummariesRequest\032).viam.app"
+  ".v1.ListMachineSummariesResponse\022e\n\022GetF"
+  "ragmentHistory\022&.viam.app.v1.GetFragment"
+  "HistoryRequest\032\'.viam.app.v1.GetFragment"
+  "HistoryResponse\022_\n\020GetFragmentUsage\022$.vi"
+  "am.app.v1.GetFragmentUsageRequest\032%.viam"
+  ".app.v1.GetFragmentUsageResponse\022Y\n\016SetF"
+  "ragmentTag\022\".viam.app.v1.SetFragmentTagR"
+  "equest\032#.viam.app.v1.SetFragmentTagRespo"
+  "nse\022b\n\021DeleteFragmentTag\022%.viam.app.v1.D"
+  "eleteFragmentTagRequest\032&.viam.app.v1.De"
+  "leteFragmentTagResponse\022D\n\007AddRole\022\033.via"
+  "m.app.v1.AddRoleRequest\032\034.viam.app.v1.Ad"
+  "dRoleResponse\022M\n\nRemoveRole\022\036.viam.app.v"
+  "1.RemoveRoleRequest\032\037.viam.app.v1.Remove"
+  "RoleResponse\022M\n\nChangeRole\022\036.viam.app.v1"
+  ".ChangeRoleRequest\032\037.viam.app.v1.ChangeR"
+  "oleResponse\022e\n\022ListAuthorizations\022&.viam"
+  ".app.v1.ListAuthorizationsRequest\032\'.viam"
+  ".app.v1.ListAuthorizationsResponse\022_\n\020Ch"
+  "eckPermissions\022$.viam.app.v1.CheckPermis"
+  "sionsRequest\032%.viam.app.v1.CheckPermissi"
+  "onsResponse\022\\\n\017GetRegistryItem\022#.viam.ap"
+  "p.v1.GetRegistryItemRequest\032$.viam.app.v"
+  "1.GetRegistryItemResponse\022e\n\022CreateRegis"
+  "tryItem\022&.viam.app.v1.CreateRegistryItem"
+  "Request\032\'.viam.app.v1.CreateRegistryItem"
+  "Response\022e\n\022UpdateRegistryItem\022&.viam.ap"
+  "p.v1.UpdateRegistryItemRequest\032\'.viam.ap"
+  "p.v1.UpdateRegistryItemResponse\022b\n\021ListR"
+  "egistryItems\022%.viam.app.v1.ListRegistryI"
+  "temsRequest\032&.viam.app.v1.ListRegistryIt"
+  "emsResponse\022e\n\022DeleteRegistryItem\022&.viam"
+  ".app.v1.DeleteRegistryItemRequest\032\'.viam"
+  ".app.v1.DeleteRegistryItemResponse\022e\n\022Re"
+  "nameRegistryItem\022&.viam.app.v1.RenameReg"
+  "istryItemRequest\032\'.viam.app.v1.RenameReg"
+  "istryItemResponse\022k\n\024TransferRegistryIte"
+  "m\022(.viam.app.v1.TransferRegistryItemRequ"
+  "est\032).viam.app.v1.TransferRegistryItemRe"
+  "sponse\022n\n\025DeprecateRegistryItem\022).viam.a"
+  "pp.v1.DeprecateRegistryItemRequest\032*.via"
+  "m.app.v1.DeprecateRegistryItemResponse\022t"
+  "\n\027UndeprecateRegistryItem\022+.viam.app.v1."
+  "UndeprecateRegistryItemRequest\032,.viam.ap"
+  "p.v1.UndeprecateRegistryItemResponse\022S\n\014"
+  "CreateModule\022 .viam.app.v1.CreateModuleR"
+  "equest\032!.viam.app.v1.CreateModuleRespons"
+  "e\022S\n\014UpdateModule\022 .viam.app.v1.UpdateMo"
+  "duleRequest\032!.viam.app.v1.UpdateModuleRe"
+  "sponse\022a\n\020UploadModuleFile\022$.viam.app.v1"
+  ".UploadModuleFileRequest\032%.viam.app.v1.U"
+  "ploadModuleFileResponse(\001\022J\n\tGetModule\022\035"
+  ".viam.app.v1.GetModuleRequest\032\036.viam.app"
+  ".v1.GetModuleResponse\022P\n\013ListModules\022\037.v"
+  "iam.app.v1.ListModulesRequest\032 .viam.app"
+  ".v1.ListModulesResponse\022\203\001\n\034DeprecateReg"
+  "istryItemVersion\0220.viam.app.v1.Deprecate"
+  "RegistryItemVersionRequest\0321.viam.app.v1"
+  ".DeprecateRegistryItemVersionResponse\022\211\001"
+  "\n\036UndeprecateRegistryItemVersion\0222.viam."
+  "app.v1.UndeprecateRegistryItemVersionReq"
+  "uest\0323.viam.app.v1.UndeprecateRegistryIt"
+  "emVersionResponse\022J\n\tCreateKey\022\035.viam.ap"
+  "p.v1.CreateKeyRequest\032\036.viam.app.v1.Crea"
+  "teKeyResponse\022J\n\tDeleteKey\022\035.viam.app.v1"
+  ".DeleteKeyRequest\032\036.viam.app.v1.DeleteKe"
+  "yResponse\022G\n\010ListKeys\022\034.viam.app.v1.List"
+  "KeysRequest\032\035.viam.app.v1.ListKeysRespon"
+  "se\022J\n\tRenameKey\022\035.viam.app.v1.RenameKeyR"
+  "equest\032\036.viam.app.v1.RenameKeyResponse\022J"
+  "\n\tRotateKey\022\035.viam.app.v1.RotateKeyReque"
+  "st\032\036.viam.app.v1.RotateKeyResponse\022\241\001\n&C"
+  "reateKeyFromExistingKeyAuthorizations\022:."
+  "viam.app.v1.CreateKeyFromExistingKeyAuth"
+  "orizationsRequest\032;.viam.app.v1.CreateKe"
+  "yFromExistingKeyAuthorizationsResponse\022V"
+  "\n\rGetAppContent\022!.viam.app.v1.GetAppCont"
+  "entRequest\032\".viam.app.v1.GetAppContentRe"
+  "sponse\022Y\n\016GetAppBranding\022\".viam.app.v1.G"
+  "etAppBrandingRequest\032#.viam.app.v1.GetAp"
+  "pBrandingResponse\022n\n\025UploadDevicePushTok"
+  "en\022).viam.app.v1.UploadDevicePushTokenRe"
+  "quest\032*.viam.app.v1.UploadDevicePushToke"
+  "nResponse\022n\n\025DeleteDevicePushToken\022).via"
+  "m.app.v1.DeleteDevicePushTokenRequest\032*."
+  "viam.app.v1.DeleteDevicePushTokenRespons"
+  "e\022h\n\023GetDevicePushTokens\022\'.viam.app.v1.G"
+  "etDevicePushTokensRequest\032(.viam.app.v1."
+  "GetDevicePushTokensResponse\022b\n\021SetFireba"
+  "seConfig\022%.viam.app.v1.SetFirebaseConfig"
+  "Request\032&.viam.app.v1.SetFirebaseConfigR"
+  "esponse\022b\n\021GetFirebaseConfig\022%.viam.app."
+  "v1.GetFirebaseConfigRequest\032&.viam.app.v"
+  "1.GetFirebaseConfigResponse\022k\n\024DeleteFir"
+  "ebaseConfig\022(.viam.app.v1.DeleteFirebase"
+  "ConfigRequest\032).viam.app.v1.DeleteFireba"
+  "seConfigResponse\022j\n\023StreamAssistantTurn\022"
+  "\'.viam.app.v1.StreamAssistantTurnRequest"
+  "\032(.viam.app.v1.StreamAssistantTurnRespon"
+  "se0\001\022b\n\021StopAssistantTurn\022%.viam.app.v1."
+  "StopAssistantTurnRequest\032&.viam.app.v1.S"
+  "topAssistantTurnResponse\022}\n\032ListAssistan"
+  "tConversations\022..viam.app.v1.ListAssista"
+  "ntConversationsRequest\032/.viam.app.v1.Lis"
+  "tAssistantConversationsResponse\022w\n\030GetAs"
+  "sistantConversation\022,.viam.app.v1.GetAss"
+  "istantConversationRequest\032-.viam.app.v1."
+  "GetAssistantConversationResponse\022h\n\023List"
+  "AssistantModels\022\'.viam.app.v1.ListAssist"
+  "antModelsRequest\032(.viam.app.v1.ListAssis"
+  "tantModelsResponse\022t\n\027SubmitAssistantFee"
+  "dback\022+.viam.app.v1.SubmitAssistantFeedb"
+  "ackRequest\032,.viam.app.v1.SubmitAssistant"
+  "FeedbackResponse\022b\n\021GetAssistantUsage\022%."
+  "viam.app.v1.GetAssistantUsageRequest\032&.v"
+  "iam.app.v1.GetAssistantUsageResponseB\030Z\026"
+  "go.viam.com/api/app/v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_app_2fv1_2fapp_2eproto_deps[7] = {
   &::descriptor_table_app_2fmltraining_2fv1_2fml_5ftraining_2eproto,
@@ -9236,9 +9288,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_app_2fv1_2fapp_2epr
 };
 static ::_pbi::once_flag descriptor_table_app_2fv1_2fapp_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_app_2fv1_2fapp_2eproto = {
-    false, false, 57594, descriptor_table_protodef_app_2fv1_2fapp_2eproto,
+    false, false, 57830, descriptor_table_protodef_app_2fv1_2fapp_2eproto,
     "app/v1/app.proto",
-    &descriptor_table_app_2fv1_2fapp_2eproto_once, descriptor_table_app_2fv1_2fapp_2eproto_deps, 7, 316,
+    &descriptor_table_app_2fv1_2fapp_2eproto_once, descriptor_table_app_2fv1_2fapp_2eproto_deps, 7, 318,
     schemas, file_default_instances, TableStruct_app_2fv1_2fapp_2eproto::offsets,
     file_level_metadata_app_2fv1_2fapp_2eproto, file_level_enum_descriptors_app_2fv1_2fapp_2eproto,
     file_level_service_descriptors_app_2fv1_2fapp_2eproto,
@@ -56028,6 +56080,427 @@ void MLModelMetadata::InternalSwap(MLModelMetadata* other) {
 
 // ===================================================================
 
+class FileVersion::_Internal {
+ public:
+  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& created_on(const FileVersion* msg);
+};
+
+const ::PROTOBUF_NAMESPACE_ID::Timestamp&
+FileVersion::_Internal::created_on(const FileVersion* msg) {
+  return *msg->created_on_;
+}
+void FileVersion::clear_created_on() {
+  if (GetArenaForAllocation() == nullptr && created_on_ != nullptr) {
+    delete created_on_;
+  }
+  created_on_ = nullptr;
+}
+FileVersion::FileVersion(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor();
+  // @@protoc_insertion_point(arena_constructor:viam.app.v1.FileVersion)
+}
+FileVersion::FileVersion(const FileVersion& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  version_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    version_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_version().empty()) {
+    version_.Set(from._internal_version(), 
+      GetArenaForAllocation());
+  }
+  if (from._internal_has_created_on()) {
+    created_on_ = new ::PROTOBUF_NAMESPACE_ID::Timestamp(*from.created_on_);
+  } else {
+    created_on_ = nullptr;
+  }
+  // @@protoc_insertion_point(copy_constructor:viam.app.v1.FileVersion)
+}
+
+inline void FileVersion::SharedCtor() {
+version_.InitDefault();
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  version_.Set("", GetArenaForAllocation());
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+created_on_ = nullptr;
+}
+
+FileVersion::~FileVersion() {
+  // @@protoc_insertion_point(destructor:viam.app.v1.FileVersion)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void FileVersion::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  version_.Destroy();
+  if (this != internal_default_instance()) delete created_on_;
+}
+
+void FileVersion::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void FileVersion::Clear() {
+// @@protoc_insertion_point(message_clear_start:viam.app.v1.FileVersion)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  version_.ClearToEmpty();
+  if (GetArenaForAllocation() == nullptr && created_on_ != nullptr) {
+    delete created_on_;
+  }
+  created_on_ = nullptr;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* FileVersion::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string version = 1 [json_name = "version"];
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_version();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "viam.app.v1.FileVersion.version"));
+        } else
+          goto handle_unusual;
+        continue;
+      // .google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr = ctx->ParseMessage(_internal_mutable_created_on(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* FileVersion::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:viam.app.v1.FileVersion)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string version = 1 [json_name = "version"];
+  if (!this->_internal_version().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_version().data(), static_cast<int>(this->_internal_version().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "viam.app.v1.FileVersion.version");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_version(), target);
+  }
+
+  // .google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];
+  if (this->_internal_has_created_on()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(2, _Internal::created_on(this),
+        _Internal::created_on(this).GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:viam.app.v1.FileVersion)
+  return target;
+}
+
+size_t FileVersion::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:viam.app.v1.FileVersion)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string version = 1 [json_name = "version"];
+  if (!this->_internal_version().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_version());
+  }
+
+  // .google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];
+  if (this->_internal_has_created_on()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *created_on_);
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData FileVersion::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    FileVersion::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*FileVersion::GetClassData() const { return &_class_data_; }
+
+void FileVersion::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message* to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+  static_cast<FileVersion *>(to)->MergeFrom(
+      static_cast<const FileVersion &>(from));
+}
+
+
+void FileVersion::MergeFrom(const FileVersion& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:viam.app.v1.FileVersion)
+  GOOGLE_DCHECK_NE(&from, this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_version().empty()) {
+    _internal_set_version(from._internal_version());
+  }
+  if (from._internal_has_created_on()) {
+    _internal_mutable_created_on()->::PROTOBUF_NAMESPACE_ID::Timestamp::MergeFrom(from._internal_created_on());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void FileVersion::CopyFrom(const FileVersion& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:viam.app.v1.FileVersion)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool FileVersion::IsInitialized() const {
+  return true;
+}
+
+void FileVersion::InternalSwap(FileVersion* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &version_, lhs_arena,
+      &other->version_, rhs_arena
+  );
+  swap(created_on_, other->created_on_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata FileVersion::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
+      file_level_metadata_app_2fv1_2fapp_2eproto[205]);
+}
+
+// ===================================================================
+
+class FileMetadata::_Internal {
+ public:
+};
+
+FileMetadata::FileMetadata(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned),
+  versions_(arena) {
+  SharedCtor();
+  // @@protoc_insertion_point(arena_constructor:viam.app.v1.FileMetadata)
+}
+FileMetadata::FileMetadata(const FileMetadata& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      versions_(from.versions_) {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  // @@protoc_insertion_point(copy_constructor:viam.app.v1.FileMetadata)
+}
+
+inline void FileMetadata::SharedCtor() {
+}
+
+FileMetadata::~FileMetadata() {
+  // @@protoc_insertion_point(destructor:viam.app.v1.FileMetadata)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void FileMetadata::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void FileMetadata::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void FileMetadata::Clear() {
+// @@protoc_insertion_point(message_clear_start:viam.app.v1.FileMetadata)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  versions_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* FileMetadata::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_versions(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<10>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* FileMetadata::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:viam.app.v1.FileMetadata)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_versions_size()); i < n; i++) {
+    const auto& repfield = this->_internal_versions(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(1, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:viam.app.v1.FileMetadata)
+  return target;
+}
+
+size_t FileMetadata::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:viam.app.v1.FileMetadata)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];
+  total_size += 1UL * this->_internal_versions_size();
+  for (const auto& msg : this->versions_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData FileMetadata::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    FileMetadata::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*FileMetadata::GetClassData() const { return &_class_data_; }
+
+void FileMetadata::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message* to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+  static_cast<FileMetadata *>(to)->MergeFrom(
+      static_cast<const FileMetadata &>(from));
+}
+
+
+void FileMetadata::MergeFrom(const FileMetadata& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:viam.app.v1.FileMetadata)
+  GOOGLE_DCHECK_NE(&from, this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  versions_.MergeFrom(from.versions_);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void FileMetadata::CopyFrom(const FileMetadata& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:viam.app.v1.FileMetadata)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool FileMetadata::IsInitialized() const {
+  return true;
+}
+
+void FileMetadata::InternalSwap(FileMetadata* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  versions_.InternalSwap(&other->versions_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata FileMetadata::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
+      file_level_metadata_app_2fv1_2fapp_2eproto[206]);
+}
+
+// ===================================================================
+
 class MLTrainingVersion::_Internal {
  public:
   static const ::PROTOBUF_NAMESPACE_ID::Timestamp& created_on(const MLTrainingVersion* msg);
@@ -56266,7 +56739,7 @@ void MLTrainingVersion::InternalSwap(MLTrainingVersion* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata MLTrainingVersion::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[205]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[207]);
 }
 
 // ===================================================================
@@ -56570,7 +57043,7 @@ void MLTrainingMetadata::InternalSwap(MLTrainingMetadata* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata MLTrainingMetadata::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[206]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[208]);
 }
 
 // ===================================================================
@@ -56813,7 +57286,7 @@ void DeprecatedStatus::InternalSwap(DeprecatedStatus* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeprecatedStatus::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[207]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[209]);
 }
 
 // ===================================================================
@@ -57104,7 +57577,7 @@ void RegistryItemBilling::InternalSwap(RegistryItemBilling* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegistryItemBilling::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[208]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[210]);
 }
 
 // ===================================================================
@@ -57287,7 +57760,7 @@ void RegistryItemCostByResource::InternalSwap(RegistryItemCostByResource* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata RegistryItemCostByResource::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[209]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[211]);
 }
 
 // ===================================================================
@@ -57298,6 +57771,7 @@ class RegistryItem::_Internal {
   static const ::viam::app::v1::ModuleMetadata& module_metadata(const RegistryItem* msg);
   static const ::viam::app::v1::MLModelMetadata& ml_model_metadata(const RegistryItem* msg);
   static const ::viam::app::v1::MLTrainingMetadata& ml_training_metadata(const RegistryItem* msg);
+  static const ::viam::app::v1::FileMetadata& file_metadata(const RegistryItem* msg);
   static const ::PROTOBUF_NAMESPACE_ID::Timestamp& created_at(const RegistryItem* msg);
   static const ::PROTOBUF_NAMESPACE_ID::Timestamp& updated_at(const RegistryItem* msg);
   static const ::viam::app::v1::DeprecatedStatus& deprecated_status(const RegistryItem* msg);
@@ -57321,6 +57795,10 @@ RegistryItem::_Internal::ml_model_metadata(const RegistryItem* msg) {
 const ::viam::app::v1::MLTrainingMetadata&
 RegistryItem::_Internal::ml_training_metadata(const RegistryItem* msg) {
   return *msg->metadata_.ml_training_metadata_;
+}
+const ::viam::app::v1::FileMetadata&
+RegistryItem::_Internal::file_metadata(const RegistryItem* msg) {
+  return *msg->metadata_.file_metadata_;
 }
 const ::PROTOBUF_NAMESPACE_ID::Timestamp&
 RegistryItem::_Internal::created_at(const RegistryItem* msg) {
@@ -57382,6 +57860,21 @@ void RegistryItem::set_allocated_ml_training_metadata(::viam::app::v1::MLTrainin
     metadata_.ml_training_metadata_ = ml_training_metadata;
   }
   // @@protoc_insertion_point(field_set_allocated:viam.app.v1.RegistryItem.ml_training_metadata)
+}
+void RegistryItem::set_allocated_file_metadata(::viam::app::v1::FileMetadata* file_metadata) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_metadata();
+  if (file_metadata) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(file_metadata);
+    if (message_arena != submessage_arena) {
+      file_metadata = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, file_metadata, submessage_arena);
+    }
+    set_has_file_metadata();
+    metadata_.file_metadata_ = file_metadata;
+  }
+  // @@protoc_insertion_point(field_set_allocated:viam.app.v1.RegistryItem.file_metadata)
 }
 void RegistryItem::clear_created_at() {
   if (GetArenaForAllocation() == nullptr && created_at_ != nullptr) {
@@ -57490,6 +57983,10 @@ RegistryItem::RegistryItem(const RegistryItem& from)
       _internal_mutable_ml_training_metadata()->::viam::app::v1::MLTrainingMetadata::MergeFrom(from._internal_ml_training_metadata());
       break;
     }
+    case kFileMetadata: {
+      _internal_mutable_file_metadata()->::viam::app::v1::FileMetadata::MergeFrom(from._internal_file_metadata());
+      break;
+    }
     case METADATA_NOT_SET: {
       break;
     }
@@ -57577,6 +58074,12 @@ void RegistryItem::clear_metadata() {
     case kMlTrainingMetadata: {
       if (GetArenaForAllocation() == nullptr) {
         delete metadata_.ml_training_metadata_;
+      }
+      break;
+    }
+    case kFileMetadata: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete metadata_.file_metadata_;
       }
       break;
     }
@@ -57800,6 +58303,14 @@ const char* RegistryItem::_InternalParse(const char* ptr, ::_pbi::ParseContext* 
         } else
           goto handle_unusual;
         continue;
+      // .viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];
+      case 20:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 162)) {
+          ptr = ctx->ParseMessage(_internal_mutable_file_metadata(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -57977,6 +58488,13 @@ uint8_t* RegistryItem::_InternalSerialize(
         _Internal::billing(this).GetCachedSize(), target, stream);
   }
 
+  // .viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];
+  if (_internal_has_file_metadata()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(20, _Internal::file_metadata(this),
+        _Internal::file_metadata(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -58120,6 +58638,13 @@ size_t RegistryItem::ByteSizeLong() const {
           *metadata_.ml_training_metadata_);
       break;
     }
+    // .viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];
+    case kFileMetadata: {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *metadata_.file_metadata_);
+      break;
+    }
     case METADATA_NOT_SET: {
       break;
     }
@@ -58210,6 +58735,10 @@ void RegistryItem::MergeFrom(const RegistryItem& from) {
       _internal_mutable_ml_training_metadata()->::viam::app::v1::MLTrainingMetadata::MergeFrom(from._internal_ml_training_metadata());
       break;
     }
+    case kFileMetadata: {
+      _internal_mutable_file_metadata()->::viam::app::v1::FileMetadata::MergeFrom(from._internal_file_metadata());
+      break;
+    }
     case METADATA_NOT_SET: {
       break;
     }
@@ -58271,7 +58800,7 @@ void RegistryItem::InternalSwap(RegistryItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegistryItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[210]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[212]);
 }
 
 // ===================================================================
@@ -58503,7 +59032,7 @@ void GetRegistryItemRequest::InternalSwap(GetRegistryItemRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetRegistryItemRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[211]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[213]);
 }
 
 // ===================================================================
@@ -58690,7 +59219,7 @@ void GetRegistryItemResponse::InternalSwap(GetRegistryItemResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetRegistryItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[212]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[214]);
 }
 
 // ===================================================================
@@ -58962,7 +59491,7 @@ void CreateRegistryItemRequest::InternalSwap(CreateRegistryItemRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateRegistryItemRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[213]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[215]);
 }
 
 // ===================================================================
@@ -59001,7 +59530,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CreateRegistryItemResponse::Ge
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateRegistryItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[214]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[216]);
 }
 
 // ===================================================================
@@ -59676,7 +60205,7 @@ void UpdateRegistryItemRequest::InternalSwap(UpdateRegistryItemRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateRegistryItemRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[215]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[217]);
 }
 
 // ===================================================================
@@ -59715,7 +60244,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*UpdateRegistryItemResponse::Ge
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateRegistryItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[216]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[218]);
 }
 
 // ===================================================================
@@ -60396,7 +60925,7 @@ void ListRegistryItemsRequest::InternalSwap(ListRegistryItemsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListRegistryItemsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[217]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[219]);
 }
 
 // ===================================================================
@@ -60574,7 +61103,7 @@ void ListRegistryItemsResponse::InternalSwap(ListRegistryItemsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListRegistryItemsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[218]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[220]);
 }
 
 // ===================================================================
@@ -60769,7 +61298,7 @@ void DeleteRegistryItemRequest::InternalSwap(DeleteRegistryItemRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteRegistryItemRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[219]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[221]);
 }
 
 // ===================================================================
@@ -60808,7 +61337,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*DeleteRegistryItemResponse::Ge
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteRegistryItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[220]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[222]);
 }
 
 // ===================================================================
@@ -61051,7 +61580,7 @@ void RenameRegistryItemRequest::InternalSwap(RenameRegistryItemRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RenameRegistryItemRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[221]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[223]);
 }
 
 // ===================================================================
@@ -61238,7 +61767,7 @@ void RenameRegistryItemResponse::InternalSwap(RenameRegistryItemResponse* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata RenameRegistryItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[222]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[224]);
 }
 
 // ===================================================================
@@ -61481,7 +62010,7 @@ void TransferRegistryItemRequest::InternalSwap(TransferRegistryItemRequest* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata TransferRegistryItemRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[223]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[225]);
 }
 
 // ===================================================================
@@ -61520,7 +62049,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*TransferRegistryItemResponse::
 ::PROTOBUF_NAMESPACE_ID::Metadata TransferRegistryItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[224]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[226]);
 }
 
 // ===================================================================
@@ -61763,7 +62292,7 @@ void DeprecateRegistryItemRequest::InternalSwap(DeprecateRegistryItemRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata DeprecateRegistryItemRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[225]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[227]);
 }
 
 // ===================================================================
@@ -61802,7 +62331,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*DeprecateRegistryItemResponse:
 ::PROTOBUF_NAMESPACE_ID::Metadata DeprecateRegistryItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[226]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[228]);
 }
 
 // ===================================================================
@@ -61997,7 +62526,7 @@ void UndeprecateRegistryItemRequest::InternalSwap(UndeprecateRegistryItemRequest
 ::PROTOBUF_NAMESPACE_ID::Metadata UndeprecateRegistryItemRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[227]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[229]);
 }
 
 // ===================================================================
@@ -62036,7 +62565,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*UndeprecateRegistryItemRespons
 ::PROTOBUF_NAMESPACE_ID::Metadata UndeprecateRegistryItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[228]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[230]);
 }
 
 // ===================================================================
@@ -62279,7 +62808,7 @@ void CreateModuleRequest::InternalSwap(CreateModuleRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateModuleRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[229]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[231]);
 }
 
 // ===================================================================
@@ -62522,7 +63051,7 @@ void CreateModuleResponse::InternalSwap(CreateModuleResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateModuleResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[230]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[232]);
 }
 
 // ===================================================================
@@ -63077,7 +63606,7 @@ void UpdateModuleRequest::InternalSwap(UpdateModuleRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateModuleRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[231]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[233]);
 }
 
 // ===================================================================
@@ -63260,7 +63789,7 @@ void AllowedOrgIDs::InternalSwap(AllowedOrgIDs* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AllowedOrgIDs::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[232]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[234]);
 }
 
 // ===================================================================
@@ -63743,7 +64272,7 @@ void App::InternalSwap(App* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata App::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[233]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[235]);
 }
 
 // ===================================================================
@@ -63938,7 +64467,7 @@ void UpdateModuleResponse::InternalSwap(UpdateModuleResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateModuleResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[234]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[236]);
 }
 
 // ===================================================================
@@ -64340,7 +64869,7 @@ void UpdateModuleMetadata::InternalSwap(UpdateModuleMetadata* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateModuleMetadata::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[235]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[237]);
 }
 
 // ===================================================================
@@ -64589,7 +65118,7 @@ void UpdateMLModelMetadata::InternalSwap(UpdateMLModelMetadata* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateMLModelMetadata::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[236]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[238]);
 }
 
 // ===================================================================
@@ -64860,7 +65389,7 @@ void UpdateMLTrainingMetadata::InternalSwap(UpdateMLTrainingMetadata* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateMLTrainingMetadata::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[237]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[239]);
 }
 
 // ===================================================================
@@ -65300,7 +65829,7 @@ void Model::InternalSwap(Model* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Model::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[238]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[240]);
 }
 
 // ===================================================================
@@ -65629,7 +66158,7 @@ void ModuleFileInfo::InternalSwap(ModuleFileInfo* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ModuleFileInfo::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[239]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[241]);
 }
 
 // ===================================================================
@@ -65898,7 +66427,7 @@ void UploadModuleFileRequest::InternalSwap(UploadModuleFileRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UploadModuleFileRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[240]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[242]);
 }
 
 // ===================================================================
@@ -66093,7 +66622,7 @@ void UploadModuleFileResponse::InternalSwap(UploadModuleFileResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UploadModuleFileResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[241]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[243]);
 }
 
 // ===================================================================
@@ -66325,7 +66854,7 @@ void GetModuleRequest::InternalSwap(GetModuleRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetModuleRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[242]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[244]);
 }
 
 // ===================================================================
@@ -66512,7 +67041,7 @@ void GetModuleResponse::InternalSwap(GetModuleResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetModuleResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[243]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[245]);
 }
 
 // ===================================================================
@@ -67343,7 +67872,7 @@ void Module::InternalSwap(Module* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Module::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[244]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[246]);
 }
 
 // ===================================================================
@@ -67851,7 +68380,7 @@ void VersionHistory::InternalSwap(VersionHistory* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata VersionHistory::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[245]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[247]);
 }
 
 // ===================================================================
@@ -68094,7 +68623,7 @@ void Uploads::InternalSwap(Uploads* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Uploads::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[246]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[248]);
 }
 
 // ===================================================================
@@ -68338,7 +68867,7 @@ void ListModulesRequest::InternalSwap(ListModulesRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListModulesRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[247]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[249]);
 }
 
 // ===================================================================
@@ -68516,7 +69045,7 @@ void ListModulesResponse::InternalSwap(ListModulesResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListModulesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[248]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[250]);
 }
 
 // ===================================================================
@@ -68807,7 +69336,7 @@ void DeprecateRegistryItemVersionRequest::InternalSwap(DeprecateRegistryItemVers
 ::PROTOBUF_NAMESPACE_ID::Metadata DeprecateRegistryItemVersionRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[249]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[251]);
 }
 
 // ===================================================================
@@ -68846,7 +69375,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*DeprecateRegistryItemVersionRe
 ::PROTOBUF_NAMESPACE_ID::Metadata DeprecateRegistryItemVersionResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[250]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[252]);
 }
 
 // ===================================================================
@@ -69089,7 +69618,7 @@ void UndeprecateRegistryItemVersionRequest::InternalSwap(UndeprecateRegistryItem
 ::PROTOBUF_NAMESPACE_ID::Metadata UndeprecateRegistryItemVersionRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[251]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[253]);
 }
 
 // ===================================================================
@@ -69128,7 +69657,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*UndeprecateRegistryItemVersion
 ::PROTOBUF_NAMESPACE_ID::Metadata UndeprecateRegistryItemVersionResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[252]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[254]);
 }
 
 // ===================================================================
@@ -69323,7 +69852,7 @@ void GetUserIDByEmailRequest::InternalSwap(GetUserIDByEmailRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetUserIDByEmailRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[253]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[255]);
 }
 
 // ===================================================================
@@ -69518,7 +70047,7 @@ void GetUserIDByEmailResponse::InternalSwap(GetUserIDByEmailResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetUserIDByEmailResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[254]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[256]);
 }
 
 // ===================================================================
@@ -69713,7 +70242,7 @@ void ListOrganizationsByUserRequest::InternalSwap(ListOrganizationsByUserRequest
 ::PROTOBUF_NAMESPACE_ID::Metadata ListOrganizationsByUserRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[255]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[257]);
 }
 
 // ===================================================================
@@ -70130,7 +70659,7 @@ void OrgDetails::InternalSwap(OrgDetails* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata OrgDetails::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[256]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[258]);
 }
 
 // ===================================================================
@@ -70308,7 +70837,7 @@ void ListOrganizationsByUserResponse::InternalSwap(ListOrganizationsByUserRespon
 ::PROTOBUF_NAMESPACE_ID::Metadata ListOrganizationsByUserResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[257]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[259]);
 }
 
 // ===================================================================
@@ -70682,7 +71211,7 @@ void SearchOrganizationsRequest::InternalSwap(SearchOrganizationsRequest* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata SearchOrganizationsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[258]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[260]);
 }
 
 // ===================================================================
@@ -70860,7 +71389,7 @@ void SearchOrganizationsResponse::InternalSwap(SearchOrganizationsResponse* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata SearchOrganizationsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[259]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[261]);
 }
 
 // ===================================================================
@@ -71088,7 +71617,7 @@ void CreateKeyRequest::InternalSwap(CreateKeyRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateKeyRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[260]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[262]);
 }
 
 // ===================================================================
@@ -71331,7 +71860,7 @@ void CreateKeyResponse::InternalSwap(CreateKeyResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateKeyResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[261]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[263]);
 }
 
 // ===================================================================
@@ -71526,7 +72055,7 @@ void DeleteKeyRequest::InternalSwap(DeleteKeyRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteKeyRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[262]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[264]);
 }
 
 // ===================================================================
@@ -71565,7 +72094,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*DeleteKeyResponse::GetClassDat
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteKeyResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[263]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[265]);
 }
 
 // ===================================================================
@@ -71808,7 +72337,7 @@ void RenameKeyRequest::InternalSwap(RenameKeyRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RenameKeyRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[264]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[266]);
 }
 
 // ===================================================================
@@ -72051,7 +72580,7 @@ void RenameKeyResponse::InternalSwap(RenameKeyResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RenameKeyResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[265]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[267]);
 }
 
 // ===================================================================
@@ -72438,7 +72967,7 @@ void AuthorizationDetails::InternalSwap(AuthorizationDetails* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AuthorizationDetails::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[266]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[268]);
 }
 
 // ===================================================================
@@ -72658,7 +73187,7 @@ void APIKeyWithAuthorizations::InternalSwap(APIKeyWithAuthorizations* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata APIKeyWithAuthorizations::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[267]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[269]);
 }
 
 // ===================================================================
@@ -72853,7 +73382,7 @@ void ListKeysRequest::InternalSwap(ListKeysRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListKeysRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[268]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[270]);
 }
 
 // ===================================================================
@@ -73031,7 +73560,7 @@ void ListKeysResponse::InternalSwap(ListKeysResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListKeysResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[269]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[271]);
 }
 
 // ===================================================================
@@ -73226,7 +73755,7 @@ void RotateKeyRequest::InternalSwap(RotateKeyRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RotateKeyRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[270]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[272]);
 }
 
 // ===================================================================
@@ -73469,7 +73998,7 @@ void RotateKeyResponse::InternalSwap(RotateKeyResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RotateKeyResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[271]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[273]);
 }
 
 // ===================================================================
@@ -73664,7 +74193,7 @@ void CreateKeyFromExistingKeyAuthorizationsRequest::InternalSwap(CreateKeyFromEx
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateKeyFromExistingKeyAuthorizationsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[272]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[274]);
 }
 
 // ===================================================================
@@ -73907,7 +74436,7 @@ void CreateKeyFromExistingKeyAuthorizationsResponse::InternalSwap(CreateKeyFromE
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateKeyFromExistingKeyAuthorizationsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[273]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[275]);
 }
 
 // ===================================================================
@@ -74150,7 +74679,7 @@ void GetAppContentRequest::InternalSwap(GetAppContentRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetAppContentRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[274]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[276]);
 }
 
 // ===================================================================
@@ -74456,7 +74985,7 @@ void GetAppContentResponse::InternalSwap(GetAppContentResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetAppContentResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[275]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[277]);
 }
 
 // ===================================================================
@@ -74694,7 +75223,7 @@ void OrganizationSetLogoRequest::InternalSwap(OrganizationSetLogoRequest* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata OrganizationSetLogoRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[276]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[278]);
 }
 
 // ===================================================================
@@ -74733,7 +75262,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*OrganizationSetLogoResponse::G
 ::PROTOBUF_NAMESPACE_ID::Metadata OrganizationSetLogoResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[277]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[279]);
 }
 
 // ===================================================================
@@ -74928,7 +75457,7 @@ void OrganizationGetLogoRequest::InternalSwap(OrganizationGetLogoRequest* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata OrganizationGetLogoRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[278]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[280]);
 }
 
 // ===================================================================
@@ -75123,7 +75652,7 @@ void OrganizationGetLogoResponse::InternalSwap(OrganizationGetLogoResponse* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata OrganizationGetLogoResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[279]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[281]);
 }
 
 // ===================================================================
@@ -75318,7 +75847,7 @@ void EnableAuthServiceRequest::InternalSwap(EnableAuthServiceRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata EnableAuthServiceRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[280]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[282]);
 }
 
 // ===================================================================
@@ -75357,7 +75886,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*EnableAuthServiceResponse::Get
 ::PROTOBUF_NAMESPACE_ID::Metadata EnableAuthServiceResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[281]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[283]);
 }
 
 // ===================================================================
@@ -75552,7 +76081,7 @@ void DisableAuthServiceRequest::InternalSwap(DisableAuthServiceRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DisableAuthServiceRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[282]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[284]);
 }
 
 // ===================================================================
@@ -75591,7 +76120,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*DisableAuthServiceResponse::Ge
 ::PROTOBUF_NAMESPACE_ID::Metadata DisableAuthServiceResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[283]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[285]);
 }
 
 // ===================================================================
@@ -75876,7 +76405,7 @@ void CreateOAuthAppRequest::InternalSwap(CreateOAuthAppRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateOAuthAppRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[284]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[286]);
 }
 
 // ===================================================================
@@ -76119,7 +76648,7 @@ void CreateOAuthAppResponse::InternalSwap(CreateOAuthAppResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateOAuthAppResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[285]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[287]);
 }
 
 // ===================================================================
@@ -76362,7 +76891,7 @@ void ReadOAuthAppRequest::InternalSwap(ReadOAuthAppRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ReadOAuthAppRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[286]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[288]);
 }
 
 // ===================================================================
@@ -76647,7 +77176,7 @@ void ReadOAuthAppResponse::InternalSwap(ReadOAuthAppResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ReadOAuthAppResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[287]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[289]);
 }
 
 // ===================================================================
@@ -76980,7 +77509,7 @@ void UpdateOAuthAppRequest::InternalSwap(UpdateOAuthAppRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateOAuthAppRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[288]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[290]);
 }
 
 // ===================================================================
@@ -77019,7 +77548,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*UpdateOAuthAppResponse::GetCla
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateOAuthAppResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[289]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[291]);
 }
 
 // ===================================================================
@@ -77262,7 +77791,7 @@ void DeleteOAuthAppRequest::InternalSwap(DeleteOAuthAppRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteOAuthAppRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[290]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[292]);
 }
 
 // ===================================================================
@@ -77301,7 +77830,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*DeleteOAuthAppResponse::GetCla
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteOAuthAppResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[291]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[293]);
 }
 
 // ===================================================================
@@ -77496,7 +78025,7 @@ void ListOAuthAppsRequest::InternalSwap(ListOAuthAppsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListOAuthAppsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[292]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[294]);
 }
 
 // ===================================================================
@@ -77679,7 +78208,7 @@ void ListOAuthAppsResponse::InternalSwap(ListOAuthAppsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListOAuthAppsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[293]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[295]);
 }
 
 // ===================================================================
@@ -78114,7 +78643,7 @@ void CreateOAuthAppUserRequest::InternalSwap(CreateOAuthAppUserRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateOAuthAppUserRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[294]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[296]);
 }
 
 // ===================================================================
@@ -78453,7 +78982,7 @@ void CreateOAuthAppUserResponse::InternalSwap(CreateOAuthAppUserResponse* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateOAuthAppUserResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[295]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[297]);
 }
 
 // ===================================================================
@@ -78906,7 +79435,7 @@ void OAuthConfig::InternalSwap(OAuthConfig* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata OAuthConfig::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[296]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[298]);
 }
 
 // ===================================================================
@@ -79149,7 +79678,7 @@ void GetAppBrandingRequest::InternalSwap(GetAppBrandingRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetAppBrandingRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[297]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[299]);
 }
 
 // ===================================================================
@@ -79163,7 +79692,7 @@ void TextOverrides_FieldsEntry_DoNotUse::MergeFrom(const TextOverrides_FieldsEnt
 ::PROTOBUF_NAMESPACE_ID::Metadata TextOverrides_FieldsEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[298]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[300]);
 }
 
 // ===================================================================
@@ -79374,7 +79903,7 @@ void TextOverrides::InternalSwap(TextOverrides* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata TextOverrides::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[299]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[301]);
 }
 
 // ===================================================================
@@ -79388,7 +79917,7 @@ void GetAppBrandingResponse_TextCustomizationsEntry_DoNotUse::MergeFrom(const Ge
 ::PROTOBUF_NAMESPACE_ID::Metadata GetAppBrandingResponse_TextCustomizationsEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[300]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[302]);
 }
 
 // ===================================================================
@@ -79734,7 +80263,7 @@ void GetAppBrandingResponse::InternalSwap(GetAppBrandingResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetAppBrandingResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[301]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[303]);
 }
 
 // ===================================================================
@@ -79921,7 +80450,7 @@ void AppCustomizations::InternalSwap(AppCustomizations* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AppCustomizations::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[302]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[304]);
 }
 
 // ===================================================================
@@ -80189,7 +80718,7 @@ void MachinePickerCustomizations::InternalSwap(MachinePickerCustomizations* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata MachinePickerCustomizations::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[303]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[305]);
 }
 
 // ===================================================================
@@ -80480,7 +81009,7 @@ void UploadDevicePushTokenRequest::InternalSwap(UploadDevicePushTokenRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata UploadDevicePushTokenRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[304]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[306]);
 }
 
 // ===================================================================
@@ -80519,7 +81048,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*UploadDevicePushTokenResponse:
 ::PROTOBUF_NAMESPACE_ID::Metadata UploadDevicePushTokenResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[305]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[307]);
 }
 
 // ===================================================================
@@ -80762,7 +81291,7 @@ void DeleteDevicePushTokenRequest::InternalSwap(DeleteDevicePushTokenRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteDevicePushTokenRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[306]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[308]);
 }
 
 // ===================================================================
@@ -80801,7 +81330,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*DeleteDevicePushTokenResponse:
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteDevicePushTokenResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[307]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[309]);
 }
 
 // ===================================================================
@@ -80996,7 +81525,7 @@ void GetDevicePushTokensRequest::InternalSwap(GetDevicePushTokensRequest* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata GetDevicePushTokensRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[308]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[310]);
 }
 
 // ===================================================================
@@ -81179,7 +81708,7 @@ void GetDevicePushTokensResponse::InternalSwap(GetDevicePushTokensResponse* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata GetDevicePushTokensResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[309]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[311]);
 }
 
 // ===================================================================
@@ -81470,7 +81999,7 @@ void SetFirebaseConfigRequest::InternalSwap(SetFirebaseConfigRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SetFirebaseConfigRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[310]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[312]);
 }
 
 // ===================================================================
@@ -81509,7 +82038,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SetFirebaseConfigResponse::Get
 ::PROTOBUF_NAMESPACE_ID::Metadata SetFirebaseConfigResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[311]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[313]);
 }
 
 // ===================================================================
@@ -81704,7 +82233,7 @@ void GetFirebaseConfigRequest::InternalSwap(GetFirebaseConfigRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetFirebaseConfigRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[312]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[314]);
 }
 
 // ===================================================================
@@ -81899,7 +82428,7 @@ void GetFirebaseConfigResponse::InternalSwap(GetFirebaseConfigResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetFirebaseConfigResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[313]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[315]);
 }
 
 // ===================================================================
@@ -82142,7 +82671,7 @@ void DeleteFirebaseConfigRequest::InternalSwap(DeleteFirebaseConfigRequest* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteFirebaseConfigRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[314]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[316]);
 }
 
 // ===================================================================
@@ -82181,7 +82710,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*DeleteFirebaseConfigResponse::
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteFirebaseConfigResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_app_2fv1_2fapp_2eproto_getter, &descriptor_table_app_2fv1_2fapp_2eproto_once,
-      file_level_metadata_app_2fv1_2fapp_2eproto[315]);
+      file_level_metadata_app_2fv1_2fapp_2eproto[317]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -83008,6 +83537,14 @@ Arena::CreateMaybeMessage< ::viam::app::v1::MLModelVersion >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::viam::app::v1::MLModelMetadata*
 Arena::CreateMaybeMessage< ::viam::app::v1::MLModelMetadata >(Arena* arena) {
   return Arena::CreateMessageInternal< ::viam::app::v1::MLModelMetadata >(arena);
+}
+template<> PROTOBUF_NOINLINE ::viam::app::v1::FileVersion*
+Arena::CreateMaybeMessage< ::viam::app::v1::FileVersion >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::viam::app::v1::FileVersion >(arena);
+}
+template<> PROTOBUF_NOINLINE ::viam::app::v1::FileMetadata*
+Arena::CreateMaybeMessage< ::viam::app::v1::FileMetadata >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::viam::app::v1::FileMetadata >(arena);
 }
 template<> PROTOBUF_NOINLINE ::viam::app::v1::MLTrainingVersion*
 Arena::CreateMaybeMessage< ::viam::app::v1::MLTrainingVersion >(Arena* arena) {

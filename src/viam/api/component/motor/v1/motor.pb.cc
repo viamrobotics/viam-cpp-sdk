@@ -548,7 +548,7 @@ const char descriptor_table_protodef_component_2fmotor_2fv1_2fmotor_2eproto[] PR
   "\001(\001R\010position\022\033\n\tis_moving\030\004 \001(\010R\010isMovi"
   "ng\"%\n\017IsMovingRequest\022\022\n\004name\030\001 \001(\tR\004nam"
   "e\"/\n\020IsMovingResponse\022\033\n\tis_moving\030\001 \001(\010"
-  "R\010isMoving2\271\017\n\014MotorService\022\226\001\n\010SetPower"
+  "R\010isMoving2\311\020\n\014MotorService\022\226\001\n\010SetPower"
   "\022(.viam.component.motor.v1.SetPowerReque"
   "st\032).viam.component.motor.v1.SetPowerRes"
   "ponse\"5\240\222)\001\202\323\344\223\002+\032)/viam/api/v1/componen"
@@ -597,9 +597,13 @@ const char descriptor_table_protodef_component_2fmotor_2fv1_2fmotor_2eproto[] PR
   "\224\001\n\rGetGeometries\022$.viam.common.v1.GetGe"
   "ometriesRequest\032%.viam.common.v1.GetGeom"
   "etriesResponse\"6\202\323\344\223\0020\022./viam/api/v1/com"
-  "ponent/motor/{name}/geometriesBA\n\033com.vi"
-  "am.component.motor.v1Z\"go.viam.com/api/c"
-  "omponent/motor/v1b\006proto3"
+  "ponent/motor/{name}/geometries\022\215\001\n\013Get3D"
+  "Models\022\".viam.common.v1.Get3DModelsReque"
+  "st\032#.viam.common.v1.Get3DModelsResponse\""
+  "5\202\323\344\223\002/\022-/viam/api/v1/component/motor/{n"
+  "ame}/3d_modelsBA\n\033com.viam.component.mot"
+  "or.v1Z\"go.viam.com/api/component/motor/v"
+  "1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_component_2fmotor_2fv1_2fmotor_2eproto_deps[3] = {
   &::descriptor_table_common_2fv1_2fcommon_2eproto,
@@ -608,7 +612,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_component_2fmotor_2
 };
 static ::_pbi::once_flag descriptor_table_component_2fmotor_2fv1_2fmotor_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_component_2fmotor_2fv1_2fmotor_2eproto = {
-    false, false, 3665, descriptor_table_protodef_component_2fmotor_2fv1_2fmotor_2eproto,
+    false, false, 3809, descriptor_table_protodef_component_2fmotor_2fv1_2fmotor_2eproto,
     "component/motor/v1/motor.proto",
     &descriptor_table_component_2fmotor_2fv1_2fmotor_2eproto_once, descriptor_table_component_2fmotor_2fv1_2fmotor_2eproto_deps, 3, 21,
     schemas, file_default_instances, TableStruct_component_2fmotor_2fv1_2fmotor_2eproto::offsets,
