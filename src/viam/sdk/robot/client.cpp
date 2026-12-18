@@ -443,6 +443,7 @@ void RobotClient::check_connection() {
                     RobotService::NewStub(viam_channel_.channel()), viam_channel_);
                 refresh();
                 connected = true;
+                break;
             } catch (const std::exception& e) {
                 viam_channel_.close();
                 if (closed_within(reconnect_every)) {
@@ -451,7 +452,9 @@ void RobotClient::check_connection() {
             }
         }
         if (!connected) {
-            close();
+            VIAM_SDK_LOG(error) << "Unable to reconnect to machine at address " << uri
+                                << "; no longer checking connection";
+            return;
         }
     }
 }
