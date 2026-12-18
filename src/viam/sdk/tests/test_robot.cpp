@@ -1,5 +1,7 @@
 #include <algorithm>
+#include <chrono>
 #include <memory>
+#include <optional>
 #include <ostream>
 #include <typeinfo>
 #include <unordered_set>
@@ -35,7 +37,8 @@ BOOST_AUTO_TEST_SUITE(test_robot)
 // has multiple mock resources and gives the passed in test case access to both
 // the robot client and the mock robot service.
 template <typename F>
-void robot_client_to_mocks_pipeline(F&& test_case) {
+void robot_client_to_mocks_pipeline(F&& test_case,
+                                    const Options& options = Options(0, std::nullopt)) {
     // Create a ResourceManager. Add a few mock resources to the
     // ResourceManager. Create a Server. Create a MockRobotService from the
     // ResourceManager and Server. Start the Server.
@@ -51,7 +54,7 @@ void robot_client_to_mocks_pipeline(F&& test_case) {
     // in-process gRPC channel.
     auto test_server = TestServer(server);
     auto grpc_channel = test_server.grpc_in_process_channel();
-    auto client = RobotClient::with_channel(ViamChannel(grpc_channel), Options(0, std::nullopt));
+    auto client = RobotClient::with_channel(ViamChannel(grpc_channel), options);
 
     // Run the passed-in test case on the created stack and give access to the
     // created RobotClient and MockRobotService.
@@ -266,6 +269,16 @@ BOOST_AUTO_TEST_CASE(test_stop_all) {
             client->stop_all();
             BOOST_CHECK_EQUAL(motor->get_power_status().power_pct, 0.0);
         });
+}
+
+BOOST_AUTO_TEST_CASE(test_close_interrupts_interval_waits) {
+    const std::chrono::seconds interval{60};
+    Options options(static_cast<unsigned int>(interval.count()), std::nullopt);
+    options.set_check_every_interval(interval);
+
+    const auto start = std::chrono::steady_clock::now();
+    robot_client_to_mocks_pipeline([](std::shared_ptr<RobotClient>, MockRobotService&) {}, options);
+    BOOST_CHECK(std::chrono::steady_clock::now() - start < interval / 2);
 }
 
 BOOST_AUTO_TEST_CASE(test_get_resource) {

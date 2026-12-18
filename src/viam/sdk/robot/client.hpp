@@ -3,7 +3,9 @@
 /// @brief gRPC client implementation for a `robot`.
 #pragma once
 
-#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <mutex>
 #include <string>
 #include <thread>
 
@@ -317,10 +319,13 @@ class RobotClient {
     void refresh_every();
     void check_connection();
 
+    bool closed_within(std::chrono::milliseconds interval);
+
     std::thread refresh_thread_;
     std::thread check_connection_thread_;
-    std::atomic<bool> should_refresh_;
-    std::atomic<bool> should_check_connection_;
+    std::mutex closed_mutex_;
+    std::condition_variable closed_cv_;
+    bool closed_{false};
     std::chrono::seconds refresh_interval_;
     std::chrono::seconds check_every_interval_;
     std::chrono::seconds reconnect_every_interval_;
