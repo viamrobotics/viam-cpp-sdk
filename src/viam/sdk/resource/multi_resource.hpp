@@ -23,20 +23,10 @@ namespace sdk {
 /// @brief Type-erased view of a resource which serves several APIs under one name.
 class MultiResourceBase {
    public:
-    /// @brief The part of a multi-API resource which serves a single API.
-    struct subresource {
-        std::reference_wrapper<Resource> resource;
-
-        /// @brief Returns the API which `resource` serves.
-        API api() const {
-            return resource.get().api();
-        }
-    };
-
     virtual ~MultiResourceBase();
 
-    /// @brief Returns one entry per API served.
-    virtual std::vector<subresource> subresources() = 0;
+    /// @brief Returns one part per API served, each serving only its own `api()`.
+    virtual std::vector<std::reference_wrapper<Resource>> subresources() = 0;
 
     /// @brief Returns the resource as a `Stoppable`, or null if no part of it is one.
     /// @remark Where several parts are `Stoppable`, registration requires a single `stop` override
@@ -47,7 +37,7 @@ class MultiResourceBase {
 /// @brief Returns the parts of @p resource, one per API served.
 /// @param resource Any resource, including any single part of a `MultiResourceBase`.
 /// @return The subresources of a `MultiResourceBase`, otherwise one entry for @p resource itself.
-std::vector<MultiResourceBase::subresource> subresources_of(Resource& resource);
+std::vector<std::reference_wrapper<Resource>> subresources_of(Resource& resource);
 
 /// @brief Reports the APIs served by @p resource.
 /// @return One API per entry of `subresources_of(*resource)`.
@@ -66,8 +56,8 @@ std::shared_ptr<T> as_type(const std::shared_ptr<Resource>& resource) {
         return nullptr;
     }
 
-    for (const MultiResourceBase::subresource& sub : subresources_of(*resource)) {
-        if (auto* typed = dynamic_cast<T*>(&sub.resource.get())) {
+    for (Resource& part : subresources_of(*resource)) {
+        if (auto* typed = dynamic_cast<T*>(&part)) {
             return {resource, typed};
         }
     }
@@ -138,8 +128,8 @@ class MultiResource : public MultiResourceBase, public R, public Rs... {
         return R::name();
     }
 
-    std::vector<subresource> subresources() override {
-        return {subresource_for<R>(), subresource_for<Rs>()...};
+    std::vector<std::reference_wrapper<Resource>> subresources() override {
+        return {part<R>(), part<Rs>()...};
     }
 
     Stoppable* stoppable() override {
@@ -158,9 +148,8 @@ class MultiResource : public MultiResourceBase, public R, public Rs... {
 
    private:
     template <typename Base>
-    subresource subresource_for() {
-        Base* base = this;
-        return {*base};
+    Resource& part() {
+        return static_cast<Base&>(*this);
     }
 };
 

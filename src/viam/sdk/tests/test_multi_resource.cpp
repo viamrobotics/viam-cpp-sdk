@@ -113,8 +113,8 @@ BOOST_AUTO_TEST_CASE(test_helpers_on_multi_resource) {
 
         const auto subs = subresources_of(*part);
         BOOST_REQUIRE_EQUAL(subs.size(), 2);
-        BOOST_CHECK(&subs[0].resource.get() == sensor_part.get());
-        BOOST_CHECK(&subs[1].resource.get() == servo_part.get());
+        BOOST_CHECK(&subs[0].get() == sensor_part.get());
+        BOOST_CHECK(&subs[1].get() == servo_part.get());
 
         BOOST_CHECK(as_type<Sensor>(part).get() == multi.get());
         BOOST_CHECK(as_type<Servo>(part).get() == multi.get());
@@ -132,7 +132,7 @@ BOOST_AUTO_TEST_CASE(test_helpers_on_single_api_resource) {
 
     const auto subs = subresources_of(*motor);
     BOOST_REQUIRE_EQUAL(subs.size(), 1);
-    BOOST_CHECK(&subs[0].resource.get() == motor.get());
+    BOOST_CHECK(&subs[0].get() == motor.get());
 
     BOOST_CHECK(as_type<Motor>(motor));
     BOOST_CHECK(!as_type<Sensor>(motor));

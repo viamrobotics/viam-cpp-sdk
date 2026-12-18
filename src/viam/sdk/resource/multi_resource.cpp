@@ -5,12 +5,12 @@ namespace sdk {
 
 MultiResourceBase::~MultiResourceBase() = default;
 
-std::vector<MultiResourceBase::subresource> subresources_of(Resource& resource) {
+std::vector<std::reference_wrapper<Resource>> subresources_of(Resource& resource) {
     if (auto* multi = dynamic_cast<MultiResourceBase*>(&resource)) {
         return multi->subresources();
     }
 
-    return {{resource}};
+    return {resource};
 }
 
 Stoppable* stoppable_of(Resource& resource) {
@@ -23,8 +23,8 @@ Stoppable* stoppable_of(Resource& resource) {
 
 std::vector<API> apis_of(const std::shared_ptr<Resource>& resource) {
     std::vector<API> apis;
-    for (const MultiResourceBase::subresource& sub : subresources_of(*resource)) {
-        apis.push_back(sub.api());
+    for (const Resource& part : subresources_of(*resource)) {
+        apis.push_back(part.api());
     }
     return apis;
 }

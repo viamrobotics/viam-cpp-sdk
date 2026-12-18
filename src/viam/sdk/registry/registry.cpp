@@ -116,9 +116,9 @@ ModelRegistration::throw_on_null(
 }
 
 Resource& ModelRegistration::subresource_serving(MultiResourceBase& multi, const API& api) {
-    for (const MultiResourceBase::subresource& sub : multi.subresources()) {
-        if (sub.api() == api) {
-            return sub.resource;
+    for (Resource& part : multi.subresources()) {
+        if (part.api() == api) {
+            return part;
         }
     }
 

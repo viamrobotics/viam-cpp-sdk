@@ -65,8 +65,8 @@ void Server::add_resource(std::shared_ptr<Resource> resource,
     }
 
     std::vector<std::shared_ptr<Resource>> parts;
-    for (const MultiResourceBase::subresource& sub : subresources_of(*resource)) {
-        parts.emplace_back(resource, &sub.resource.get());
+    for (Resource& part : subresources_of(*resource)) {
+        parts.emplace_back(resource, &part);
     }
 
     for (const auto& part : parts) {
