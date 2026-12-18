@@ -41,7 +41,7 @@ grpc::Status SummationServer::Sum(grpc::ServerContext* context,
                               "Called [Summation::Sum] without a request");
     };
 
-    auto rs = ResourceServer::resource_manager()->resource(request->name());
+    auto rs = ResourceServer::resource_manager()->resource({API::get<Summation>(), "", request->name()});
     if (!rs) {
         return grpc::Status(grpc::UNKNOWN, "resource not found: " + request->name());
     }

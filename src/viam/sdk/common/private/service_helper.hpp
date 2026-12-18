@@ -56,7 +56,8 @@ class ServiceHelper : public ServiceHelperBase {
         if (!request_) {
             return failNoRequest();
         }
-        const auto resource = rs_->resource_manager()->resource<ServiceType>(request_->name());
+        const auto resource = rs_->resource_manager()->template resource<ServiceType>(
+            {API::get<ServiceType>(), "", request_->name()});
         if (!resource) {
             return failNoResource(request_->name());
         }

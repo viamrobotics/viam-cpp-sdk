@@ -12,6 +12,9 @@ namespace sdk {
 
 class Resource;
 
+template <typename R, typename... Rs>
+class MultiResource;
+
 using Dependencies = std::unordered_map<Name, std::shared_ptr<Resource>>;
 
 namespace log_detail {
@@ -66,6 +69,12 @@ namespace log_detail {
 // Resource.
 struct logger_access {
     static LogSource& logger(const Resource&);
+
+    // All parts of a MultiResource share one log channel.
+    template <typename R, typename... Rs>
+    static LogSource& logger(const MultiResource<R, Rs...>& multi) {
+        return logger(static_cast<const R&>(multi));
+    }
 };
 
 }  // namespace log_detail

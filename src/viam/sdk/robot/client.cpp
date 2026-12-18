@@ -588,7 +588,7 @@ std::shared_ptr<Resource> RobotClient::resource_by_name(const Name& name) {
     if (name == FrameSystem::public_name()) {
         return std::make_shared<sdk::impl::FrameSystemClient>(name.name(), viam_channel_);
     }
-    return resource_manager_.resource(name.name());
+    return resource_manager_.resource(name);
 }
 
 void RobotClient::stop_all() {

@@ -63,6 +63,9 @@ jobs:
       - name: Module test
         run: etc/module_test/entrypoint.sh
 
+      - name: Multi-API module test
+        run: etc/module_test/multi_entrypoint.sh
+
       - name: Check standalone examples compile
         run: |
           cmake -B build-standalone-cmake -S src/viam/examples/project/cmake \

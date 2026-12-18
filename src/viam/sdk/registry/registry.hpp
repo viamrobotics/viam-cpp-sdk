@@ -3,10 +3,17 @@
 /// @brief Defines the resource registry and associated types.
 #pragma once
 
+#include <concepts>
+#include <functional>
+#include <memory>
 #include <string>
+#include <type_traits>
+#include <utility>
+#include <vector>
 
 #include <viam/sdk/common/grpc_fwd.hpp>
 #include <viam/sdk/config/resource.hpp>
+#include <viam/sdk/resource/multi_resource.hpp>
 #include <viam/sdk/resource/resource.hpp>
 #include <viam/sdk/resource/resource_api.hpp>
 #include <viam/sdk/resource/resource_manager.hpp>
@@ -64,6 +71,30 @@ class ResourceClientRegistration {
                                                         const ViamChannel& channel) const = 0;
 };
 
+namespace registry_detail {
+
+template <typename F>
+using constructed_type =
+    typename std::invoke_result_t<F&, Dependencies, ResourceConfig>::element_type;
+
+/// Satisfied by a callable taking `(Dependencies, ResourceConfig)` whose result converts to a
+/// `shared_ptr` to a type derived from `Resource`.
+template <typename F>
+concept returns_resource_pointer =
+    std::is_base_of_v<Resource, constructed_type<F>> &&
+    std::convertible_to<std::invoke_result_t<F&, Dependencies, ResourceConfig>,
+                        std::shared_ptr<constructed_type<F>>>;
+
+/// Not satisfied only by a type with several `Stoppable` bases and no accessible `stop` override
+/// of its own, where each base could stop differently.
+/// Registrations passing an `API` are not checked; removal then stops only the first such base.
+template <typename T>
+concept unambiguously_stoppable =
+    !std::is_base_of_v<Stoppable, T> || std::convertible_to<T*, Stoppable*> ||
+    requires(T& resource, const ProtoStruct& extra) { resource.stop(extra); };
+
+}  // namespace registry_detail
+
 // TODO(RSDK-6616): instead of std::functions, consider making these functions
 // virtual
 /// @class ModelRegistration
@@ -81,10 +112,37 @@ class ModelRegistration {
         std::function<std::shared_ptr<Resource>(Dependencies, ResourceConfig)> constructor,
         std::function<std::vector<std::string>(ResourceConfig)> validator);
 
-    const API& api() const;
+    /// @brief Registers a model under every API served by the type which @p constructor returns.
+    /// @param model The model to register.
+    /// @param constructor Callable taking `(Dependencies, ResourceConfig)` and returning a smart
+    /// pointer to the concrete resource type. A type derived from one API class is registered
+    /// under that API; a type derived from `MultiResource` under each of its APIs.
+    /// @remark Does not compile if the pointee is `Resource` itself; use the overload taking an
+    /// `API` for that.
+    template <registry_detail::returns_resource_pointer F>
+    ModelRegistration(Model model, F constructor)
+        : ModelRegistration(std::move(model), std::move(constructor), default_validator) {}
+
+    /// @copydoc ModelRegistration(Model, F)
+    /// @param validator Validates a config and returns the resource's implicit dependencies.
+    template <registry_detail::returns_resource_pointer F>
+    ModelRegistration(Model model,
+                      F constructor,
+                      std::function<std::vector<std::string>(ResourceConfig)> validator)
+        : construct_resource(erase_constructor(std::move(constructor))),
+          validate(std::move(validator)),
+          model_(std::move(model)),
+          apis_(apis_served_by<registry_detail::constructed_type<F>>()) {}
+
+    [[deprecated("use apis()")]] const API& api() const;
+
+    /// @brief Returns every API this model is registered under.
+    const std::vector<API>& apis() const;
     const Model& model() const;
 
     /// @brief Constructs a resource from a map of dependencies and a resource config.
+    /// @remark For a multi-API registration the result points at the part of the resource which
+    /// serves the API of the config.
     std::function<std::shared_ptr<Resource>(Dependencies, ResourceConfig)> construct_resource;
 
     /// @brief Validates a resource config.
@@ -96,10 +154,55 @@ class ModelRegistration {
     // default_validator is the default validator for all models if no validator
     // is provided in construction. No dependencies are returned.
     Model model_;
-    API api_;
+    std::vector<API> apis_;
     static std::vector<std::string> default_validator(ResourceConfig) {
         return {};
     };
+
+    template <typename T>
+    static std::vector<API> apis_served_by() {
+        if constexpr (std::is_base_of_v<MultiResourceBase, T>) {
+            return T::apis();
+        } else {
+            return {multi_resource_detail::api_of<T>()};
+        }
+    }
+
+    template <typename F>
+    static std::function<std::shared_ptr<Resource>(Dependencies, ResourceConfig)> erase_constructor(
+        F constructor) {
+        using T = registry_detail::constructed_type<F>;
+
+        static_assert(registry_detail::unambiguously_stoppable<T>,
+                      "a resource with several Stoppable bases must publicly override "
+                      "stop(const ProtoStruct&) in its most derived class");
+
+        if constexpr (std::is_base_of_v<MultiResourceBase, T>) {
+            return throw_on_null(
+                [constructor = std::move(constructor)](
+                    Dependencies deps, ResourceConfig cfg) mutable -> std::shared_ptr<Resource> {
+                    const API api = cfg.api();
+                    const std::shared_ptr<T> multi = constructor(std::move(deps), std::move(cfg));
+                    if (!multi) {
+                        return nullptr;
+                    }
+                    return {multi, &subresource_serving(*multi, api)};
+                });
+        } else {
+            return throw_on_null(
+                [constructor = std::move(constructor)](
+                    Dependencies deps, ResourceConfig cfg) mutable -> std::shared_ptr<Resource> {
+                    return constructor(std::move(deps), std::move(cfg));
+                });
+        }
+    }
+
+    /// @return A wrapper of @p constructor which throws `Exception` where it returns null.
+    static std::function<std::shared_ptr<Resource>(Dependencies, ResourceConfig)> throw_on_null(
+        std::function<std::shared_ptr<Resource>(Dependencies, ResourceConfig)> constructor);
+
+    /// @throws `Exception` if @p multi does not serve @p api.
+    static Resource& subresource_serving(MultiResourceBase& multi, const API& api);
 };
 
 /// @class Registry
@@ -111,7 +214,7 @@ class Registry {
 
     /// @brief Registers a resource with the Registry.
     /// @param resource An object containing resource registration information.
-    /// @throws `Exception` if the resource has already been registered.
+    /// @throws `Exception` if the model has already been registered, under any API.
     void register_model(std::shared_ptr<const ModelRegistration> resource);
 
     /// @brief Lookup a given registered resource.
