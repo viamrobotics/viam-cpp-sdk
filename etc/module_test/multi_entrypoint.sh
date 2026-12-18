@@ -6,12 +6,13 @@ set -eux
 # build/install/bin. Requires a viam-server with multi-API resource support.
 
 SERVER_PORT=8080
+CONFIG=build/multi_config.json
 
 viam-server -version
 
 echo "Starting viam-server..."
-TICKS_PER_ROTATION=100 envsubst < etc/module_test/multi_config.json.in > multi_config.json
-viam-server -allow-insecure-creds --config multi_config.json &
+TICKS_PER_ROTATION=100 envsubst < etc/module_test/multi_config.json.in > "$CONFIG"
+viam-server -allow-insecure-creds --config "$CONFIG" &
 SERVER_PID=$!
 
 if ! ps -p $SERVER_PID; then
@@ -57,9 +58,9 @@ run_client_until_success() {
 ./build/install/bin/multi_module_client 100
 
 echo "Removing the resource..."
-envsubst < etc/module_test/multi_config_removed.json.in > multi_config.json
+envsubst < etc/module_test/multi_config_removed.json.in > "$CONFIG"
 run_client_until_success absent
 
 echo "Adding the resource back with a different config..."
-TICKS_PER_ROTATION=200 envsubst < etc/module_test/multi_config.json.in > multi_config.json
+TICKS_PER_ROTATION=200 envsubst < etc/module_test/multi_config.json.in > "$CONFIG"
 run_client_until_success 200
