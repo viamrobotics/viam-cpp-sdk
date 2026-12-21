@@ -206,10 +206,14 @@ void module_to_mock_parent_pipeline(const Model& model, F&& test_case) {
 }
 
 grpc::Status add_resource(viam::module::v1::ModuleService::StubInterface& stub,
-                          const ResourceConfig& cfg) {
+                          const ResourceConfig& cfg,
+                          const std::vector<Name>& dependencies = {}) {
     grpc::ClientContext ctx;
     viam::module::v1::AddResourceRequest request;
     *request.mutable_config() = to_proto(cfg);
+    for (const Name& dependency : dependencies) {
+        request.add_dependencies(dependency.to_string());
+    }
     viam::module::v1::AddResourceResponse response;
     return stub.AddResource(&ctx, request, &response);
 }
@@ -250,37 +254,18 @@ BOOST_AUTO_TEST_CASE(test_framesystem_seeded_into_dependencies) {
                                   robot::mock_get_pose_response("world"));
             };
 
-            {
-                grpc::ClientContext ctx;
-                viam::module::v1::AddResourceRequest request;
-                *request.mutable_config() = to_proto(cfg);
-                request.add_dependencies(motor_name.to_string());
-                viam::module::v1::AddResourceResponse response;
-                const auto status = stub.AddResource(&ctx, request, &response);
-                BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
-            }
+            auto status = add_resource(stub, cfg, {motor_name});
+            BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
 
             auto constructed = DepsSensor::constructed();
             BOOST_REQUIRE_EQUAL(constructed.size(), 1);
             check_deps(constructed.back());
 
-            {
-                grpc::ClientContext ctx;
-                viam::module::v1::RemoveResourceRequest request;
-                request.set_name(cfg.resource_name().to_string());
-                viam::module::v1::RemoveResourceResponse response;
-                const auto status = stub.RemoveResource(&ctx, request, &response);
-                BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
-            }
-            {
-                grpc::ClientContext ctx;
-                viam::module::v1::AddResourceRequest request;
-                *request.mutable_config() = to_proto(cfg);
-                request.add_dependencies(motor_name.to_string());
-                viam::module::v1::AddResourceResponse response;
-                const auto status = stub.AddResource(&ctx, request, &response);
-                BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
-            }
+            status = remove_resource(stub, cfg.resource_name());
+            BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
+
+            status = add_resource(stub, cfg, {motor_name});
+            BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
 
             constructed = DepsSensor::constructed();
             BOOST_REQUIRE_EQUAL(constructed.size(), 2);
@@ -317,32 +302,15 @@ BOOST_AUTO_TEST_CASE(test_resource_log_channel) {
                 BOOST_CHECK_EQUAL(live.front(), expected);
             };
 
-            {
-                grpc::ClientContext ctx;
-                viam::module::v1::AddResourceRequest request;
-                *request.mutable_config() = to_proto(cfg);
-                viam::module::v1::AddResourceResponse response;
-                const auto status = stub.AddResource(&ctx, request, &response);
-                BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
-            }
+            auto status = add_resource(stub, cfg);
+            BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
             check_channel(1);
 
-            {
-                grpc::ClientContext ctx;
-                viam::module::v1::RemoveResourceRequest request;
-                request.set_name(cfg.resource_name().to_string());
-                viam::module::v1::RemoveResourceResponse response;
-                const auto status = stub.RemoveResource(&ctx, request, &response);
-                BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
-            }
-            {
-                grpc::ClientContext ctx;
-                viam::module::v1::AddResourceRequest request;
-                *request.mutable_config() = to_proto(cfg);
-                viam::module::v1::AddResourceResponse response;
-                const auto status = stub.AddResource(&ctx, request, &response);
-                BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
-            }
+            status = remove_resource(stub, cfg.resource_name());
+            BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
+
+            status = add_resource(stub, cfg);
+            BOOST_REQUIRE_MESSAGE(status.ok(), status.error_message());
             check_channel(2);
         });
 }
