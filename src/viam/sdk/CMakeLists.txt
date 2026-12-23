@@ -143,6 +143,7 @@ target_sources(viamsdk
     referenceframe/frame.cpp
     referenceframe/kinematics_model_table.cpp
     registry/registry.cpp
+    resource/multi_resource.cpp
     resource/resource.cpp
     resource/resource_api.cpp
     resource/resource_manager.cpp
@@ -223,6 +224,7 @@ target_sources(viamsdk
       ../../viam/sdk/referenceframe/frame.hpp
       ../../viam/sdk/referenceframe/kinematics_model_table.hpp
       ../../viam/sdk/registry/registry.hpp
+      ../../viam/sdk/resource/multi_resource.hpp
       ../../viam/sdk/resource/resource.hpp
       ../../viam/sdk/resource/resource_api.hpp
       ../../viam/sdk/resource/resource_manager.hpp

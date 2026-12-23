@@ -61,7 +61,8 @@ AudioOutServer::AudioOutServer(std::shared_ptr<ResourceManager> manager)
 
     std::shared_ptr<AudioOut> audio_out;
     try {
-        audio_out = resource_manager()->resource<AudioOut>(init.name());
+        audio_out =
+            resource_manager()->resource<AudioOut>({API::get<AudioOut>(), "", init.name()});
     } catch (const std::exception& e) {
         return span_guard.commit(::grpc::Status(::grpc::StatusCode::NOT_FOUND, e.what()));
     }

@@ -14,5 +14,6 @@
 
 add_subdirectory(tflite)
 add_subdirectory(simple)
+add_subdirectory(multi)
 add_subdirectory(complex)
 add_subdirectory(audioin)

@@ -149,7 +149,7 @@ ArmServer::ArmServer(std::shared_ptr<ResourceManager> manager)
         // looks the resource up before running the method body and fails
         // `NOT_FOUND` when the name does not resolve (it does not separately
         // special-case a missing name).
-        const auto arm = resource_manager()->resource<Arm>(first.name());
+        const auto arm = resource_manager()->resource<Arm>({API::get<Arm>(), "", first.name()});
         if (!arm) {
             return span_guard.commit(::grpc::Status(
                 ::grpc::StatusCode::NOT_FOUND,

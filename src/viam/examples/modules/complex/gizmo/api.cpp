@@ -41,7 +41,7 @@ grpc::Status GizmoServer::DoOne(grpc::ServerContext* context,
                             "Called [Gizmo::DoOne] without a request");
     };
 
-    auto rg = resource_manager()->resource(request->name());
+    auto rg = resource_manager()->resource({API::get<Gizmo>(), "", request->name()});
     if (!rg) {
         return grpc::Status(grpc::UNKNOWN, "resource not found: " + request->name());
     }
@@ -74,7 +74,7 @@ grpc::Status GizmoServer::DoOneClientStream(grpc::ServerContext* context,
         gizmo_name = curr_req.name();
     }
 
-    auto rg = ResourceServer::resource_manager()->resource(gizmo_name);
+    auto rg = ResourceServer::resource_manager()->resource({API::get<Gizmo>(), "", gizmo_name});
     if (!rg) {
         return grpc::Status(grpc::UNKNOWN, "resource not found: " + gizmo_name);
     }
@@ -95,7 +95,7 @@ grpc::Status GizmoServer::DoOneServerStream(grpc::ServerContext* context,
                             "Called [Gizmo::DoOneServerStream] without a request");
     };
 
-    auto rg = ResourceServer::resource_manager()->resource(request->name());
+    auto rg = ResourceServer::resource_manager()->resource({API::get<Gizmo>(), "", request->name()});
     if (!rg) {
         return grpc::Status(grpc::UNKNOWN, "resource not found: " + request->name());
     }
@@ -132,7 +132,7 @@ grpc::Status GizmoServer::DoOneBiDiStream(
         gizmo_name = curr_req.name();
     }
 
-    auto rg = ResourceServer::resource_manager()->resource(gizmo_name);
+    auto rg = ResourceServer::resource_manager()->resource({API::get<Gizmo>(), "", gizmo_name});
     if (!rg) {
         return grpc::Status(grpc::UNKNOWN, "resource not found: " + gizmo_name);
     }
@@ -156,7 +156,7 @@ grpc::Status GizmoServer::DoTwo(::grpc::ServerContext* context,
                             "Called [Gizmo::DoTwo] without a request");
     };
 
-    auto rg = ResourceServer::resource_manager()->resource(request->name());
+    auto rg = ResourceServer::resource_manager()->resource({API::get<Gizmo>(), "", request->name()});
     if (!rg) {
         return grpc::Status(grpc::UNKNOWN, "resource not found: " + request->name());
     }
