@@ -200,6 +200,7 @@ RobotClient::package_status from_proto_impl<PackageStatus>::operator()(
     ps.version = proto->version();
     ps.bytes_downloaded = proto->bytes_downloaded();
     ps.total_bytes = proto->total_bytes();
+    ps.consecutive_failures = proto->consecutive_failures();
     return ps;
 }
 
