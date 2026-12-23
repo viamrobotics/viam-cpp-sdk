@@ -1533,7 +1533,9 @@ PROTOBUF_CONSTEXPR APIKey::APIKey(
   : id_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
   , key_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
   , name_(&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{})
-  , created_on_(nullptr){}
+  , created_on_(nullptr)
+  , last_used_(nullptr)
+  , _oneof_case_{}{}
 struct APIKeyDefaultTypeInternal {
   PROTOBUF_CONSTEXPR APIKeyDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -5282,16 +5284,27 @@ const uint32_t TableStruct_app_2fv1_2fapp_2eproto::offsets[] PROTOBUF_SECTION_VA
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::GetRobotAPIKeysRequest, robot_id_),
-  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::APIKey, _has_bits_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::APIKey, _internal_metadata_),
   ~0u,  // no _extensions_
-  ~0u,  // no _oneof_case_
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::APIKey, _oneof_case_[0]),
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::APIKey, id_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::APIKey, key_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::APIKey, name_),
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::APIKey, created_on_),
+  ::_pbi::kInvalidFieldOffsetTag,
+  ::_pbi::kInvalidFieldOffsetTag,
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::APIKey, last_used_),
+  PROTOBUF_FIELD_OFFSET(::viam::app::v1::APIKey, created_by_),
+  ~0u,
+  ~0u,
+  ~0u,
+  ~0u,
+  ~0u,
+  ~0u,
+  0,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::viam::app::v1::GetRobotAPIKeysResponse, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -7303,209 +7316,209 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 995, -1, -1, sizeof(::viam::app::v1::UpdateRobotPartMetadataRequest)},
   { 1003, -1, -1, sizeof(::viam::app::v1::UpdateRobotPartMetadataResponse)},
   { 1009, -1, -1, sizeof(::viam::app::v1::GetRobotAPIKeysRequest)},
-  { 1016, -1, -1, sizeof(::viam::app::v1::APIKey)},
-  { 1026, -1, -1, sizeof(::viam::app::v1::GetRobotAPIKeysResponse)},
-  { 1033, -1, -1, sizeof(::viam::app::v1::DeleteRobotPartResponse)},
-  { 1039, 1060, -1, sizeof(::viam::app::v1::Fragment)},
-  { 1075, -1, -1, sizeof(::viam::app::v1::FragmentHistoryEntry)},
-  { 1087, -1, -1, sizeof(::viam::app::v1::FragmentRevision)},
-  { 1095, -1, -1, sizeof(::viam::app::v1::FragmentTag)},
-  { 1103, -1, -1, sizeof(::viam::app::v1::FragmentError)},
-  { 1112, 1123, -1, sizeof(::viam::app::v1::FragmentUsage)},
-  { 1128, 1136, -1, sizeof(::viam::app::v1::FragmentImport_VariablesEntry_DoNotUse)},
-  { 1138, 1149, -1, sizeof(::viam::app::v1::FragmentImport)},
-  { 1154, -1, -1, sizeof(::viam::app::v1::ResolvedFragment)},
-  { 1164, -1, -1, sizeof(::viam::app::v1::ListFragmentsRequest)},
-  { 1173, -1, -1, sizeof(::viam::app::v1::ListFragmentsResponse)},
-  { 1181, 1190, -1, sizeof(::viam::app::v1::GetFragmentRequest)},
-  { 1193, -1, -1, sizeof(::viam::app::v1::GetFragmentResponse)},
-  { 1203, 1213, -1, sizeof(::viam::app::v1::CreateFragmentRequest)},
-  { 1217, -1, -1, sizeof(::viam::app::v1::CreateFragmentResponse)},
-  { 1224, 1237, -1, sizeof(::viam::app::v1::UpdateFragmentRequest)},
-  { 1244, -1, -1, sizeof(::viam::app::v1::UpdateFragmentResponse)},
-  { 1251, -1, -1, sizeof(::viam::app::v1::DeleteFragmentRequest)},
-  { 1258, -1, -1, sizeof(::viam::app::v1::DeleteFragmentResponse)},
-  { 1264, 1273, -1, sizeof(::viam::app::v1::GetFragmentHistoryRequest)},
-  { 1276, -1, -1, sizeof(::viam::app::v1::GetFragmentHistoryResponse)},
-  { 1284, -1, -1, sizeof(::viam::app::v1::GetFragmentUsageRequest)},
-  { 1291, -1, -1, sizeof(::viam::app::v1::GetFragmentUsageResponse)},
-  { 1298, -1, -1, sizeof(::viam::app::v1::SetFragmentTagRequest)},
-  { 1307, -1, -1, sizeof(::viam::app::v1::SetFragmentTagResponse)},
-  { 1314, -1, -1, sizeof(::viam::app::v1::DeleteFragmentTagRequest)},
-  { 1322, -1, -1, sizeof(::viam::app::v1::DeleteFragmentTagResponse)},
-  { 1329, -1, -1, sizeof(::viam::app::v1::ListRobotsRequest)},
-  { 1336, -1, -1, sizeof(::viam::app::v1::ListRobotsForLocationsRequest)},
-  { 1343, -1, -1, sizeof(::viam::app::v1::ListRobotsForOrgRequest)},
-  { 1350, 1358, -1, sizeof(::viam::app::v1::AdditionalFragment)},
-  { 1360, 1368, -1, sizeof(::viam::app::v1::ListNestedFragmentsRequest)},
-  { 1370, -1, -1, sizeof(::viam::app::v1::ListNestedFragmentsResponse)},
-  { 1378, -1, -1, sizeof(::viam::app::v1::ListMachineFragmentsRequest)},
-  { 1387, -1, -1, sizeof(::viam::app::v1::ListMachineFragmentsResponse)},
-  { 1395, 1405, -1, sizeof(::viam::app::v1::ListMachineSummariesRequest)},
-  { 1409, -1, -1, sizeof(::viam::app::v1::ListMachineSummariesResponse)},
-  { 1416, -1, -1, sizeof(::viam::app::v1::LocationSummary)},
-  { 1425, -1, -1, sizeof(::viam::app::v1::MachineSummary)},
-  { 1434, -1, -1, sizeof(::viam::app::v1::FragmentSummary)},
-  { 1442, -1, -1, sizeof(::viam::app::v1::ViamServerVersion)},
-  { 1451, -1, -1, sizeof(::viam::app::v1::ViamAgentVersion)},
-  { 1460, 1480, -1, sizeof(::viam::app::v1::PartSummary)},
-  { 1494, -1, -1, sizeof(::viam::app::v1::ListRobotsResponse)},
-  { 1501, -1, -1, sizeof(::viam::app::v1::ListRobotsForLocationsResponse)},
-  { 1508, -1, -1, sizeof(::viam::app::v1::ListRobotsForOrgResponse)},
-  { 1515, -1, -1, sizeof(::viam::app::v1::NewRobotRequest)},
-  { 1523, -1, -1, sizeof(::viam::app::v1::NewRobotResponse)},
-  { 1530, -1, -1, sizeof(::viam::app::v1::UpdateRobotRequest)},
-  { 1539, -1, -1, sizeof(::viam::app::v1::UpdateRobotResponse)},
-  { 1546, -1, -1, sizeof(::viam::app::v1::DeleteRobotRequest)},
-  { 1553, -1, -1, sizeof(::viam::app::v1::DeleteRobotResponse)},
-  { 1559, -1, -1, sizeof(::viam::app::v1::FavoriteMachine)},
-  { 1568, -1, -1, sizeof(::viam::app::v1::AddFavoriteMachineRequest)},
-  { 1575, -1, -1, sizeof(::viam::app::v1::AddFavoriteMachineResponse)},
-  { 1581, -1, -1, sizeof(::viam::app::v1::RemoveFavoriteMachineRequest)},
-  { 1588, -1, -1, sizeof(::viam::app::v1::RemoveFavoriteMachineResponse)},
-  { 1594, -1, -1, sizeof(::viam::app::v1::ListFavoriteMachinesRequest)},
-  { 1600, -1, -1, sizeof(::viam::app::v1::ListFavoriteMachinesResponse)},
-  { 1607, -1, -1, sizeof(::viam::app::v1::GetRobotMetadataRequest)},
-  { 1614, -1, -1, sizeof(::viam::app::v1::GetRobotMetadataResponse)},
-  { 1621, -1, -1, sizeof(::viam::app::v1::UpdateRobotMetadataRequest)},
-  { 1629, -1, -1, sizeof(::viam::app::v1::UpdateRobotMetadataResponse)},
-  { 1635, -1, -1, sizeof(::viam::app::v1::MarkPartAsMainRequest)},
-  { 1642, -1, -1, sizeof(::viam::app::v1::MarkPartAsMainResponse)},
-  { 1648, -1, -1, sizeof(::viam::app::v1::MarkPartForRestartRequest)},
-  { 1655, -1, -1, sizeof(::viam::app::v1::MarkPartForRestartResponse)},
-  { 1661, -1, -1, sizeof(::viam::app::v1::CreateRobotPartSecretRequest)},
-  { 1668, -1, -1, sizeof(::viam::app::v1::CreateRobotPartSecretResponse)},
-  { 1675, -1, -1, sizeof(::viam::app::v1::DeleteRobotPartSecretRequest)},
-  { 1683, -1, -1, sizeof(::viam::app::v1::DeleteRobotPartSecretResponse)},
-  { 1689, -1, -1, sizeof(::viam::app::v1::Authorization)},
-  { 1702, -1, -1, sizeof(::viam::app::v1::AddRoleRequest)},
-  { 1709, -1, -1, sizeof(::viam::app::v1::AddRoleResponse)},
-  { 1715, -1, -1, sizeof(::viam::app::v1::RemoveRoleRequest)},
-  { 1722, -1, -1, sizeof(::viam::app::v1::RemoveRoleResponse)},
-  { 1728, -1, -1, sizeof(::viam::app::v1::ChangeRoleRequest)},
-  { 1736, -1, -1, sizeof(::viam::app::v1::ChangeRoleResponse)},
-  { 1742, -1, -1, sizeof(::viam::app::v1::ListAuthorizationsRequest)},
-  { 1750, -1, -1, sizeof(::viam::app::v1::ListAuthorizationsResponse)},
-  { 1757, -1, -1, sizeof(::viam::app::v1::CheckPermissionsRequest)},
-  { 1764, -1, -1, sizeof(::viam::app::v1::AuthorizedPermissions)},
-  { 1773, -1, -1, sizeof(::viam::app::v1::CheckPermissionsResponse)},
-  { 1780, 1795, -1, sizeof(::viam::app::v1::ModuleVersion)},
-  { 1804, 1819, -1, sizeof(::viam::app::v1::ModuleMetadata)},
-  { 1828, -1, -1, sizeof(::viam::app::v1::MLModelVersion)},
-  { 1836, -1, -1, sizeof(::viam::app::v1::MLModelMetadata)},
-  { 1847, -1, -1, sizeof(::viam::app::v1::FileVersion)},
-  { 1855, -1, -1, sizeof(::viam::app::v1::FileMetadata)},
-  { 1862, -1, -1, sizeof(::viam::app::v1::MLTrainingVersion)},
-  { 1870, -1, -1, sizeof(::viam::app::v1::MLTrainingMetadata)},
-  { 1881, -1, -1, sizeof(::viam::app::v1::DeprecatedStatus)},
-  { 1889, -1, -1, sizeof(::viam::app::v1::RegistryItemBilling)},
-  { 1898, -1, -1, sizeof(::viam::app::v1::RegistryItemCostByResource)},
-  { 1905, 1932, -1, sizeof(::viam::app::v1::RegistryItem)},
-  { 1952, 1960, -1, sizeof(::viam::app::v1::GetRegistryItemRequest)},
-  { 1962, -1, -1, sizeof(::viam::app::v1::GetRegistryItemResponse)},
-  { 1969, -1, -1, sizeof(::viam::app::v1::CreateRegistryItemRequest)},
-  { 1978, -1, -1, sizeof(::viam::app::v1::CreateRegistryItemResponse)},
-  { 1984, 2001, -1, sizeof(::viam::app::v1::UpdateRegistryItemRequest)},
-  { 2011, -1, -1, sizeof(::viam::app::v1::UpdateRegistryItemResponse)},
-  { 2017, 2035, -1, sizeof(::viam::app::v1::ListRegistryItemsRequest)},
-  { 2047, -1, -1, sizeof(::viam::app::v1::ListRegistryItemsResponse)},
-  { 2054, -1, -1, sizeof(::viam::app::v1::DeleteRegistryItemRequest)},
-  { 2061, -1, -1, sizeof(::viam::app::v1::DeleteRegistryItemResponse)},
-  { 2067, -1, -1, sizeof(::viam::app::v1::RenameRegistryItemRequest)},
-  { 2075, -1, -1, sizeof(::viam::app::v1::RenameRegistryItemResponse)},
-  { 2082, -1, -1, sizeof(::viam::app::v1::TransferRegistryItemRequest)},
-  { 2090, -1, -1, sizeof(::viam::app::v1::TransferRegistryItemResponse)},
-  { 2096, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemRequest)},
-  { 2104, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemResponse)},
-  { 2110, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemRequest)},
-  { 2117, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemResponse)},
-  { 2123, -1, -1, sizeof(::viam::app::v1::CreateModuleRequest)},
-  { 2131, -1, -1, sizeof(::viam::app::v1::CreateModuleResponse)},
-  { 2139, 2154, -1, sizeof(::viam::app::v1::UpdateModuleRequest)},
-  { 2163, -1, -1, sizeof(::viam::app::v1::AllowedOrgIDs)},
-  { 2170, 2183, -1, sizeof(::viam::app::v1::App)},
-  { 2190, -1, -1, sizeof(::viam::app::v1::UpdateModuleResponse)},
-  { 2197, 2209, -1, sizeof(::viam::app::v1::UpdateModuleMetadata)},
-  { 2215, -1, -1, sizeof(::viam::app::v1::UpdateMLModelMetadata)},
-  { 2224, -1, -1, sizeof(::viam::app::v1::UpdateMLTrainingMetadata)},
-  { 2234, 2246, -1, sizeof(::viam::app::v1::Model)},
-  { 2252, -1, -1, sizeof(::viam::app::v1::ModuleFileInfo)},
-  { 2262, -1, -1, sizeof(::viam::app::v1::UploadModuleFileRequest)},
-  { 2271, -1, -1, sizeof(::viam::app::v1::UploadModuleFileResponse)},
-  { 2278, 2286, -1, sizeof(::viam::app::v1::GetModuleRequest)},
-  { 2288, -1, -1, sizeof(::viam::app::v1::GetModuleResponse)},
-  { 2295, 2317, -1, sizeof(::viam::app::v1::Module)},
-  { 2333, 2347, -1, sizeof(::viam::app::v1::VersionHistory)},
-  { 2355, -1, -1, sizeof(::viam::app::v1::Uploads)},
-  { 2363, 2371, -1, sizeof(::viam::app::v1::ListModulesRequest)},
-  { 2373, -1, -1, sizeof(::viam::app::v1::ListModulesResponse)},
-  { 2380, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemVersionRequest)},
-  { 2389, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemVersionResponse)},
-  { 2395, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemVersionRequest)},
-  { 2403, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemVersionResponse)},
-  { 2409, -1, -1, sizeof(::viam::app::v1::GetUserIDByEmailRequest)},
-  { 2416, -1, -1, sizeof(::viam::app::v1::GetUserIDByEmailResponse)},
-  { 2423, -1, -1, sizeof(::viam::app::v1::ListOrganizationsByUserRequest)},
-  { 2430, 2441, -1, sizeof(::viam::app::v1::OrgDetails)},
-  { 2446, -1, -1, sizeof(::viam::app::v1::ListOrganizationsByUserResponse)},
-  { 2453, 2463, -1, sizeof(::viam::app::v1::SearchOrganizationsRequest)},
-  { 2467, -1, -1, sizeof(::viam::app::v1::SearchOrganizationsResponse)},
-  { 2474, -1, -1, sizeof(::viam::app::v1::CreateKeyRequest)},
-  { 2482, -1, -1, sizeof(::viam::app::v1::CreateKeyResponse)},
-  { 2490, -1, -1, sizeof(::viam::app::v1::DeleteKeyRequest)},
-  { 2497, -1, -1, sizeof(::viam::app::v1::DeleteKeyResponse)},
-  { 2503, -1, -1, sizeof(::viam::app::v1::RenameKeyRequest)},
-  { 2511, -1, -1, sizeof(::viam::app::v1::RenameKeyResponse)},
-  { 2519, -1, -1, sizeof(::viam::app::v1::AuthorizationDetails)},
-  { 2530, -1, -1, sizeof(::viam::app::v1::APIKeyWithAuthorizations)},
-  { 2538, -1, -1, sizeof(::viam::app::v1::ListKeysRequest)},
-  { 2545, -1, -1, sizeof(::viam::app::v1::ListKeysResponse)},
-  { 2552, -1, -1, sizeof(::viam::app::v1::RotateKeyRequest)},
-  { 2559, -1, -1, sizeof(::viam::app::v1::RotateKeyResponse)},
-  { 2567, -1, -1, sizeof(::viam::app::v1::CreateKeyFromExistingKeyAuthorizationsRequest)},
-  { 2574, -1, -1, sizeof(::viam::app::v1::CreateKeyFromExistingKeyAuthorizationsResponse)},
-  { 2582, -1, -1, sizeof(::viam::app::v1::GetAppContentRequest)},
-  { 2590, -1, -1, sizeof(::viam::app::v1::GetAppContentResponse)},
-  { 2600, -1, -1, sizeof(::viam::app::v1::OrganizationSetLogoRequest)},
-  { 2608, -1, -1, sizeof(::viam::app::v1::OrganizationSetLogoResponse)},
-  { 2614, -1, -1, sizeof(::viam::app::v1::OrganizationGetLogoRequest)},
-  { 2621, -1, -1, sizeof(::viam::app::v1::OrganizationGetLogoResponse)},
-  { 2628, -1, -1, sizeof(::viam::app::v1::EnableAuthServiceRequest)},
-  { 2635, -1, -1, sizeof(::viam::app::v1::EnableAuthServiceResponse)},
-  { 2641, -1, -1, sizeof(::viam::app::v1::DisableAuthServiceRequest)},
-  { 2648, -1, -1, sizeof(::viam::app::v1::DisableAuthServiceResponse)},
-  { 2654, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppRequest)},
-  { 2663, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppResponse)},
-  { 2671, -1, -1, sizeof(::viam::app::v1::ReadOAuthAppRequest)},
-  { 2679, -1, -1, sizeof(::viam::app::v1::ReadOAuthAppResponse)},
-  { 2688, -1, -1, sizeof(::viam::app::v1::UpdateOAuthAppRequest)},
-  { 2698, -1, -1, sizeof(::viam::app::v1::UpdateOAuthAppResponse)},
-  { 2704, -1, -1, sizeof(::viam::app::v1::DeleteOAuthAppRequest)},
-  { 2712, -1, -1, sizeof(::viam::app::v1::DeleteOAuthAppResponse)},
-  { 2718, -1, -1, sizeof(::viam::app::v1::ListOAuthAppsRequest)},
-  { 2725, -1, -1, sizeof(::viam::app::v1::ListOAuthAppsResponse)},
-  { 2732, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppUserRequest)},
-  { 2744, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppUserResponse)},
-  { 2754, -1, -1, sizeof(::viam::app::v1::OAuthConfig)},
-  { 2768, -1, -1, sizeof(::viam::app::v1::GetAppBrandingRequest)},
-  { 2776, 2784, -1, sizeof(::viam::app::v1::TextOverrides_FieldsEntry_DoNotUse)},
-  { 2786, -1, -1, sizeof(::viam::app::v1::TextOverrides)},
-  { 2793, 2801, -1, sizeof(::viam::app::v1::GetAppBrandingResponse_TextCustomizationsEntry_DoNotUse)},
-  { 2803, 2813, -1, sizeof(::viam::app::v1::GetAppBrandingResponse)},
-  { 2817, -1, -1, sizeof(::viam::app::v1::AppCustomizations)},
-  { 2824, 2832, -1, sizeof(::viam::app::v1::MachinePickerCustomizations)},
-  { 2834, -1, -1, sizeof(::viam::app::v1::UploadDevicePushTokenRequest)},
-  { 2843, -1, -1, sizeof(::viam::app::v1::UploadDevicePushTokenResponse)},
-  { 2849, -1, -1, sizeof(::viam::app::v1::DeleteDevicePushTokenRequest)},
-  { 2857, -1, -1, sizeof(::viam::app::v1::DeleteDevicePushTokenResponse)},
-  { 2863, -1, -1, sizeof(::viam::app::v1::GetDevicePushTokensRequest)},
-  { 2870, -1, -1, sizeof(::viam::app::v1::GetDevicePushTokensResponse)},
-  { 2877, -1, -1, sizeof(::viam::app::v1::SetFirebaseConfigRequest)},
-  { 2886, -1, -1, sizeof(::viam::app::v1::SetFirebaseConfigResponse)},
-  { 2892, -1, -1, sizeof(::viam::app::v1::GetFirebaseConfigRequest)},
-  { 2899, -1, -1, sizeof(::viam::app::v1::GetFirebaseConfigResponse)},
-  { 2906, -1, -1, sizeof(::viam::app::v1::DeleteFirebaseConfigRequest)},
-  { 2914, -1, -1, sizeof(::viam::app::v1::DeleteFirebaseConfigResponse)},
+  { 1016, 1030, -1, sizeof(::viam::app::v1::APIKey)},
+  { 1037, -1, -1, sizeof(::viam::app::v1::GetRobotAPIKeysResponse)},
+  { 1044, -1, -1, sizeof(::viam::app::v1::DeleteRobotPartResponse)},
+  { 1050, 1071, -1, sizeof(::viam::app::v1::Fragment)},
+  { 1086, -1, -1, sizeof(::viam::app::v1::FragmentHistoryEntry)},
+  { 1098, -1, -1, sizeof(::viam::app::v1::FragmentRevision)},
+  { 1106, -1, -1, sizeof(::viam::app::v1::FragmentTag)},
+  { 1114, -1, -1, sizeof(::viam::app::v1::FragmentError)},
+  { 1123, 1134, -1, sizeof(::viam::app::v1::FragmentUsage)},
+  { 1139, 1147, -1, sizeof(::viam::app::v1::FragmentImport_VariablesEntry_DoNotUse)},
+  { 1149, 1160, -1, sizeof(::viam::app::v1::FragmentImport)},
+  { 1165, -1, -1, sizeof(::viam::app::v1::ResolvedFragment)},
+  { 1175, -1, -1, sizeof(::viam::app::v1::ListFragmentsRequest)},
+  { 1184, -1, -1, sizeof(::viam::app::v1::ListFragmentsResponse)},
+  { 1192, 1201, -1, sizeof(::viam::app::v1::GetFragmentRequest)},
+  { 1204, -1, -1, sizeof(::viam::app::v1::GetFragmentResponse)},
+  { 1214, 1224, -1, sizeof(::viam::app::v1::CreateFragmentRequest)},
+  { 1228, -1, -1, sizeof(::viam::app::v1::CreateFragmentResponse)},
+  { 1235, 1248, -1, sizeof(::viam::app::v1::UpdateFragmentRequest)},
+  { 1255, -1, -1, sizeof(::viam::app::v1::UpdateFragmentResponse)},
+  { 1262, -1, -1, sizeof(::viam::app::v1::DeleteFragmentRequest)},
+  { 1269, -1, -1, sizeof(::viam::app::v1::DeleteFragmentResponse)},
+  { 1275, 1284, -1, sizeof(::viam::app::v1::GetFragmentHistoryRequest)},
+  { 1287, -1, -1, sizeof(::viam::app::v1::GetFragmentHistoryResponse)},
+  { 1295, -1, -1, sizeof(::viam::app::v1::GetFragmentUsageRequest)},
+  { 1302, -1, -1, sizeof(::viam::app::v1::GetFragmentUsageResponse)},
+  { 1309, -1, -1, sizeof(::viam::app::v1::SetFragmentTagRequest)},
+  { 1318, -1, -1, sizeof(::viam::app::v1::SetFragmentTagResponse)},
+  { 1325, -1, -1, sizeof(::viam::app::v1::DeleteFragmentTagRequest)},
+  { 1333, -1, -1, sizeof(::viam::app::v1::DeleteFragmentTagResponse)},
+  { 1340, -1, -1, sizeof(::viam::app::v1::ListRobotsRequest)},
+  { 1347, -1, -1, sizeof(::viam::app::v1::ListRobotsForLocationsRequest)},
+  { 1354, -1, -1, sizeof(::viam::app::v1::ListRobotsForOrgRequest)},
+  { 1361, 1369, -1, sizeof(::viam::app::v1::AdditionalFragment)},
+  { 1371, 1379, -1, sizeof(::viam::app::v1::ListNestedFragmentsRequest)},
+  { 1381, -1, -1, sizeof(::viam::app::v1::ListNestedFragmentsResponse)},
+  { 1389, -1, -1, sizeof(::viam::app::v1::ListMachineFragmentsRequest)},
+  { 1398, -1, -1, sizeof(::viam::app::v1::ListMachineFragmentsResponse)},
+  { 1406, 1416, -1, sizeof(::viam::app::v1::ListMachineSummariesRequest)},
+  { 1420, -1, -1, sizeof(::viam::app::v1::ListMachineSummariesResponse)},
+  { 1427, -1, -1, sizeof(::viam::app::v1::LocationSummary)},
+  { 1436, -1, -1, sizeof(::viam::app::v1::MachineSummary)},
+  { 1445, -1, -1, sizeof(::viam::app::v1::FragmentSummary)},
+  { 1453, -1, -1, sizeof(::viam::app::v1::ViamServerVersion)},
+  { 1462, -1, -1, sizeof(::viam::app::v1::ViamAgentVersion)},
+  { 1471, 1491, -1, sizeof(::viam::app::v1::PartSummary)},
+  { 1505, -1, -1, sizeof(::viam::app::v1::ListRobotsResponse)},
+  { 1512, -1, -1, sizeof(::viam::app::v1::ListRobotsForLocationsResponse)},
+  { 1519, -1, -1, sizeof(::viam::app::v1::ListRobotsForOrgResponse)},
+  { 1526, -1, -1, sizeof(::viam::app::v1::NewRobotRequest)},
+  { 1534, -1, -1, sizeof(::viam::app::v1::NewRobotResponse)},
+  { 1541, -1, -1, sizeof(::viam::app::v1::UpdateRobotRequest)},
+  { 1550, -1, -1, sizeof(::viam::app::v1::UpdateRobotResponse)},
+  { 1557, -1, -1, sizeof(::viam::app::v1::DeleteRobotRequest)},
+  { 1564, -1, -1, sizeof(::viam::app::v1::DeleteRobotResponse)},
+  { 1570, -1, -1, sizeof(::viam::app::v1::FavoriteMachine)},
+  { 1579, -1, -1, sizeof(::viam::app::v1::AddFavoriteMachineRequest)},
+  { 1586, -1, -1, sizeof(::viam::app::v1::AddFavoriteMachineResponse)},
+  { 1592, -1, -1, sizeof(::viam::app::v1::RemoveFavoriteMachineRequest)},
+  { 1599, -1, -1, sizeof(::viam::app::v1::RemoveFavoriteMachineResponse)},
+  { 1605, -1, -1, sizeof(::viam::app::v1::ListFavoriteMachinesRequest)},
+  { 1611, -1, -1, sizeof(::viam::app::v1::ListFavoriteMachinesResponse)},
+  { 1618, -1, -1, sizeof(::viam::app::v1::GetRobotMetadataRequest)},
+  { 1625, -1, -1, sizeof(::viam::app::v1::GetRobotMetadataResponse)},
+  { 1632, -1, -1, sizeof(::viam::app::v1::UpdateRobotMetadataRequest)},
+  { 1640, -1, -1, sizeof(::viam::app::v1::UpdateRobotMetadataResponse)},
+  { 1646, -1, -1, sizeof(::viam::app::v1::MarkPartAsMainRequest)},
+  { 1653, -1, -1, sizeof(::viam::app::v1::MarkPartAsMainResponse)},
+  { 1659, -1, -1, sizeof(::viam::app::v1::MarkPartForRestartRequest)},
+  { 1666, -1, -1, sizeof(::viam::app::v1::MarkPartForRestartResponse)},
+  { 1672, -1, -1, sizeof(::viam::app::v1::CreateRobotPartSecretRequest)},
+  { 1679, -1, -1, sizeof(::viam::app::v1::CreateRobotPartSecretResponse)},
+  { 1686, -1, -1, sizeof(::viam::app::v1::DeleteRobotPartSecretRequest)},
+  { 1694, -1, -1, sizeof(::viam::app::v1::DeleteRobotPartSecretResponse)},
+  { 1700, -1, -1, sizeof(::viam::app::v1::Authorization)},
+  { 1713, -1, -1, sizeof(::viam::app::v1::AddRoleRequest)},
+  { 1720, -1, -1, sizeof(::viam::app::v1::AddRoleResponse)},
+  { 1726, -1, -1, sizeof(::viam::app::v1::RemoveRoleRequest)},
+  { 1733, -1, -1, sizeof(::viam::app::v1::RemoveRoleResponse)},
+  { 1739, -1, -1, sizeof(::viam::app::v1::ChangeRoleRequest)},
+  { 1747, -1, -1, sizeof(::viam::app::v1::ChangeRoleResponse)},
+  { 1753, -1, -1, sizeof(::viam::app::v1::ListAuthorizationsRequest)},
+  { 1761, -1, -1, sizeof(::viam::app::v1::ListAuthorizationsResponse)},
+  { 1768, -1, -1, sizeof(::viam::app::v1::CheckPermissionsRequest)},
+  { 1775, -1, -1, sizeof(::viam::app::v1::AuthorizedPermissions)},
+  { 1784, -1, -1, sizeof(::viam::app::v1::CheckPermissionsResponse)},
+  { 1791, 1806, -1, sizeof(::viam::app::v1::ModuleVersion)},
+  { 1815, 1830, -1, sizeof(::viam::app::v1::ModuleMetadata)},
+  { 1839, -1, -1, sizeof(::viam::app::v1::MLModelVersion)},
+  { 1847, -1, -1, sizeof(::viam::app::v1::MLModelMetadata)},
+  { 1858, -1, -1, sizeof(::viam::app::v1::FileVersion)},
+  { 1866, -1, -1, sizeof(::viam::app::v1::FileMetadata)},
+  { 1873, -1, -1, sizeof(::viam::app::v1::MLTrainingVersion)},
+  { 1881, -1, -1, sizeof(::viam::app::v1::MLTrainingMetadata)},
+  { 1892, -1, -1, sizeof(::viam::app::v1::DeprecatedStatus)},
+  { 1900, -1, -1, sizeof(::viam::app::v1::RegistryItemBilling)},
+  { 1909, -1, -1, sizeof(::viam::app::v1::RegistryItemCostByResource)},
+  { 1916, 1943, -1, sizeof(::viam::app::v1::RegistryItem)},
+  { 1963, 1971, -1, sizeof(::viam::app::v1::GetRegistryItemRequest)},
+  { 1973, -1, -1, sizeof(::viam::app::v1::GetRegistryItemResponse)},
+  { 1980, -1, -1, sizeof(::viam::app::v1::CreateRegistryItemRequest)},
+  { 1989, -1, -1, sizeof(::viam::app::v1::CreateRegistryItemResponse)},
+  { 1995, 2012, -1, sizeof(::viam::app::v1::UpdateRegistryItemRequest)},
+  { 2022, -1, -1, sizeof(::viam::app::v1::UpdateRegistryItemResponse)},
+  { 2028, 2046, -1, sizeof(::viam::app::v1::ListRegistryItemsRequest)},
+  { 2058, -1, -1, sizeof(::viam::app::v1::ListRegistryItemsResponse)},
+  { 2065, -1, -1, sizeof(::viam::app::v1::DeleteRegistryItemRequest)},
+  { 2072, -1, -1, sizeof(::viam::app::v1::DeleteRegistryItemResponse)},
+  { 2078, -1, -1, sizeof(::viam::app::v1::RenameRegistryItemRequest)},
+  { 2086, -1, -1, sizeof(::viam::app::v1::RenameRegistryItemResponse)},
+  { 2093, -1, -1, sizeof(::viam::app::v1::TransferRegistryItemRequest)},
+  { 2101, -1, -1, sizeof(::viam::app::v1::TransferRegistryItemResponse)},
+  { 2107, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemRequest)},
+  { 2115, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemResponse)},
+  { 2121, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemRequest)},
+  { 2128, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemResponse)},
+  { 2134, -1, -1, sizeof(::viam::app::v1::CreateModuleRequest)},
+  { 2142, -1, -1, sizeof(::viam::app::v1::CreateModuleResponse)},
+  { 2150, 2165, -1, sizeof(::viam::app::v1::UpdateModuleRequest)},
+  { 2174, -1, -1, sizeof(::viam::app::v1::AllowedOrgIDs)},
+  { 2181, 2194, -1, sizeof(::viam::app::v1::App)},
+  { 2201, -1, -1, sizeof(::viam::app::v1::UpdateModuleResponse)},
+  { 2208, 2220, -1, sizeof(::viam::app::v1::UpdateModuleMetadata)},
+  { 2226, -1, -1, sizeof(::viam::app::v1::UpdateMLModelMetadata)},
+  { 2235, -1, -1, sizeof(::viam::app::v1::UpdateMLTrainingMetadata)},
+  { 2245, 2257, -1, sizeof(::viam::app::v1::Model)},
+  { 2263, -1, -1, sizeof(::viam::app::v1::ModuleFileInfo)},
+  { 2273, -1, -1, sizeof(::viam::app::v1::UploadModuleFileRequest)},
+  { 2282, -1, -1, sizeof(::viam::app::v1::UploadModuleFileResponse)},
+  { 2289, 2297, -1, sizeof(::viam::app::v1::GetModuleRequest)},
+  { 2299, -1, -1, sizeof(::viam::app::v1::GetModuleResponse)},
+  { 2306, 2328, -1, sizeof(::viam::app::v1::Module)},
+  { 2344, 2358, -1, sizeof(::viam::app::v1::VersionHistory)},
+  { 2366, -1, -1, sizeof(::viam::app::v1::Uploads)},
+  { 2374, 2382, -1, sizeof(::viam::app::v1::ListModulesRequest)},
+  { 2384, -1, -1, sizeof(::viam::app::v1::ListModulesResponse)},
+  { 2391, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemVersionRequest)},
+  { 2400, -1, -1, sizeof(::viam::app::v1::DeprecateRegistryItemVersionResponse)},
+  { 2406, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemVersionRequest)},
+  { 2414, -1, -1, sizeof(::viam::app::v1::UndeprecateRegistryItemVersionResponse)},
+  { 2420, -1, -1, sizeof(::viam::app::v1::GetUserIDByEmailRequest)},
+  { 2427, -1, -1, sizeof(::viam::app::v1::GetUserIDByEmailResponse)},
+  { 2434, -1, -1, sizeof(::viam::app::v1::ListOrganizationsByUserRequest)},
+  { 2441, 2452, -1, sizeof(::viam::app::v1::OrgDetails)},
+  { 2457, -1, -1, sizeof(::viam::app::v1::ListOrganizationsByUserResponse)},
+  { 2464, 2474, -1, sizeof(::viam::app::v1::SearchOrganizationsRequest)},
+  { 2478, -1, -1, sizeof(::viam::app::v1::SearchOrganizationsResponse)},
+  { 2485, -1, -1, sizeof(::viam::app::v1::CreateKeyRequest)},
+  { 2493, -1, -1, sizeof(::viam::app::v1::CreateKeyResponse)},
+  { 2501, -1, -1, sizeof(::viam::app::v1::DeleteKeyRequest)},
+  { 2508, -1, -1, sizeof(::viam::app::v1::DeleteKeyResponse)},
+  { 2514, -1, -1, sizeof(::viam::app::v1::RenameKeyRequest)},
+  { 2522, -1, -1, sizeof(::viam::app::v1::RenameKeyResponse)},
+  { 2530, -1, -1, sizeof(::viam::app::v1::AuthorizationDetails)},
+  { 2541, -1, -1, sizeof(::viam::app::v1::APIKeyWithAuthorizations)},
+  { 2549, -1, -1, sizeof(::viam::app::v1::ListKeysRequest)},
+  { 2556, -1, -1, sizeof(::viam::app::v1::ListKeysResponse)},
+  { 2563, -1, -1, sizeof(::viam::app::v1::RotateKeyRequest)},
+  { 2570, -1, -1, sizeof(::viam::app::v1::RotateKeyResponse)},
+  { 2578, -1, -1, sizeof(::viam::app::v1::CreateKeyFromExistingKeyAuthorizationsRequest)},
+  { 2585, -1, -1, sizeof(::viam::app::v1::CreateKeyFromExistingKeyAuthorizationsResponse)},
+  { 2593, -1, -1, sizeof(::viam::app::v1::GetAppContentRequest)},
+  { 2601, -1, -1, sizeof(::viam::app::v1::GetAppContentResponse)},
+  { 2611, -1, -1, sizeof(::viam::app::v1::OrganizationSetLogoRequest)},
+  { 2619, -1, -1, sizeof(::viam::app::v1::OrganizationSetLogoResponse)},
+  { 2625, -1, -1, sizeof(::viam::app::v1::OrganizationGetLogoRequest)},
+  { 2632, -1, -1, sizeof(::viam::app::v1::OrganizationGetLogoResponse)},
+  { 2639, -1, -1, sizeof(::viam::app::v1::EnableAuthServiceRequest)},
+  { 2646, -1, -1, sizeof(::viam::app::v1::EnableAuthServiceResponse)},
+  { 2652, -1, -1, sizeof(::viam::app::v1::DisableAuthServiceRequest)},
+  { 2659, -1, -1, sizeof(::viam::app::v1::DisableAuthServiceResponse)},
+  { 2665, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppRequest)},
+  { 2674, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppResponse)},
+  { 2682, -1, -1, sizeof(::viam::app::v1::ReadOAuthAppRequest)},
+  { 2690, -1, -1, sizeof(::viam::app::v1::ReadOAuthAppResponse)},
+  { 2699, -1, -1, sizeof(::viam::app::v1::UpdateOAuthAppRequest)},
+  { 2709, -1, -1, sizeof(::viam::app::v1::UpdateOAuthAppResponse)},
+  { 2715, -1, -1, sizeof(::viam::app::v1::DeleteOAuthAppRequest)},
+  { 2723, -1, -1, sizeof(::viam::app::v1::DeleteOAuthAppResponse)},
+  { 2729, -1, -1, sizeof(::viam::app::v1::ListOAuthAppsRequest)},
+  { 2736, -1, -1, sizeof(::viam::app::v1::ListOAuthAppsResponse)},
+  { 2743, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppUserRequest)},
+  { 2755, -1, -1, sizeof(::viam::app::v1::CreateOAuthAppUserResponse)},
+  { 2765, -1, -1, sizeof(::viam::app::v1::OAuthConfig)},
+  { 2779, -1, -1, sizeof(::viam::app::v1::GetAppBrandingRequest)},
+  { 2787, 2795, -1, sizeof(::viam::app::v1::TextOverrides_FieldsEntry_DoNotUse)},
+  { 2797, -1, -1, sizeof(::viam::app::v1::TextOverrides)},
+  { 2804, 2812, -1, sizeof(::viam::app::v1::GetAppBrandingResponse_TextCustomizationsEntry_DoNotUse)},
+  { 2814, 2824, -1, sizeof(::viam::app::v1::GetAppBrandingResponse)},
+  { 2828, -1, -1, sizeof(::viam::app::v1::AppCustomizations)},
+  { 2835, 2843, -1, sizeof(::viam::app::v1::MachinePickerCustomizations)},
+  { 2845, -1, -1, sizeof(::viam::app::v1::UploadDevicePushTokenRequest)},
+  { 2854, -1, -1, sizeof(::viam::app::v1::UploadDevicePushTokenResponse)},
+  { 2860, -1, -1, sizeof(::viam::app::v1::DeleteDevicePushTokenRequest)},
+  { 2868, -1, -1, sizeof(::viam::app::v1::DeleteDevicePushTokenResponse)},
+  { 2874, -1, -1, sizeof(::viam::app::v1::GetDevicePushTokensRequest)},
+  { 2881, -1, -1, sizeof(::viam::app::v1::GetDevicePushTokensResponse)},
+  { 2888, -1, -1, sizeof(::viam::app::v1::SetFirebaseConfigRequest)},
+  { 2897, -1, -1, sizeof(::viam::app::v1::SetFirebaseConfigResponse)},
+  { 2903, -1, -1, sizeof(::viam::app::v1::GetFirebaseConfigRequest)},
+  { 2910, -1, -1, sizeof(::viam::app::v1::GetFirebaseConfigResponse)},
+  { 2917, -1, -1, sizeof(::viam::app::v1::DeleteFirebaseConfigRequest)},
+  { 2925, -1, -1, sizeof(::viam::app::v1::DeleteFirebaseConfigResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -8205,1077 +8218,1082 @@ const char descriptor_table_protodef_app_2fv1_2fapp_2eproto[] PROTOBUF_SECTION_V
   "+\n\004data\030\002 \001(\0132\027.google.protobuf.StructR\004"
   "data\"!\n\037UpdateRobotPartMetadataResponse\""
   "3\n\026GetRobotAPIKeysRequest\022\031\n\010robot_id\030\001 "
-  "\001(\tR\007robotId\"y\n\006APIKey\022\016\n\002id\030\001 \001(\tR\002id\022\020"
-  "\n\003key\030\002 \001(\tR\003key\022\022\n\004name\030\003 \001(\tR\004name\0229\n\n"
-  "created_on\030\004 \001(\0132\032.google.protobuf.Times"
-  "tampR\tcreatedOn\"[\n\027GetRobotAPIKeysRespon"
-  "se\022@\n\010api_keys\030\001 \003(\0132%.viam.app.v1.APIKe"
-  "yWithAuthorizationsR\007apiKeys\"\031\n\027DeleteRo"
-  "botPartResponse\"\266\007\n\010Fragment\0223\n\002id\030\001 \001(\t"
-  "B#\232\204\236\003\036bson:\"_id\" json:\"id,omitempty\"R\002i"
-  "d\0220\n\004name\030\002 \001(\tB\034\232\204\236\003\027bson:\"name\" json:\""
-  "name\"R\004name\022Y\n\010fragment\030\003 \001(\0132\027.google.p"
-  "rotobuf.StructB$\232\204\236\003\037bson:\"fragment\" jso"
-  "n:\"fragment\"R\010fragment\022Z\n\022organization_o"
-  "wner\030\004 \001(\tB+\232\204\236\003&bson:\"organization_owne"
-  "r\" json:\"owner\"R\021organizationOwner\0228\n\006pu"
-  "blic\030\005 \001(\010B \232\204\236\003\033bson:\"public\" json:\"pub"
-  "lic\"R\006public\022Q\n\ncreated_on\030\006 \001(\0132\032.googl"
-  "e.protobuf.TimestampB\026\232\204\236\003\021bson:\"created"
-  "_on\"R\tcreatedOn\022+\n\021organization_name\030\007 \001"
-  "(\tR\020organizationName\022(\n\020robot_part_count"
-  "\030\t \001(\005R\016robotPartCount\022-\n\022organization_c"
-  "ount\030\n \001(\005R\021organizationCount\022+\n\022only_us"
-  "ed_by_owner\030\013 \001(\010R\017onlyUsedByOwner\022\?\n\nvi"
-  "sibility\030\014 \001(\0162\037.viam.app.v1.FragmentVis"
-  "ibilityR\nvisibility\022Z\n\014last_updated\030\r \001("
-  "\0132\032.google.protobuf.TimestampB\033\232\204\236\003\026bson"
-  ":\"last_updated_at\"R\013lastUpdated\022\032\n\010revis"
-  "ion\030\016 \001(\tR\010revision\022.\n\020public_namespace\030"
-  "\017 \001(\tH\000R\017publicNamespace\210\001\001\0225\n\024fragment_"
-  "config_json\030\020 \001(\tH\001R\022fragmentConfigJson\210"
-  "\001\001B\023\n\021_public_namespaceB\027\n\025_fragment_con"
-  "fig_json\"\370\003\n\024FragmentHistoryEntry\022@\n\010fra"
-  "gment\030\001 \001(\tB$\232\204\236\003\037bson:\"fragment\" json:\""
-  "fragment\"R\010fragment\022_\n\tedited_on\030\002 \001(\0132\032"
-  ".google.protobuf.TimestampB&\232\204\236\003!bson:\"e"
-  "dited_on\" json:\"edited_on\"R\010editedOn\022C\n\003"
-  "old\030\003 \001(\0132\025.viam.app.v1.FragmentB\032\232\204\236\003\025b"
-  "son:\"old\" json:\"old\"R\003old\022c\n\tedited_by\030\004"
-  " \001(\0132\036.viam.app.v1.AuthenticatorInfoB&\232\204"
-  "\236\003!bson:\"edited_by\" json:\"edited_by\"R\010ed"
-  "itedBy\022@\n\010revision\030\005 \001(\tB$\232\204\236\003\037bson:\"rev"
-  "ision\" json:\"revision\"R\010revision\022Q\n\006conf"
-  "ig\030\006 \001(\0132\027.google.protobuf.StructB \232\204\236\003\033"
-  "bson:\"config\" json:\"config\"R\006config\"i\n\020F"
-  "ragmentRevision\022\032\n\010revision\030\001 \001(\tR\010revis"
-  "ion\0229\n\ncreated_at\030\002 \001(\0132\032.google.protobu"
-  "f.TimestampR\tcreatedAt\";\n\013FragmentTag\022\020\n"
-  "\003tag\030\001 \001(\tR\003tag\022\032\n\010revision\030\002 \001(\tR\010revis"
-  "ion\"\207\001\n\rFragmentError\022=\n\nerror_type\030\001 \001("
-  "\0162\036.viam.app.v1.FragmentErrorTypeR\terror"
-  "Type\022\037\n\013fragment_id\030\002 \001(\tR\nfragmentId\022\026\n"
-  "\006detail\030\003 \001(\tR\006detail\"\324\001\n\rFragmentUsage\022"
-  "\037\n\013fragment_id\030\001 \001(\tR\nfragmentId\022$\n\rorga"
-  "nizations\030\002 \001(\005R\rorganizations\022\032\n\010machin"
-  "es\030\003 \001(\005R\010machines\0225\n\027machines_in_curren"
-  "t_org\030\004 \001(\005R\024machinesInCurrentOrg\022\035\n\007ver"
-  "sion\030\005 \001(\tH\000R\007version\210\001\001B\n\n\010_version\"\343\002\n"
-  "\016FragmentImport\022\037\n\013fragment_id\030\001 \001(\tR\nfr"
-  "agmentId\022\030\n\007version\030\002 \001(\tR\007version\022\033\n\006pr"
-  "efix\030\003 \001(\tH\000R\006prefix\210\001\001\022L\n\tvariables\030\004 \003"
-  "(\0132*.viam.app.v1.FragmentImport.Variable"
-  "sEntryB\002\030\001R\tvariables\022K\n\022fragment_variab"
-  "les\030\005 \001(\0132\027.google.protobuf.StructH\001R\021fr"
-  "agmentVariables\210\001\001\032<\n\016VariablesEntry\022\020\n\003"
-  "key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001"
-  "B\t\n\007_prefixB\025\n\023_fragment_variables\"\303\001\n\020R"
-  "esolvedFragment\022\037\n\013fragment_id\030\001 \001(\tR\nfr"
-  "agmentId\022@\n\017resolved_config\030\002 \001(\0132\027.goog"
-  "le.protobuf.StructR\016resolvedConfig\0220\n\005er"
-  "ror\030\003 \001(\0132\032.viam.app.v1.FragmentErrorR\005e"
-  "rror\022\032\n\010revision\030\004 \001(\tR\010revision\"\262\001\n\024Lis"
-  "tFragmentsRequest\022\'\n\017organization_id\030\001 \001"
-  "(\tR\016organizationId\022\037\n\013show_public\030\002 \001(\010R"
-  "\nshowPublic\022P\n\023fragment_visibility\030\003 \003(\016"
-  "2\037.viam.app.v1.FragmentVisibilityR\022fragm"
-  "entVisibility\"\221\001\n\025ListFragmentsResponse\022"
-  "3\n\tfragments\030\001 \003(\0132\025.viam.app.v1.Fragmen"
-  "tR\tfragments\022C\n\017fragment_usages\030\002 \003(\0132\032."
-  "viam.app.v1.FragmentUsageR\016fragmentUsage"
-  "s\"\207\001\n\022GetFragmentRequest\022\016\n\002id\030\001 \001(\tR\002id"
-  "\0226\n\027current_organization_id\030\002 \001(\tR\025curre"
-  "ntOrganizationId\022\035\n\007version\030\003 \001(\tH\000R\007ver"
-  "sion\210\001\001B\n\n\010_version\"\366\001\n\023GetFragmentRespo"
-  "nse\0221\n\010fragment\030\001 \001(\0132\025.viam.app.v1.Frag"
-  "mentR\010fragment\022A\n\016fragment_usage\030\002 \001(\0132\032"
-  ".viam.app.v1.FragmentUsageR\rfragmentUsag"
-  "e\022;\n\trevisions\030\003 \003(\0132\035.viam.app.v1.Fragm"
-  "entRevisionR\trevisions\022,\n\004tags\030\004 \003(\0132\030.v"
-  "iam.app.v1.FragmentTagR\004tags\"\332\001\n\025CreateF"
-  "ragmentRequest\022\022\n\004name\030\001 \001(\tR\004name\022/\n\006co"
-  "nfig\030\002 \001(\0132\027.google.protobuf.StructR\006con"
-  "fig\022\'\n\017organization_id\030\003 \001(\tR\016organizati"
-  "onId\022D\n\nvisibility\030\004 \001(\0162\037.viam.app.v1.F"
-  "ragmentVisibilityH\000R\nvisibility\210\001\001B\r\n\013_v"
-  "isibility\"K\n\026CreateFragmentResponse\0221\n\010f"
-  "ragment\030\001 \001(\0132\025.viam.app.v1.FragmentR\010fr"
-  "agment\"\234\003\n\025UpdateFragmentRequest\022\016\n\002id\030\001"
-  " \001(\tR\002id\022\022\n\004name\030\002 \001(\tR\004name\022/\n\006config\030\003"
-  " \001(\0132\027.google.protobuf.StructR\006config\022\033\n"
-  "\006public\030\004 \001(\010H\000R\006public\210\001\001\022D\n\nvisibility"
-  "\030\005 \001(\0162\037.viam.app.v1.FragmentVisibilityH"
-  "\001R\nvisibility\210\001\001\022K\n\021last_known_update\030\006 "
-  "\001(\0132\032.google.protobuf.TimestampH\002R\017lastK"
-  "nownUpdate\210\001\001\0225\n\024fragment_config_json\030\007 "
-  "\001(\tH\003R\022fragmentConfigJson\210\001\001B\t\n\007_publicB"
-  "\r\n\013_visibilityB\024\n\022_last_known_updateB\027\n\025"
-  "_fragment_config_json\"K\n\026UpdateFragmentR"
-  "esponse\0221\n\010fragment\030\001 \001(\0132\025.viam.app.v1."
-  "FragmentR\010fragment\"\'\n\025DeleteFragmentRequ"
-  "est\022\016\n\002id\030\001 \001(\tR\002id\"\030\n\026DeleteFragmentRes"
-  "ponse\"\221\001\n\031GetFragmentHistoryRequest\022\016\n\002i"
-  "d\030\001 \001(\tR\002id\022\"\n\npage_token\030\002 \001(\tH\000R\tpageT"
-  "oken\210\001\001\022\"\n\npage_limit\030\003 \001(\003H\001R\tpageLimit"
-  "\210\001\001B\r\n\013_page_tokenB\r\n\013_page_limit\"\201\001\n\032Ge"
-  "tFragmentHistoryResponse\022;\n\007history\030\001 \003("
-  "\0132!.viam.app.v1.FragmentHistoryEntryR\007hi"
-  "story\022&\n\017next_page_token\030\002 \001(\tR\rnextPage"
-  "Token\":\n\027GetFragmentUsageRequest\022\037\n\013frag"
-  "ment_id\030\001 \001(\tR\nfragmentId\"]\n\030GetFragment"
-  "UsageResponse\022A\n\016version_usages\030\001 \003(\0132\032."
-  "viam.app.v1.FragmentUsageR\rversionUsages"
-  "\"f\n\025SetFragmentTagRequest\022\037\n\013fragment_id"
-  "\030\001 \001(\tR\nfragmentId\022\020\n\003tag\030\002 \001(\tR\003tag\022\032\n\010"
-  "revision\030\003 \001(\tR\010revision\"F\n\026SetFragmentT"
-  "agResponse\022,\n\004tags\030\001 \003(\0132\030.viam.app.v1.F"
-  "ragmentTagR\004tags\"M\n\030DeleteFragmentTagReq"
-  "uest\022\037\n\013fragment_id\030\001 \001(\tR\nfragmentId\022\020\n"
-  "\003tag\030\002 \001(\tR\003tag\"I\n\031DeleteFragmentTagResp"
-  "onse\022,\n\004tags\030\001 \003(\0132\030.viam.app.v1.Fragmen"
-  "tTagR\004tags\"4\n\021ListRobotsRequest\022\037\n\013locat"
-  "ion_id\030\001 \001(\tR\nlocationId\"B\n\035ListRobotsFo"
-  "rLocationsRequest\022!\n\014location_ids\030\001 \003(\tR"
-  "\013locationIds\"0\n\027ListRobotsForOrgRequest\022"
-  "\025\n\006org_id\030\001 \001(\tR\005orgId\"`\n\022AdditionalFrag"
-  "ment\022\037\n\013fragment_id\030\001 \001(\tR\nfragmentId\022\035\n"
-  "\007version\030\002 \001(\tH\000R\007version\210\001\001B\n\n\010_version"
-  "\"\246\001\n\032ListNestedFragmentsRequest\022$\n\013fragm"
-  "ent_id\030\001 \001(\tH\000R\nfragmentId\210\001\001\022R\n\024additio"
-  "nal_fragments\030\002 \003(\0132\037.viam.app.v1.Additi"
-  "onalFragmentR\023additionalFragmentsB\016\n\014_fr"
-  "agment_id\"\240\001\n\033ListNestedFragmentsRespons"
-  "e\0223\n\tfragments\030\001 \003(\0132\025.viam.app.v1.Fragm"
-  "entR\tfragments\022L\n\022resolved_fragments\030\002 \003"
-  "(\0132\035.viam.app.v1.ResolvedFragmentR\021resol"
-  "vedFragments\"\310\001\n\033ListMachineFragmentsReq"
-  "uest\022\035\n\nmachine_id\030\001 \001(\tR\tmachineId\0226\n\027a"
-  "dditional_fragment_ids\030\002 \003(\tR\025additional"
-  "FragmentIds\022R\n\024additional_fragments\030\003 \003("
-  "\0132\037.viam.app.v1.AdditionalFragmentR\023addi"
-  "tionalFragments\"\241\001\n\034ListMachineFragments"
-  "Response\0223\n\tfragments\030\001 \003(\0132\025.viam.app.v"
-  "1.FragmentR\tfragments\022L\n\022resolved_fragme"
-  "nts\030\002 \003(\0132\035.viam.app.v1.ResolvedFragment"
-  "R\021resolvedFragments\"\261\001\n\033ListMachineSumma"
-  "riesRequest\022\'\n\017organization_id\030\001 \001(\tR\016or"
-  "ganizationId\022!\n\014fragment_ids\030\002 \003(\tR\013frag"
-  "mentIds\022!\n\014location_ids\030\003 \003(\tR\013locationI"
-  "ds\022\031\n\005limit\030\004 \001(\005H\000R\005limit\210\001\001B\010\n\006_limit\""
-  "k\n\034ListMachineSummariesResponse\022K\n\022locat"
-  "ion_summaries\030\001 \003(\0132\034.viam.app.v1.Locati"
-  "onSummaryR\021locationSummaries\"\241\001\n\017Locatio"
-  "nSummary\022\037\n\013location_id\030\001 \001(\tR\nlocationI"
-  "d\022#\n\rlocation_name\030\002 \001(\tR\014locationName\022H"
-  "\n\021machine_summaries\030\003 \003(\0132\033.viam.app.v1."
-  "MachineSummaryR\020machineSummaries\"\223\001\n\016Mac"
-  "hineSummary\022\035\n\nmachine_id\030\001 \001(\tR\tmachine"
-  "Id\022!\n\014machine_name\030\002 \001(\tR\013machineName\022\?\n"
-  "\016part_summaries\030\003 \003(\0132\030.viam.app.v1.Part"
-  "SummaryR\rpartSummaries\";\n\017FragmentSummar"
-  "y\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004name\030\003 \001(\tR\004nameJ\004\010"
-  "\002\020\003\"N\n\021ViamServerVersion\022\026\n\005major\030\001 \001(\tH"
-  "\000R\005major\022\026\n\005minor\030\002 \001(\tH\000R\005minorB\t\n\007vers"
-  "ion\"M\n\020ViamAgentVersion\022\026\n\005major\030\001 \001(\tH\000"
-  "R\005major\022\026\n\005minor\030\002 \001(\tH\000R\005minorB\t\n\007versi"
-  "on\"\310\006\n\013PartSummary\022\027\n\007part_id\030\001 \001(\tR\006par"
-  "tId\022\033\n\tpart_name\030\002 \001(\tR\010partName\022 \n\014is_m"
-  "ain_part\030\013 \001(\010R\nisMainPart\022;\n\014online_sta"
-  "te\030\014 \001(\0162\030.viam.app.v1.OnlineStateR\013onli"
-  "neState\0220\n\024seconds_since_online\030\r \001(\003R\022s"
-  "econdsSinceOnline\022@\n\013last_access\030\016 \001(\0132\032"
-  ".google.protobuf.TimestampH\000R\nlastAccess"
-  "\210\001\001\022@\n\013last_online\030\003 \001(\0132\032.google.protob"
-  "uf.TimestampH\001R\nlastOnline\210\001\001\022S\n\023viam_se"
-  "rver_version\030\004 \001(\0132\036.viam.app.v1.ViamSer"
-  "verVersionH\002R\021viamServerVersion\210\001\001\022P\n\022vi"
-  "am_agent_version\030\005 \001(\0132\035.viam.app.v1.Via"
-  "mAgentVersionH\003R\020viamAgentVersion\210\001\001\022\023\n\002"
-  "os\030\006 \001(\tH\004R\002os\210\001\001\022\037\n\010platform\030\007 \001(\tH\005R\010p"
-  "latform\210\001\001\022/\n\021public_ip_address\030\010 \001(\tH\006R"
-  "\017publicIpAddress\210\001\001\022\036\n\010dns_name\030\n \001(\tH\007R"
-  "\007dnsName\210\001\001\022:\n\tfragments\030\t \003(\0132\034.viam.ap"
-  "p.v1.FragmentSummaryR\tfragmentsB\016\n\014_last"
-  "_accessB\016\n\014_last_onlineB\026\n\024_viam_server_"
-  "versionB\025\n\023_viam_agent_versionB\005\n\003_osB\013\n"
-  "\t_platformB\024\n\022_public_ip_addressB\013\n\t_dns"
-  "_name\"@\n\022ListRobotsResponse\022*\n\006robots\030\001 "
-  "\003(\0132\022.viam.app.v1.RobotR\006robots\"L\n\036ListR"
-  "obotsForLocationsResponse\022*\n\006robots\030\001 \003("
-  "\0132\022.viam.app.v1.RobotR\006robots\"F\n\030ListRob"
-  "otsForOrgResponse\022*\n\006robots\030\001 \003(\0132\022.viam"
-  ".app.v1.RobotR\006robots\"A\n\017NewRobotRequest"
-  "\022\022\n\004name\030\001 \001(\tR\004name\022\032\n\010location\030\002 \001(\tR\010"
-  "location\"\"\n\020NewRobotResponse\022\016\n\002id\030\001 \001(\t"
-  "R\002id\"T\n\022UpdateRobotRequest\022\016\n\002id\030\001 \001(\tR\002"
-  "id\022\022\n\004name\030\002 \001(\tR\004name\022\032\n\010location\030\003 \001(\t"
-  "R\010location\"\?\n\023UpdateRobotResponse\022(\n\005rob"
-  "ot\030\001 \001(\0132\022.viam.app.v1.RobotR\005robot\"$\n\022D"
-  "eleteRobotRequest\022\016\n\002id\030\001 \001(\tR\002id\"\025\n\023Del"
-  "eteRobotResponse\"\243\001\n\017FavoriteMachine\022,\n\007"
-  "machine\030\001 \001(\0132\022.viam.app.v1.RobotR\007machi"
-  "ne\022\'\n\017organization_id\030\002 \001(\tR\016organizatio"
-  "nId\0229\n\ncreated_on\030\003 \001(\0132\032.google.protobu"
-  "f.TimestampR\tcreatedOn\":\n\031AddFavoriteMac"
-  "hineRequest\022\035\n\nmachine_id\030\001 \001(\tR\tmachine"
-  "Id\"\034\n\032AddFavoriteMachineResponse\"=\n\034Remo"
-  "veFavoriteMachineRequest\022\035\n\nmachine_id\030\001"
-  " \001(\tR\tmachineId\"\037\n\035RemoveFavoriteMachine"
-  "Response\"\035\n\033ListFavoriteMachinesRequest\""
-  "Z\n\034ListFavoriteMachinesResponse\022:\n\tfavor"
-  "ites\030\001 \003(\0132\034.viam.app.v1.FavoriteMachine"
-  "R\tfavorites\")\n\027GetRobotMetadataRequest\022\016"
-  "\n\002id\030\001 \001(\tR\002id\"G\n\030GetRobotMetadataRespon"
-  "se\022+\n\004data\030\001 \001(\0132\027.google.protobuf.Struc"
-  "tR\004data\"Y\n\032UpdateRobotMetadataRequest\022\016\n"
-  "\002id\030\001 \001(\tR\002id\022+\n\004data\030\002 \001(\0132\027.google.pro"
-  "tobuf.StructR\004data\"\035\n\033UpdateRobotMetadat"
-  "aResponse\"0\n\025MarkPartAsMainRequest\022\027\n\007pa"
-  "rt_id\030\001 \001(\tR\006partId\"\030\n\026MarkPartAsMainRes"
-  "ponse\"4\n\031MarkPartForRestartRequest\022\027\n\007pa"
-  "rt_id\030\001 \001(\tR\006partId\"\034\n\032MarkPartForRestar"
-  "tResponse\"7\n\034CreateRobotPartSecretReques"
-  "t\022\027\n\007part_id\030\001 \001(\tR\006partId\"K\n\035CreateRobo"
-  "tPartSecretResponse\022*\n\004part\030\001 \001(\0132\026.viam"
-  ".app.v1.RobotPartR\004part\"T\n\034DeleteRobotPa"
-  "rtSecretRequest\022\027\n\007part_id\030\001 \001(\tR\006partId"
-  "\022\033\n\tsecret_id\030\002 \001(\tR\010secretId\"\037\n\035DeleteR"
-  "obotPartSecretResponse\"\236\002\n\rAuthorization"
-  "\022-\n\022authorization_type\030\001 \001(\tR\021authorizat"
-  "ionType\022)\n\020authorization_id\030\002 \001(\tR\017autho"
-  "rizationId\022#\n\rresource_type\030\003 \001(\tR\014resou"
-  "rceType\022\037\n\013resource_id\030\004 \001(\tR\nresourceId"
-  "\022\037\n\013identity_id\030\005 \001(\tR\nidentityId\022\'\n\017org"
-  "anization_id\030\006 \001(\tR\016organizationId\022#\n\rid"
-  "entity_type\030\007 \001(\tR\014identityType\"R\n\016AddRo"
-  "leRequest\022@\n\rauthorization\030\001 \001(\0132\032.viam."
-  "app.v1.AuthorizationR\rauthorization\"\021\n\017A"
-  "ddRoleResponse\"U\n\021RemoveRoleRequest\022@\n\ra"
-  "uthorization\030\001 \001(\0132\032.viam.app.v1.Authori"
-  "zationR\rauthorization\"\024\n\022RemoveRoleRespo"
-  "nse\"\245\001\n\021ChangeRoleRequest\022G\n\021old_authori"
-  "zation\030\001 \001(\0132\032.viam.app.v1.Authorization"
-  "R\020oldAuthorization\022G\n\021new_authorization\030"
-  "\002 \001(\0132\032.viam.app.v1.AuthorizationR\020newAu"
-  "thorization\"\024\n\022ChangeRoleResponse\"g\n\031Lis"
-  "tAuthorizationsRequest\022\'\n\017organization_i"
-  "d\030\001 \001(\tR\016organizationId\022!\n\014resource_ids\030"
-  "\002 \003(\tR\013resourceIds\"`\n\032ListAuthorizations"
-  "Response\022B\n\016authorizations\030\001 \003(\0132\032.viam."
-  "app.v1.AuthorizationR\016authorizations\"_\n\027"
-  "CheckPermissionsRequest\022D\n\013permissions\030\001"
-  " \003(\0132\".viam.app.v1.AuthorizedPermissions"
-  "R\013permissions\"\177\n\025AuthorizedPermissions\022#"
-  "\n\rresource_type\030\001 \001(\tR\014resourceType\022\037\n\013r"
-  "esource_id\030\002 \001(\tR\nresourceId\022 \n\013permissi"
-  "ons\030\003 \003(\tR\013permissions\"u\n\030CheckPermissio"
-  "nsResponse\022Y\n\026authorized_permissions\030\001 \003"
-  "(\0132\".viam.app.v1.AuthorizedPermissionsR\025"
-  "authorizedPermissions\"\207\004\n\rModuleVersion\022"
-  "\030\n\007version\030\001 \001(\tR\007version\022*\n\005files\030\002 \003(\013"
-  "2\024.viam.app.v1.UploadsR\005files\022*\n\006models\030"
-  "\003 \003(\0132\022.viam.app.v1.ModelR\006models\022\036\n\nent"
-  "rypoint\030\004 \001(\tR\nentrypoint\022 \n\tfirst_run\030\005"
-  " \001(\tH\000R\010firstRun\210\001\001\0226\n\024markdown_descript"
-  "ion\030\006 \001(\tH\001R\023markdownDescription\210\001\001\022$\n\004a"
-  "pps\030\007 \003(\0132\020.viam.app.v1.AppR\004apps\022O\n\021dep"
-  "recated_status\030\010 \001(\0132\035.viam.app.v1.Depre"
-  "catedStatusH\002R\020deprecatedStatus\210\001\001\022:\n\027mi"
-  "n_viam_server_version\030\t \001(\tH\003R\024minViamSe"
-  "rverVersion\210\001\001B\014\n\n_first_runB\027\n\025_markdow"
-  "n_descriptionB\024\n\022_deprecated_statusB\032\n\030_"
-  "min_viam_server_version\"\263\004\n\016ModuleMetada"
-  "ta\022*\n\006models\030\001 \003(\0132\022.viam.app.v1.ModelR\006"
-  "models\0226\n\010versions\030\002 \003(\0132\032.viam.app.v1.M"
-  "oduleVersionR\010versions\022\036\n\nentrypoint\030\003 \001"
-  "(\tR\nentrypoint\022 \n\tfirst_run\030\004 \001(\tH\000R\010fir"
-  "stRun\210\001\001\0226\n\024markdown_description\030\005 \001(\tH\001"
-  "R\023markdownDescription\210\001\001\022$\n\004apps\030\006 \003(\0132\020"
-  ".viam.app.v1.AppR\004apps\022C\n\013source_type\030\007 "
-  "\001(\0162\035.viam.app.v1.ModuleSourceTypeH\002R\nso"
-  "urceType\210\001\001\022<\n\010language\030\010 \001(\0162\033.viam.app"
-  ".v1.ModuleLanguageH\003R\010language\210\001\001\022:\n\027min"
-  "_viam_server_version\030\t \001(\tH\004R\024minViamSer"
-  "verVersion\210\001\001B\014\n\n_first_runB\027\n\025_markdown"
-  "_descriptionB\016\n\014_source_typeB\013\n\t_languag"
-  "eB\032\n\030_min_viam_server_version\"e\n\016MLModel"
-  "Version\022\030\n\007version\030\001 \001(\tR\007version\0229\n\ncre"
-  "ated_on\030\002 \001(\0132\032.google.protobuf.Timestam"
-  "pR\tcreatedOn\"\320\002\n\017MLModelMetadata\022\036\n\010vers"
-  "ions\030\001 \003(\tB\002\030\001R\010versions\022@\n\nmodel_type\030\002"
-  " \001(\0162!.viam.app.mltraining.v1.ModelTypeR"
-  "\tmodelType\022O\n\017model_framework\030\003 \001(\0162&.vi"
-  "am.app.mltraining.v1.ModelFrameworkR\016mod"
-  "elFramework\022H\n\021detailed_versions\030\004 \003(\0132\033"
-  ".viam.app.v1.MLModelVersionR\020detailedVer"
-  "sions\022@\n\034deployment_modular_resources\030\005 "
-  "\003(\tR\032deploymentModularResources\"b\n\013FileV"
-  "ersion\022\030\n\007version\030\001 \001(\tR\007version\0229\n\ncrea"
-  "ted_on\030\002 \001(\0132\032.google.protobuf.Timestamp"
-  "R\tcreatedOn\"D\n\014FileMetadata\0224\n\010versions\030"
-  "\001 \003(\0132\030.viam.app.v1.FileVersionR\010version"
-  "s\"h\n\021MLTrainingVersion\022\030\n\007version\030\001 \001(\tR"
-  "\007version\0229\n\ncreated_on\030\002 \001(\0132\032.google.pr"
-  "otobuf.TimestampR\tcreatedOn\"\301\002\n\022MLTraini"
-  "ngMetadata\022:\n\010versions\030\005 \003(\0132\036.viam.app."
-  "v1.MLTrainingVersionR\010versions\022@\n\nmodel_"
-  "type\030\002 \001(\0162!.viam.app.mltraining.v1.Mode"
-  "lTypeR\tmodelType\022O\n\017model_framework\030\003 \001("
-  "\0162&.viam.app.mltraining.v1.ModelFramewor"
-  "kR\016modelFramework\022\024\n\005draft\030\004 \001(\010R\005draft\022"
-  "@\n\034deployment_modular_resources\030\006 \003(\tR\032d"
-  "eploymentModularResourcesJ\004\010\001\020\002\"m\n\020Depre"
-  "catedStatus\022\?\n\rdeprecated_at\030\001 \001(\0132\032.goo"
-  "gle.protobuf.TimestampR\014deprecatedAt\022\030\n\007"
-  "message\030\002 \001(\tR\007message\"\302\001\n\023RegistryItemB"
-  "illing\022O\n\016cost_per_month\030\001 \001(\0132\'.viam.ap"
-  "p.v1.RegistryItemCostByResourceH\000R\014costP"
-  "erMonth\022M\n\rcost_per_year\030\002 \001(\0132\'.viam.ap"
-  "p.v1.RegistryItemCostByResourceH\000R\013costP"
-  "erYearB\013\n\tfrequency\"=\n\032RegistryItemCostB"
-  "yResource\022\037\n\013per_machine\030\001 \001(\001R\nperMachi"
-  "ne\"\202\t\n\014RegistryItem\022\027\n\007item_id\030\001 \001(\tR\006it"
-  "emId\022\'\n\017organization_id\030\002 \001(\tR\016organizat"
-  "ionId\022)\n\020public_namespace\030\003 \001(\tR\017publicN"
-  "amespace\022\022\n\004name\030\004 \001(\tR\004name\0225\n\004type\030\005 \001"
-  "(\0162!.viam.app.packages.v1.PackageTypeR\004t"
-  "ype\0227\n\nvisibility\030\006 \001(\0162\027.viam.app.v1.Vi"
-  "sibilityR\nvisibility\022\020\n\003url\030\007 \001(\tR\003url\022 "
-  "\n\013description\030\010 \001(\tR\013description\022*\n\021tota"
-  "l_robot_usage\030\t \001(\003R\017totalRobotUsage\022;\n\032"
-  "total_external_robot_usage\030\r \001(\003R\027totalE"
-  "xternalRobotUsage\0228\n\030total_organization_"
-  "usage\030\n \001(\003R\026totalOrganizationUsage\022I\n!t"
-  "otal_external_organization_usage\030\016 \001(\003R\036"
-  "totalExternalOrganizationUsage\022F\n\017module"
-  "_metadata\030\013 \001(\0132\033.viam.app.v1.ModuleMeta"
-  "dataH\000R\016moduleMetadata\022J\n\021ml_model_metad"
-  "ata\030\014 \001(\0132\034.viam.app.v1.MLModelMetadataH"
-  "\000R\017mlModelMetadata\022S\n\024ml_training_metada"
-  "ta\030\022 \001(\0132\037.viam.app.v1.MLTrainingMetadat"
-  "aH\000R\022mlTrainingMetadata\022@\n\rfile_metadata"
-  "\030\024 \001(\0132\031.viam.app.v1.FileMetadataH\000R\014fil"
-  "eMetadata\0229\n\ncreated_at\030\017 \001(\0132\032.google.p"
-  "rotobuf.TimestampR\tcreatedAt\0229\n\nupdated_"
-  "at\030\020 \001(\0132\032.google.protobuf.TimestampR\tup"
-  "datedAt\022O\n\021deprecated_status\030\021 \001(\0132\035.via"
-  "m.app.v1.DeprecatedStatusH\001R\020deprecatedS"
-  "tatus\210\001\001\022\?\n\007billing\030\023 \001(\0132 .viam.app.v1."
-  "RegistryItemBillingH\002R\007billing\210\001\001B\n\n\010met"
-  "adataB\024\n\022_deprecated_statusB\n\n\010_billing\""
-  "\237\001\n\026GetRegistryItemRequest\022\027\n\007item_id\030\001 "
-  "\001(\tR\006itemId\022I\n\036include_markdown_document"
-  "ation\030\002 \001(\010H\000R\034includeMarkdownDocumentat"
-  "ion\210\001\001B!\n\037_include_markdown_documentatio"
-  "n\"H\n\027GetRegistryItemResponse\022-\n\004item\030\001 \001"
-  "(\0132\031.viam.app.v1.RegistryItemR\004item\"\217\001\n\031"
-  "CreateRegistryItemRequest\022\'\n\017organizatio"
-  "n_id\030\001 \001(\tR\016organizationId\022\022\n\004name\030\002 \001(\t"
-  "R\004name\0225\n\004type\030\003 \001(\0162!.viam.app.packages"
-  ".v1.PackageTypeR\004type\"\034\n\032CreateRegistryI"
-  "temResponse\"\261\005\n\031UpdateRegistryItemReques"
-  "t\022\027\n\007item_id\030\001 \001(\tR\006itemId\0225\n\004type\030\002 \001(\016"
-  "2!.viam.app.packages.v1.PackageTypeR\004typ"
-  "e\022 \n\013description\030\003 \001(\tR\013description\0227\n\nv"
-  "isibility\030\004 \001(\0162\027.viam.app.v1.Visibility"
-  "R\nvisibility\022\025\n\003url\030\005 \001(\tH\001R\003url\210\001\001\022Y\n\026u"
-  "pdate_module_metadata\030\006 \001(\0132!.viam.app.v"
-  "1.UpdateModuleMetadataH\000R\024updateModuleMe"
-  "tadata\022]\n\030update_ml_model_metadata\030\007 \001(\013"
-  "2\".viam.app.v1.UpdateMLModelMetadataH\000R\025"
-  "updateMlModelMetadata\022f\n\033update_ml_train"
-  "ing_metadata\030\010 \001(\0132%.viam.app.v1.UpdateM"
-  "LTrainingMetadataH\000R\030updateMlTrainingMet"
-  "adata\0226\n\024markdown_description\030\t \001(\tH\002R\023m"
-  "arkdownDescription\210\001\001\022\?\n\007billing\030\n \001(\0132 "
-  ".viam.app.v1.RegistryItemBillingH\003R\007bill"
-  "ing\210\001\001B\n\n\010metadataB\006\n\004_urlB\027\n\025_markdown_"
-  "descriptionB\n\n\010_billing\"\034\n\032UpdateRegistr"
-  "yItemResponse\"\233\006\n\030ListRegistryItemsReque"
-  "st\022,\n\017organization_id\030\001 \001(\tH\000R\016organizat"
-  "ionId\210\001\001\0227\n\005types\030\002 \003(\0162!.viam.app.packa"
-  "ges.v1.PackageTypeR\005types\022;\n\014visibilitie"
-  "s\030\003 \003(\0162\027.viam.app.v1.VisibilityR\014visibi"
-  "lities\022\034\n\tplatforms\030\004 \003(\tR\tplatforms\022;\n\010"
-  "statuses\030\005 \003(\0162\037.viam.app.v1.RegistryIte"
-  "mStatusR\010statuses\022$\n\013search_term\030\006 \001(\tH\001"
-  "R\nsearchTerm\210\001\001\022\"\n\npage_token\030\007 \001(\tH\002R\tp"
-  "ageToken\210\001\001\022+\n\021public_namespaces\030\010 \003(\tR\020"
-  "publicNamespaces\022I\n\036include_markdown_doc"
-  "umentation\030\t \001(\010H\003R\034includeMarkdownDocum"
-  "entation\210\001\001\022M\n\023module_source_types\030\n \003(\016"
-  "2\035.viam.app.v1.ModuleSourceTypeR\021moduleS"
-  "ourceTypes\022F\n\020module_languages\030\013 \003(\0162\033.v"
-  "iam.app.v1.ModuleLanguageR\017moduleLanguag"
-  "es\0227\n\025show_owned_deprecated\030\014 \001(\010H\004R\023sho"
-  "wOwnedDeprecated\210\001\001B\022\n\020_organization_idB"
-  "\016\n\014_search_termB\r\n\013_page_tokenB!\n\037_inclu"
-  "de_markdown_documentationB\030\n\026_show_owned"
-  "_deprecated\"L\n\031ListRegistryItemsResponse"
-  "\022/\n\005items\030\001 \003(\0132\031.viam.app.v1.RegistryIt"
-  "emR\005items\"4\n\031DeleteRegistryItemRequest\022\027"
-  "\n\007item_id\030\001 \001(\tR\006itemId\"\034\n\032DeleteRegistr"
-  "yItemResponse\"O\n\031RenameRegistryItemReque"
-  "st\022\027\n\007item_id\030\001 \001(\tR\006itemId\022\031\n\010new_name\030"
-  "\002 \001(\tR\007newName\"K\n\032RenameRegistryItemResp"
-  "onse\022-\n\004item\030\001 \001(\0132\031.viam.app.v1.Registr"
-  "yItemR\004item\"h\n\033TransferRegistryItemReque"
-  "st\022\027\n\007item_id\030\001 \001(\tR\006itemId\0220\n\024new_publi"
-  "c_namespace\030\002 \001(\tR\022newPublicNamespace\"\036\n"
-  "\034TransferRegistryItemResponse\"Q\n\034Depreca"
-  "teRegistryItemRequest\022\027\n\007item_id\030\001 \001(\tR\006"
-  "itemId\022\030\n\007message\030\002 \001(\tR\007message\"\037\n\035Depr"
-  "ecateRegistryItemResponse\"9\n\036Undeprecate"
-  "RegistryItemRequest\022\027\n\007item_id\030\001 \001(\tR\006it"
-  "emId\"!\n\037UndeprecateRegistryItemResponse\""
-  "R\n\023CreateModuleRequest\022\'\n\017organization_i"
-  "d\030\001 \001(\tR\016organizationId\022\022\n\004name\030\002 \001(\tR\004n"
-  "ame\"E\n\024CreateModuleResponse\022\033\n\tmodule_id"
-  "\030\001 \001(\tR\010moduleId\022\020\n\003url\030\002 \001(\tR\003url\"\222\003\n\023U"
-  "pdateModuleRequest\022\033\n\tmodule_id\030\001 \001(\tR\010m"
-  "oduleId\0227\n\nvisibility\030\002 \001(\0162\027.viam.app.v"
-  "1.VisibilityR\nvisibility\022\020\n\003url\030\003 \001(\tR\003u"
-  "rl\022 \n\013description\030\004 \001(\tR\013description\022*\n\006"
-  "models\030\005 \003(\0132\022.viam.app.v1.ModelR\006models"
-  "\022\036\n\nentrypoint\030\006 \001(\tR\nentrypoint\022 \n\tfirs"
-  "t_run\030\007 \001(\tH\000R\010firstRun\210\001\001\022$\n\004apps\030\010 \003(\013"
-  "2\020.viam.app.v1.AppR\004apps\0226\n\024markdown_des"
-  "cription\030\t \001(\tH\001R\023markdownDescription\210\001\001"
-  "B\014\n\n_first_runB\027\n\025_markdown_description\""
-  "!\n\rAllowedOrgIDs\022\020\n\003ids\030\001 \003(\tR\003ids\"\305\002\n\003A"
-  "pp\022\022\n\004name\030\001 \001(\tR\004name\022\022\n\004type\030\002 \001(\tR\004ty"
-  "pe\022\036\n\nentrypoint\030\003 \001(\tR\nentrypoint\022!\n\014fr"
-  "agment_ids\030\004 \003(\tR\013fragmentIds\022 \n\tlogo_pa"
-  "th\030\005 \001(\tH\000R\010logoPath\210\001\001\022F\n\016customization"
-  "s\030\006 \001(\0132\036.viam.app.v1.AppCustomizationsR"
-  "\016customizations\022G\n\017allowed_org_ids\030\007 \001(\013"
-  "2\032.viam.app.v1.AllowedOrgIDsH\001R\rallowedO"
-  "rgIds\210\001\001B\014\n\n_logo_pathB\022\n\020_allowed_org_i"
-  "ds\"(\n\024UpdateModuleResponse\022\020\n\003url\030\001 \001(\tR"
-  "\003url\"\200\003\n\024UpdateModuleMetadata\022*\n\006models\030"
-  "\001 \003(\0132\022.viam.app.v1.ModelR\006models\022\036\n\nent"
-  "rypoint\030\002 \001(\tR\nentrypoint\022$\n\004apps\030\003 \003(\0132"
-  "\020.viam.app.v1.AppR\004apps\022C\n\013source_type\030\004"
-  " \001(\0162\035.viam.app.v1.ModuleSourceTypeH\000R\ns"
-  "ourceType\210\001\001\022<\n\010language\030\005 \001(\0162\033.viam.ap"
-  "p.v1.ModuleLanguageH\001R\010language\210\001\001\022:\n\027mi"
-  "n_viam_server_version\030\006 \001(\tH\002R\024minViamSe"
-  "rverVersion\210\001\001B\016\n\014_source_typeB\013\n\t_langu"
-  "ageB\032\n\030_min_viam_server_version\"\354\001\n\025Upda"
-  "teMLModelMetadata\022@\n\nmodel_type\030\001 \001(\0162!."
-  "viam.app.mltraining.v1.ModelTypeR\tmodelT"
-  "ype\022O\n\017model_framework\030\002 \001(\0162&.viam.app."
-  "mltraining.v1.ModelFrameworkR\016modelFrame"
-  "work\022@\n\034deployment_modular_resources\030\003 \003"
-  "(\tR\032deploymentModularResources\"\205\002\n\030Updat"
-  "eMLTrainingMetadata\022@\n\nmodel_type\030\001 \001(\0162"
-  "!.viam.app.mltraining.v1.ModelTypeR\tmode"
-  "lType\022O\n\017model_framework\030\002 \001(\0162&.viam.ap"
-  "p.mltraining.v1.ModelFrameworkR\016modelFra"
-  "mework\022\024\n\005draft\030\003 \001(\010R\005draft\022@\n\034deployme"
-  "nt_modular_resources\030\004 \003(\tR\032deploymentMo"
-  "dularResources\"\200\002\n\005Model\022\020\n\003api\030\001 \001(\tR\003a"
-  "pi\022\024\n\005model\030\002 \001(\tR\005model\022:\n\026markdown_doc"
-  "umentation\030\003 \001(\tH\000R\025markdownDocumentatio"
-  "n\210\001\001\022%\n\013description\030\004 \001(\tH\001R\013description"
-  "\210\001\001\022-\n\022supported_hardware\030\005 \003(\tR\021support"
-  "edHardware\022\022\n\004apis\030\006 \003(\tR\004apisB\031\n\027_markd"
-  "own_documentationB\016\n\014_description\"\210\001\n\016Mo"
-  "duleFileInfo\022\033\n\tmodule_id\030\001 \001(\tR\010moduleI"
-  "d\022\030\n\007version\030\002 \001(\tR\007version\022\032\n\010platform\030"
-  "\003 \001(\tR\010platform\022#\n\rplatform_tags\030\005 \003(\tR\014"
-  "platformTags\"\207\001\n\027UploadModuleFileRequest"
-  "\022G\n\020module_file_info\030\001 \001(\0132\033.viam.app.v1"
-  ".ModuleFileInfoH\000R\016moduleFileInfo\022\024\n\004fil"
-  "e\030\002 \001(\014H\000R\004fileB\r\n\013module_file\",\n\030Upload"
-  "ModuleFileResponse\022\020\n\003url\030\001 \001(\tR\003url\"\235\001\n"
-  "\020GetModuleRequest\022\033\n\tmodule_id\030\001 \001(\tR\010mo"
-  "duleId\022I\n\036include_markdown_documentation"
-  "\030\002 \001(\010H\000R\034includeMarkdownDocumentation\210\001"
-  "\001B!\n\037_include_markdown_documentation\"@\n\021"
-  "GetModuleResponse\022+\n\006module\030\001 \001(\0132\023.viam"
-  ".app.v1.ModuleR\006module\"\363\005\n\006Module\022\033\n\tmod"
-  "ule_id\030\001 \001(\tR\010moduleId\022\022\n\004name\030\002 \001(\tR\004na"
-  "me\0227\n\nvisibility\030\003 \001(\0162\027.viam.app.v1.Vis"
-  "ibilityR\nvisibility\0227\n\010versions\030\004 \003(\0132\033."
-  "viam.app.v1.VersionHistoryR\010versions\022\020\n\003"
-  "url\030\005 \001(\tR\003url\022 \n\013description\030\006 \001(\tR\013des"
-  "cription\022*\n\006models\030\007 \003(\0132\022.viam.app.v1.M"
-  "odelR\006models\022*\n\021total_robot_usage\030\010 \001(\003R"
-  "\017totalRobotUsage\0228\n\030total_organization_u"
-  "sage\030\t \001(\003R\026totalOrganizationUsage\022\'\n\017or"
-  "ganization_id\030\n \001(\tR\016organizationId\022\036\n\ne"
-  "ntrypoint\030\013 \001(\tR\nentrypoint\022)\n\020public_na"
-  "mespace\030\014 \001(\tR\017publicNamespace\022 \n\tfirst_"
-  "run\030\r \001(\tH\000R\010firstRun\210\001\001\0226\n\024markdown_des"
-  "cription\030\016 \001(\tH\001R\023markdownDescription\210\001\001"
-  "\022$\n\004apps\030\017 \003(\0132\020.viam.app.v1.AppR\004apps\022O"
-  "\n\021deprecated_status\030\020 \001(\0132\035.viam.app.v1."
-  "DeprecatedStatusH\002R\020deprecatedStatus\210\001\001B"
-  "\014\n\n_first_runB\027\n\025_markdown_descriptionB\024"
-  "\n\022_deprecated_status\"\260\003\n\016VersionHistory\022"
-  "\030\n\007version\030\001 \001(\tR\007version\022*\n\005files\030\002 \003(\013"
-  "2\024.viam.app.v1.UploadsR\005files\022*\n\006models\030"
-  "\003 \003(\0132\022.viam.app.v1.ModelR\006models\022\036\n\nent"
-  "rypoint\030\004 \001(\tR\nentrypoint\022 \n\tfirst_run\030\005"
-  " \001(\tH\000R\010firstRun\210\001\001\0226\n\024markdown_descript"
-  "ion\030\006 \001(\tH\001R\023markdownDescription\210\001\001\022$\n\004a"
-  "pps\030\007 \003(\0132\020.viam.app.v1.AppR\004apps\022O\n\021dep"
-  "recated_status\030\010 \001(\0132\035.viam.app.v1.Depre"
-  "catedStatusH\002R\020deprecatedStatus\210\001\001B\014\n\n_f"
-  "irst_runB\027\n\025_markdown_descriptionB\024\n\022_de"
-  "precated_status\"b\n\007Uploads\022\032\n\010platform\030\001"
-  " \001(\tR\010platform\022;\n\013uploaded_at\030\002 \001(\0132\032.go"
-  "ogle.protobuf.TimestampR\nuploadedAt\"\304\001\n\022"
-  "ListModulesRequest\022,\n\017organization_id\030\001 "
-  "\001(\tH\000R\016organizationId\210\001\001\022I\n\036include_mark"
-  "down_documentation\030\002 \001(\010H\001R\034includeMarkd"
-  "ownDocumentation\210\001\001B\022\n\020_organization_idB"
-  "!\n\037_include_markdown_documentation\"D\n\023Li"
-  "stModulesResponse\022-\n\007modules\030\001 \003(\0132\023.via"
-  "m.app.v1.ModuleR\007modules\"r\n#DeprecateReg"
-  "istryItemVersionRequest\022\027\n\007item_id\030\001 \001(\t"
-  "R\006itemId\022\030\n\007version\030\002 \001(\tR\007version\022\030\n\007me"
-  "ssage\030\003 \001(\tR\007message\"&\n$DeprecateRegistr"
-  "yItemVersionResponse\"Z\n%UndeprecateRegis"
-  "tryItemVersionRequest\022\027\n\007item_id\030\001 \001(\tR\006"
-  "itemId\022\030\n\007version\030\002 \001(\tR\007version\"(\n&Unde"
-  "precateRegistryItemVersionResponse\"/\n\027Ge"
-  "tUserIDByEmailRequest\022\024\n\005email\030\001 \001(\tR\005em"
-  "ail\"3\n\030GetUserIDByEmailResponse\022\027\n\007user_"
-  "id\030\001 \001(\tR\006userId\"9\n\036ListOrganizationsByU"
-  "serRequest\022\027\n\007user_id\030\001 \001(\tR\006userId\"\346\001\n\n"
-  "OrgDetails\022\025\n\006org_id\030\001 \001(\tR\005orgId\022\031\n\010org"
-  "_name\030\002 \001(\tR\007orgName\022\034\n\007org_cid\030\003 \001(\tH\000R"
-  "\006orgCid\210\001\001\022.\n\020public_namespace\030\004 \001(\tH\001R\017"
-  "publicNamespace\210\001\001\022&\n\014billing_tier\030\005 \001(\t"
-  "H\002R\013billingTier\210\001\001B\n\n\010_org_cidB\023\n\021_publi"
-  "c_namespaceB\017\n\r_billing_tier\"N\n\037ListOrga"
-  "nizationsByUserResponse\022+\n\004orgs\030\001 \003(\0132\027."
-  "viam.app.v1.OrgDetailsR\004orgs\"\324\001\n\032SearchO"
-  "rganizationsRequest\022\032\n\006org_id\030\001 \001(\tH\000R\005o"
-  "rgId\210\001\001\022\036\n\010org_name\030\002 \001(\tH\001R\007orgName\210\001\001\022"
-  "\025\n\003cid\030\003 \001(\tH\002R\003cid\210\001\001\022.\n\020public_namespa"
-  "ce\030\004 \001(\tH\003R\017publicNamespace\210\001\001B\t\n\007_org_i"
-  "dB\013\n\t_org_nameB\006\n\004_cidB\023\n\021_public_namesp"
-  "ace\"\\\n\033SearchOrganizationsResponse\022=\n\ror"
-  "ganizations\030\001 \003(\0132\027.viam.app.v1.OrgDetai"
-  "lsR\rorganizations\"j\n\020CreateKeyRequest\022B\n"
-  "\016authorizations\030\001 \003(\0132\032.viam.app.v1.Auth"
-  "orizationR\016authorizations\022\022\n\004name\030\002 \001(\tR"
-  "\004name\"5\n\021CreateKeyResponse\022\020\n\003key\030\001 \001(\tR"
-  "\003key\022\016\n\002id\030\002 \001(\tR\002id\"\"\n\020DeleteKeyRequest"
-  "\022\016\n\002id\030\001 \001(\tR\002id\"\023\n\021DeleteKeyResponse\"6\n"
-  "\020RenameKeyRequest\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004nam"
-  "e\030\002 \001(\tR\004name\"7\n\021RenameKeyResponse\022\016\n\002id"
-  "\030\001 \001(\tR\002id\022\022\n\004name\030\002 \001(\tR\004name\"\315\001\n\024Autho"
-  "rizationDetails\022-\n\022authorization_type\030\001 "
-  "\001(\tR\021authorizationType\022)\n\020authorization_"
-  "id\030\002 \001(\tR\017authorizationId\022#\n\rresource_ty"
-  "pe\030\003 \001(\tR\014resourceType\022\037\n\013resource_id\030\004 "
-  "\001(\tR\nresourceId\022\025\n\006org_id\030\005 \001(\tR\005orgId\"\223"
-  "\001\n\030APIKeyWithAuthorizations\022,\n\007api_key\030\001"
-  " \001(\0132\023.viam.app.v1.APIKeyR\006apiKey\022I\n\016aut"
-  "horizations\030\002 \003(\0132!.viam.app.v1.Authoriz"
-  "ationDetailsR\016authorizations\"(\n\017ListKeys"
-  "Request\022\025\n\006org_id\030\001 \001(\tR\005orgId\"T\n\020ListKe"
-  "ysResponse\022@\n\010api_keys\030\001 \003(\0132%.viam.app."
-  "v1.APIKeyWithAuthorizationsR\007apiKeys\"\"\n\020"
-  "RotateKeyRequest\022\016\n\002id\030\001 \001(\tR\002id\"5\n\021Rota"
-  "teKeyResponse\022\016\n\002id\030\001 \001(\tR\002id\022\020\n\003key\030\002 \001"
-  "(\tR\003key\"\?\n-CreateKeyFromExistingKeyAutho"
-  "rizationsRequest\022\016\n\002id\030\001 \001(\tR\002id\"R\n.Crea"
-  "teKeyFromExistingKeyAuthorizationsRespon"
-  "se\022\016\n\002id\030\001 \001(\tR\002id\022\020\n\003key\030\002 \001(\tR\003key\"U\n\024"
-  "GetAppContentRequest\022)\n\020public_namespace"
-  "\030\001 \001(\tR\017publicNamespace\022\022\n\004name\030\002 \001(\tR\004n"
-  "ame\"\235\001\n\025GetAppContentResponse\022\033\n\tblob_pa"
-  "th\030\001 \001(\tR\010blobPath\022\036\n\nentrypoint\030\002 \001(\tR\n"
-  "entrypoint\022/\n\010app_type\030\003 \001(\0162\024.viam.app."
-  "v1.AppTypeR\007appType\022\026\n\006public\030\004 \001(\010R\006pub"
-  "lic\"G\n\032OrganizationSetLogoRequest\022\025\n\006org"
-  "_id\030\001 \001(\tR\005orgId\022\022\n\004logo\030\002 \001(\014R\004logo\"\035\n\033"
-  "OrganizationSetLogoResponse\"3\n\032Organizat"
-  "ionGetLogoRequest\022\025\n\006org_id\030\001 \001(\tR\005orgId"
-  "\"/\n\033OrganizationGetLogoResponse\022\020\n\003url\030\001"
-  " \001(\tR\003url\"1\n\030EnableAuthServiceRequest\022\025\n"
-  "\006org_id\030\001 \001(\tR\005orgId\"\033\n\031EnableAuthServic"
-  "eResponse\"2\n\031DisableAuthServiceRequest\022\025"
-  "\n\006org_id\030\001 \001(\tR\005orgId\"\034\n\032DisableAuthServ"
-  "iceResponse\"\214\001\n\025CreateOAuthAppRequest\022\025\n"
-  "\006org_id\030\001 \001(\tR\005orgId\022\037\n\013client_name\030\002 \001("
-  "\tR\nclientName\022;\n\014oauth_config\030\003 \001(\0132\030.vi"
-  "am.app.v1.OAuthConfigR\013oauthConfig\"Z\n\026Cr"
-  "eateOAuthAppResponse\022\033\n\tclient_id\030\001 \001(\tR"
-  "\010clientId\022#\n\rclient_secret\030\002 \001(\tR\014client"
-  "Secret\"I\n\023ReadOAuthAppRequest\022\025\n\006org_id\030"
-  "\001 \001(\tR\005orgId\022\033\n\tclient_id\030\002 \001(\tR\010clientI"
-  "d\"\231\001\n\024ReadOAuthAppResponse\022\037\n\013client_nam"
-  "e\030\001 \001(\tR\nclientName\022#\n\rclient_secret\030\002 \001"
-  "(\tR\014clientSecret\022;\n\014oauth_config\030\003 \001(\0132\030"
-  ".viam.app.v1.OAuthConfigR\013oauthConfig\"\251\001"
-  "\n\025UpdateOAuthAppRequest\022\025\n\006org_id\030\001 \001(\tR"
-  "\005orgId\022\033\n\tclient_id\030\002 \001(\tR\010clientId\022\037\n\013c"
-  "lient_name\030\003 \001(\tR\nclientName\022;\n\014oauth_co"
-  "nfig\030\004 \001(\0132\030.viam.app.v1.OAuthConfigR\013oa"
-  "uthConfig\"\030\n\026UpdateOAuthAppResponse\"K\n\025D"
-  "eleteOAuthAppRequest\022\025\n\006org_id\030\001 \001(\tR\005or"
-  "gId\022\033\n\tclient_id\030\002 \001(\tR\010clientId\"\030\n\026Dele"
-  "teOAuthAppResponse\"-\n\024ListOAuthAppsReque"
-  "st\022\025\n\006org_id\030\001 \001(\tR\005orgId\"6\n\025ListOAuthAp"
-  "psResponse\022\035\n\nclient_ids\030\001 \003(\tR\tclientId"
-  "s\"\307\001\n\031CreateOAuthAppUserRequest\022\025\n\006org_i"
-  "d\030\001 \001(\tR\005orgId\022%\n\016application_id\030\002 \001(\tR\r"
-  "applicationId\022\024\n\005email\030\003 \001(\tR\005email\022\035\n\nf"
-  "irst_name\030\004 \001(\tR\tfirstName\022\033\n\tlast_name\030"
-  "\005 \001(\tR\010lastName\022\032\n\010password\030\006 \001(\tR\010passw"
-  "ord\"\242\001\n\032CreateOAuthAppUserResponse\022\035\n\nau"
-  "th_token\030\001 \001(\tR\tauthToken\022\'\n\017registratio"
-  "n_id\030\002 \001(\tR\016registrationId\022\027\n\007user_id\030\003 "
-  "\001(\tR\006userId\022#\n\rrefresh_token\030\004 \001(\tR\014refr"
-  "eshToken\"\246\003\n\013OAuthConfig\022V\n\025client_authe"
-  "ntication\030\001 \001(\0162!.viam.app.v1.ClientAuth"
-  "enticationR\024clientAuthentication\022%\n\004pkce"
-  "\030\002 \001(\0162\021.viam.app.v1.PKCER\004pkce\022A\n\016url_v"
-  "alidation\030\003 \001(\0162\032.viam.app.v1.URLValidat"
-  "ionR\rurlValidation\022\037\n\013origin_uris\030\004 \003(\tR"
-  "\noriginUris\022#\n\rredirect_uris\030\005 \003(\tR\014redi"
-  "rectUris\022\035\n\nlogout_uri\030\006 \001(\tR\tlogoutUri\022"
-  "@\n\016enabled_grants\030\007 \003(\0162\031.viam.app.v1.En"
-  "abledGrantR\renabledGrants\022.\n\023invite_redi"
-  "rect_uri\030\010 \001(\tR\021inviteRedirectUri\"V\n\025Get"
-  "AppBrandingRequest\022)\n\020public_namespace\030\001"
-  " \001(\tR\017publicNamespace\022\022\n\004name\030\002 \001(\tR\004nam"
-  "e\"\212\001\n\rTextOverrides\022>\n\006fields\030\001 \003(\0132&.vi"
-  "am.app.v1.TextOverrides.FieldsEntryR\006fie"
-  "lds\0329\n\013FieldsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005"
-  "value\030\002 \001(\tR\005value:\0028\001\"\344\002\n\026GetAppBrandin"
-  "gResponse\022 \n\tlogo_path\030\001 \001(\tH\000R\010logoPath"
-  "\210\001\001\022l\n\023text_customizations\030\002 \003(\0132;.viam."
-  "app.v1.GetAppBrandingResponse.TextCustom"
-  "izationsEntryR\022textCustomizations\022!\n\014fra"
-  "gment_ids\030\003 \003(\tR\013fragmentIds\022&\n\017allowed_"
-  "org_ids\030\004 \003(\tR\rallowedOrgIds\032a\n\027TextCust"
-  "omizationsEntry\022\020\n\003key\030\001 \001(\tR\003key\0220\n\005val"
-  "ue\030\002 \001(\0132\032.viam.app.v1.TextOverridesR\005va"
-  "lue:\0028\001B\014\n\n_logo_path\"d\n\021AppCustomizatio"
-  "ns\022O\n\016machine_picker\030\001 \001(\0132(.viam.app.v1"
-  ".MachinePickerCustomizationsR\rmachinePic"
-  "ker\"|\n\033MachinePickerCustomizations\022\035\n\007he"
-  "ading\030\001 \001(\tH\000R\007heading\210\001\001\022#\n\nsubheading\030"
-  "\002 \001(\tH\001R\nsubheading\210\001\001B\n\n\010_headingB\r\n\013_s"
-  "ubheading\"y\n\034UploadDevicePushTokenReques"
-  "t\022\025\n\006app_id\030\001 \001(\tR\005appId\022!\n\014device_token"
-  "\030\002 \001(\tR\013deviceToken\022\037\n\013device_uuid\030\003 \001(\t"
-  "R\ndeviceUuid\"\037\n\035UploadDevicePushTokenRes"
-  "ponse\"V\n\034DeleteDevicePushTokenRequest\022\025\n"
-  "\006app_id\030\001 \001(\tR\005appId\022\037\n\013device_uuid\030\002 \001("
-  "\tR\ndeviceUuid\"\037\n\035DeleteDevicePushTokenRe"
-  "sponse\"3\n\032GetDevicePushTokensRequest\022\025\n\006"
-  "app_id\030\001 \001(\tR\005appId\"B\n\033GetDevicePushToke"
-  "nsResponse\022#\n\rdevice_tokens\030\001 \003(\tR\014devic"
-  "eTokens\"i\n\030SetFirebaseConfigRequest\022\025\n\006o"
-  "rg_id\030\001 \001(\tR\005orgId\022\025\n\006app_id\030\002 \001(\tR\005appI"
-  "d\022\037\n\013config_json\030\003 \001(\tR\nconfigJson\"\033\n\031Se"
-  "tFirebaseConfigResponse\"1\n\030GetFirebaseCo"
-  "nfigRequest\022\025\n\006org_id\030\001 \001(\tR\005orgId\"2\n\031Ge"
-  "tFirebaseConfigResponse\022\025\n\006app_id\030\001 \001(\tR"
-  "\005appId\"K\n\033DeleteFirebaseConfigRequest\022\025\n"
-  "\006org_id\030\001 \001(\tR\005orgId\022\025\n\006app_id\030\002 \001(\tR\005ap"
-  "pId\"\036\n\034DeleteFirebaseConfigResponse*\177\n\013O"
-  "nlineState\022\034\n\030ONLINE_STATE_UNSPECIFIED\020\000"
-  "\022\027\n\023ONLINE_STATE_ONLINE\020\001\022\030\n\024ONLINE_STAT"
-  "E_OFFLINE\020\002\022\037\n\033ONLINE_STATE_AWAITING_SET"
-  "UP\020\003*\321\001\n\022AuthenticationType\022#\n\037AUTHENTIC"
-  "ATION_TYPE_UNSPECIFIED\020\000\022!\n\035AUTHENTICATI"
-  "ON_TYPE_WEB_OAUTH\020\001\022\037\n\033AUTHENTICATION_TY"
-  "PE_API_KEY\020\002\022)\n%AUTHENTICATION_TYPE_ROBO"
-  "T_PART_SECRET\020\003\022\'\n#AUTHENTICATION_TYPE_L"
-  "OCATION_SECRET\020\004*\220\001\n\013LoginMethod\022\034\n\030LOGI"
-  "N_METHOD_UNSPECIFIED\020\000\022\031\n\025LOGIN_METHOD_P"
-  "ASSWORD\020\001\022\027\n\023LOGIN_METHOD_GOOGLE\020\002\022\027\n\023LO"
-  "GIN_METHOD_GITHUB\020\003\022\026\n\022LOGIN_METHOD_APPL"
-  "E\020\004*X\n\010LogOrder\022\031\n\025LOG_ORDER_UNSPECIFIED"
-  "\020\000\022\027\n\023LOG_ORDER_ASCENDING\020\001\022\030\n\024LOG_ORDER"
-  "_DESCENDING\020\002*\243\001\n\022FragmentVisibility\022#\n\037"
-  "FRAGMENT_VISIBILITY_UNSPECIFIED\020\000\022\037\n\033FRA"
-  "GMENT_VISIBILITY_PRIVATE\020\001\022\036\n\032FRAGMENT_V"
-  "ISIBILITY_PUBLIC\020\002\022\'\n#FRAGMENT_VISIBILIT"
-  "Y_PUBLIC_UNLISTED\020\003*\335\001\n\021FragmentErrorTyp"
-  "e\022#\n\037FRAGMENT_ERROR_TYPE_UNSPECIFIED\020\000\022!"
-  "\n\035FRAGMENT_ERROR_TYPE_NO_ACCESS\020\001\022.\n*FRA"
-  "GMENT_ERROR_TYPE_NESTING_LIMIT_EXCEEDED\020"
-  "\002\022(\n$FRAGMENT_ERROR_TYPE_CHILD_ID_INVALI"
-  "D\020\003\022&\n\"FRAGMENT_ERROR_TYPE_CYCLE_DETECTE"
-  "D\020\004*{\n\020ModuleSourceType\022\"\n\036MODULE_SOURCE"
-  "_TYPE_UNSPECIFIED\020\000\022\037\n\033MODULE_SOURCE_TYP"
-  "E_EXTERNAL\020\001\022\"\n\036MODULE_SOURCE_TYPE_VIAM_"
-  "HOSTED\020\002*\202\001\n\016ModuleLanguage\022\037\n\033MODULE_LA"
-  "NGUAGE_UNSPECIFIED\020\000\022\032\n\026MODULE_LANGUAGE_"
-  "GOLANG\020\001\022\032\n\026MODULE_LANGUAGE_PYTHON\020\002\022\027\n\023"
-  "MODULE_LANGUAGE_CPP\020\003*\207\001\n\022RegistryItemSt"
-  "atus\022$\n REGISTRY_ITEM_STATUS_UNSPECIFIED"
-  "\020\000\022\"\n\036REGISTRY_ITEM_STATUS_PUBLISHED\020\001\022\'"
-  "\n#REGISTRY_ITEM_STATUS_IN_DEVELOPMENT\020\002*"
-  "w\n\nVisibility\022\032\n\026VISIBILITY_UNSPECIFIED\020"
-  "\000\022\026\n\022VISIBILITY_PRIVATE\020\001\022\025\n\021VISIBILITY_"
-  "PUBLIC\020\002\022\036\n\032VISIBILITY_PUBLIC_UNLISTED\020\003"
-  "*\\\n\007AppType\022\030\n\024APP_TYPE_UNSPECIFIED\020\000\022\033\n"
-  "\027APP_TYPE_SINGLE_MACHINE\020\001\022\032\n\026APP_TYPE_M"
-  "ULTI_MACHINE\020\002*\301\001\n\024ClientAuthentication\022"
-  "%\n!CLIENT_AUTHENTICATION_UNSPECIFIED\020\000\022\""
-  "\n\036CLIENT_AUTHENTICATION_REQUIRED\020\001\022&\n\"CL"
-  "IENT_AUTHENTICATION_NOT_REQUIRED\020\002\0226\n2CL"
-  "IENT_AUTHENTICATION_NOT_REQUIRED_WHEN_US"
-  "ING_PKCE\020\003*~\n\004PKCE\022\024\n\020PKCE_UNSPECIFIED\020\000"
-  "\022\021\n\rPKCE_REQUIRED\020\001\022\025\n\021PKCE_NOT_REQUIRED"
-  "\020\002\0226\n2PKCE_NOT_REQUIRED_WHEN_USING_CLIEN"
-  "T_AUTHENTICATION\020\003*s\n\rURLValidation\022\036\n\032U"
-  "RL_VALIDATION_UNSPECIFIED\020\000\022\036\n\032URL_VALID"
-  "ATION_EXACT_MATCH\020\001\022\"\n\036URL_VALIDATION_AL"
-  "LOW_WILDCARDS\020\002*\313\001\n\014EnabledGrant\022\035\n\031ENAB"
-  "LED_GRANT_UNSPECIFIED\020\000\022$\n ENABLED_GRANT"
-  "_AUTHORIZATION_CODE\020\001\022\032\n\026ENABLED_GRANT_I"
-  "MPLICIT\020\002\022\032\n\026ENABLED_GRANT_PASSWORD\020\003\022\037\n"
-  "\033ENABLED_GRANT_REFRESH_TOKEN\020\004\022\035\n\031ENABLE"
-  "D_GRANT_DEVICE_CODE\020\0052\214i\n\nAppService\022_\n\020"
-  "GetUserIDByEmail\022$.viam.app.v1.GetUserID"
-  "ByEmailRequest\032%.viam.app.v1.GetUserIDBy"
-  "EmailResponse\022e\n\022CreateOrganization\022&.vi"
-  "am.app.v1.CreateOrganizationRequest\032\'.vi"
-  "am.app.v1.CreateOrganizationResponse\022b\n\021"
-  "ListOrganizations\022%.viam.app.v1.ListOrga"
-  "nizationsRequest\032&.viam.app.v1.ListOrgan"
-  "izationsResponse\022\233\001\n$GetOrganizationsWit"
-  "hAccessToLocation\0228.viam.app.v1.GetOrgan"
-  "izationsWithAccessToLocationRequest\0329.vi"
-  "am.app.v1.GetOrganizationsWithAccessToLo"
-  "cationResponse\022t\n\027ListOrganizationsByUse"
-  "r\022+.viam.app.v1.ListOrganizationsByUserR"
-  "equest\032,.viam.app.v1.ListOrganizationsBy"
-  "UserResponse\022h\n\023SearchOrganizations\022\'.vi"
-  "am.app.v1.SearchOrganizationsRequest\032(.v"
-  "iam.app.v1.SearchOrganizationsResponse\022\\"
-  "\n\017GetOrganization\022#.viam.app.v1.GetOrgan"
-  "izationRequest\032$.viam.app.v1.GetOrganiza"
-  "tionResponse\022\233\001\n$GetOrganizationNamespac"
-  "eAvailability\0228.viam.app.v1.GetOrganizat"
-  "ionNamespaceAvailabilityRequest\0329.viam.a"
-  "pp.v1.GetOrganizationNamespaceAvailabili"
-  "tyResponse\022e\n\022UpdateOrganization\022&.viam."
-  "app.v1.UpdateOrganizationRequest\032\'.viam."
-  "app.v1.UpdateOrganizationResponse\022\200\001\n\033Up"
-  "dateOrganizationNamespace\022/.viam.app.v1."
-  "UpdateOrganizationNamespaceRequest\0320.via"
-  "m.app.v1.UpdateOrganizationNamespaceResp"
-  "onse\022e\n\022DeleteOrganization\022&.viam.app.v1"
-  ".DeleteOrganizationRequest\032\'.viam.app.v1"
-  ".DeleteOrganizationResponse\022t\n\027GetOrgani"
-  "zationMetadata\022+.viam.app.v1.GetOrganiza"
-  "tionMetadataRequest\032,.viam.app.v1.GetOrg"
-  "anizationMetadataResponse\022}\n\032UpdateOrgan"
-  "izationMetadata\022..viam.app.v1.UpdateOrga"
-  "nizationMetadataRequest\032/.viam.app.v1.Up"
-  "dateOrganizationMetadataResponse\022t\n\027List"
-  "OrganizationMembers\022+.viam.app.v1.ListOr"
-  "ganizationMembersRequest\032,.viam.app.v1.L"
-  "istOrganizationMembersResponse\022w\n\030Create"
-  "OrganizationInvite\022,.viam.app.v1.CreateO"
-  "rganizationInviteRequest\032-.viam.app.v1.C"
-  "reateOrganizationInviteResponse\022\241\001\n&Upda"
-  "teOrganizationInviteAuthorizations\022:.via"
-  "m.app.v1.UpdateOrganizationInviteAuthori"
-  "zationsRequest\032;.viam.app.v1.UpdateOrgan"
-  "izationInviteAuthorizationsResponse\022w\n\030D"
-  "eleteOrganizationMember\022,.viam.app.v1.De"
-  "leteOrganizationMemberRequest\032-.viam.app"
-  ".v1.DeleteOrganizationMemberResponse\022w\n\030"
-  "DeleteOrganizationInvite\022,.viam.app.v1.D"
-  "eleteOrganizationInviteRequest\032-.viam.ap"
-  "p.v1.DeleteOrganizationInviteResponse\022w\n"
-  "\030ResendOrganizationInvite\022,.viam.app.v1."
-  "ResendOrganizationInviteRequest\032-.viam.a"
-  "pp.v1.ResendOrganizationInviteResponse\022k"
-  "\n\024EnableBillingService\022(.viam.app.v1.Ena"
-  "bleBillingServiceRequest\032).viam.app.v1.E"
-  "nableBillingServiceResponse\022n\n\025DisableBi"
-  "llingService\022).viam.app.v1.DisableBillin"
-  "gServiceRequest\032*.viam.app.v1.DisableBil"
-  "lingServiceResponse\022k\n\024UpdateBillingServ"
-  "ice\022(.viam.app.v1.UpdateBillingServiceRe"
-  "quest\032).viam.app.v1.UpdateBillingService"
-  "Response\022t\n\027GetBillingServiceConfig\022+.vi"
-  "am.app.v1.GetBillingServiceConfigRequest"
-  "\032,.viam.app.v1.GetBillingServiceConfigRe"
-  "sponse\022\200\001\n\033OrganizationSetSupportEmail\022/"
-  ".viam.app.v1.OrganizationSetSupportEmail"
-  "Request\0320.viam.app.v1.OrganizationSetSup"
-  "portEmailResponse\022\200\001\n\033OrganizationGetSup"
-  "portEmail\022/.viam.app.v1.OrganizationGetS"
-  "upportEmailRequest\0320.viam.app.v1.Organiz"
-  "ationGetSupportEmailResponse\022h\n\023Organiza"
-  "tionSetLogo\022\'.viam.app.v1.OrganizationSe"
-  "tLogoRequest\032(.viam.app.v1.OrganizationS"
-  "etLogoResponse\022h\n\023OrganizationGetLogo\022\'."
-  "viam.app.v1.OrganizationGetLogoRequest\032("
-  ".viam.app.v1.OrganizationGetLogoResponse"
-  "\022b\n\021EnableAuthService\022%.viam.app.v1.Enab"
-  "leAuthServiceRequest\032&.viam.app.v1.Enabl"
-  "eAuthServiceResponse\022e\n\022DisableAuthServi"
-  "ce\022&.viam.app.v1.DisableAuthServiceReque"
-  "st\032\'.viam.app.v1.DisableAuthServiceRespo"
-  "nse\022Y\n\016CreateOAuthApp\022\".viam.app.v1.Crea"
-  "teOAuthAppRequest\032#.viam.app.v1.CreateOA"
-  "uthAppResponse\022S\n\014ReadOAuthApp\022 .viam.ap"
-  "p.v1.ReadOAuthAppRequest\032!.viam.app.v1.R"
-  "eadOAuthAppResponse\022Y\n\016UpdateOAuthApp\022\"."
-  "viam.app.v1.UpdateOAuthAppRequest\032#.viam"
-  ".app.v1.UpdateOAuthAppResponse\022Y\n\016Delete"
-  "OAuthApp\022\".viam.app.v1.DeleteOAuthAppReq"
-  "uest\032#.viam.app.v1.DeleteOAuthAppRespons"
-  "e\022V\n\rListOAuthApps\022!.viam.app.v1.ListOAu"
-  "thAppsRequest\032\".viam.app.v1.ListOAuthApp"
-  "sResponse\022e\n\022CreateOAuthAppUser\022&.viam.a"
-  "pp.v1.CreateOAuthAppUserRequest\032\'.viam.a"
-  "pp.v1.CreateOAuthAppUserResponse\022Y\n\016Crea"
-  "teLocation\022\".viam.app.v1.CreateLocationR"
-  "equest\032#.viam.app.v1.CreateLocationRespo"
-  "nse\022P\n\013GetLocation\022\037.viam.app.v1.GetLoca"
-  "tionRequest\032 .viam.app.v1.GetLocationRes"
-  "ponse\022Y\n\016UpdateLocation\022\".viam.app.v1.Up"
-  "dateLocationRequest\032#.viam.app.v1.Update"
-  "LocationResponse\022Y\n\016DeleteLocation\022\".via"
-  "m.app.v1.DeleteLocationRequest\032#.viam.ap"
-  "p.v1.DeleteLocationResponse\022h\n\023GetLocati"
-  "onMetadata\022\'.viam.app.v1.GetLocationMeta"
-  "dataRequest\032(.viam.app.v1.GetLocationMet"
-  "adataResponse\022q\n\026UpdateLocationMetadata\022"
-  "*.viam.app.v1.UpdateLocationMetadataRequ"
-  "est\032+.viam.app.v1.UpdateLocationMetadata"
-  "Response\022V\n\rListLocations\022!.viam.app.v1."
-  "ListLocationsRequest\032\".viam.app.v1.ListL"
-  "ocationsResponse\022V\n\rShareLocation\022!.viam"
-  ".app.v1.ShareLocationRequest\032\".viam.app."
-  "v1.ShareLocationResponse\022\\\n\017UnshareLocat"
-  "ion\022#.viam.app.v1.UnshareLocationRequest"
-  "\032$.viam.app.v1.UnshareLocationResponse\022S"
-  "\n\014LocationAuth\022 .viam.app.v1.LocationAut"
-  "hRequest\032!.viam.app.v1.LocationAuthRespo"
-  "nse\022k\n\024CreateLocationSecret\022(.viam.app.v"
-  "1.CreateLocationSecretRequest\032).viam.app"
-  ".v1.CreateLocationSecretResponse\022k\n\024Dele"
-  "teLocationSecret\022(.viam.app.v1.DeleteLoc"
-  "ationSecretRequest\032).viam.app.v1.DeleteL"
-  "ocationSecretResponse\022G\n\010GetRobot\022\034.viam"
-  ".app.v1.GetRobotRequest\032\035.viam.app.v1.Ge"
-  "tRobotResponse\022_\n\020GetRobotMetadata\022$.via"
-  "m.app.v1.GetRobotMetadataRequest\032%.viam."
-  "app.v1.GetRobotMetadataResponse\022h\n\023Updat"
-  "eRobotMetadata\022\'.viam.app.v1.UpdateRobot"
-  "MetadataRequest\032(.viam.app.v1.UpdateRobo"
-  "tMetadataResponse\022k\n\024GetRoverRentalRobot"
-  "s\022(.viam.app.v1.GetRoverRentalRobotsRequ"
-  "est\032).viam.app.v1.GetRoverRentalRobotsRe"
-  "sponse\022V\n\rGetRobotParts\022!.viam.app.v1.Ge"
-  "tRobotPartsRequest\032\".viam.app.v1.GetRobo"
-  "tPartsResponse\022S\n\014GetRobotPart\022 .viam.ap"
-  "p.v1.GetRobotPartRequest\032!.viam.app.v1.G"
-  "etRobotPartResponse\022\206\001\n\035GetRobotPartByNa"
-  "meAndLocation\0221.viam.app.v1.GetRobotPart"
-  "ByNameAndLocationRequest\0322.viam.app.v1.G"
-  "etRobotPartByNameAndLocationResponse\022_\n\020"
-  "GetRobotPartLogs\022$.viam.app.v1.GetRobotP"
-  "artLogsRequest\032%.viam.app.v1.GetRobotPar"
-  "tLogsResponse\022d\n\021TailRobotPartLogs\022%.via"
-  "m.app.v1.TailRobotPartLogsRequest\032&.viam"
-  ".app.v1.TailRobotPartLogsResponse0\001\022h\n\023G"
-  "etRobotPartHistory\022\'.viam.app.v1.GetRobo"
-  "tPartHistoryRequest\032(.viam.app.v1.GetRob"
-  "otPartHistoryResponse\022\\\n\017UpdateRobotPart"
-  "\022#.viam.app.v1.UpdateRobotPartRequest\032$."
-  "viam.app.v1.UpdateRobotPartResponse\022b\n\021S"
-  "etConfigProperty\022%.viam.app.v1.SetConfig"
-  "PropertyRequest\032&.viam.app.v1.SetConfigP"
-  "ropertyResponse\022S\n\014NewRobotPart\022 .viam.a"
-  "pp.v1.NewRobotPartRequest\032!.viam.app.v1."
-  "NewRobotPartResponse\022\\\n\017DeleteRobotPart\022"
-  "#.viam.app.v1.DeleteRobotPartRequest\032$.v"
-  "iam.app.v1.DeleteRobotPartResponse\022k\n\024Ge"
-  "tRobotPartMetadata\022(.viam.app.v1.GetRobo"
-  "tPartMetadataRequest\032).viam.app.v1.GetRo"
-  "botPartMetadataResponse\022t\n\027UpdateRobotPa"
-  "rtMetadata\022+.viam.app.v1.UpdateRobotPart"
-  "MetadataRequest\032,.viam.app.v1.UpdateRobo"
-  "tPartMetadataResponse\022\\\n\017GetRobotAPIKeys"
-  "\022#.viam.app.v1.GetRobotAPIKeysRequest\032$."
-  "viam.app.v1.GetRobotAPIKeysResponse\022Y\n\016M"
-  "arkPartAsMain\022\".viam.app.v1.MarkPartAsMa"
-  "inRequest\032#.viam.app.v1.MarkPartAsMainRe"
-  "sponse\022e\n\022MarkPartForRestart\022&.viam.app."
-  "v1.MarkPartForRestartRequest\032\'.viam.app."
-  "v1.MarkPartForRestartResponse\022n\n\025CreateR"
-  "obotPartSecret\022).viam.app.v1.CreateRobot"
-  "PartSecretRequest\032*.viam.app.v1.CreateRo"
-  "botPartSecretResponse\022n\n\025DeleteRobotPart"
-  "Secret\022).viam.app.v1.DeleteRobotPartSecr"
-  "etRequest\032*.viam.app.v1.DeleteRobotPartS"
-  "ecretResponse\022M\n\nListRobots\022\036.viam.app.v"
-  "1.ListRobotsRequest\032\037.viam.app.v1.ListRo"
-  "botsResponse\022q\n\026ListRobotsForLocations\022*"
-  ".viam.app.v1.ListRobotsForLocationsReque"
-  "st\032+.viam.app.v1.ListRobotsForLocationsR"
-  "esponse\022_\n\020ListRobotsForOrg\022$.viam.app.v"
-  "1.ListRobotsForOrgRequest\032%.viam.app.v1."
-  "ListRobotsForOrgResponse\022G\n\010NewRobot\022\034.v"
-  "iam.app.v1.NewRobotRequest\032\035.viam.app.v1"
-  ".NewRobotResponse\022P\n\013UpdateRobot\022\037.viam."
-  "app.v1.UpdateRobotRequest\032 .viam.app.v1."
-  "UpdateRobotResponse\022P\n\013DeleteRobot\022\037.via"
-  "m.app.v1.DeleteRobotRequest\032 .viam.app.v"
-  "1.DeleteRobotResponse\022e\n\022AddFavoriteMach"
-  "ine\022&.viam.app.v1.AddFavoriteMachineRequ"
-  "est\032\'.viam.app.v1.AddFavoriteMachineResp"
-  "onse\022n\n\025RemoveFavoriteMachine\022).viam.app"
-  ".v1.RemoveFavoriteMachineRequest\032*.viam."
-  "app.v1.RemoveFavoriteMachineResponse\022k\n\024"
-  "ListFavoriteMachines\022(.viam.app.v1.ListF"
-  "avoriteMachinesRequest\032).viam.app.v1.Lis"
-  "tFavoriteMachinesResponse\022V\n\rListFragmen"
-  "ts\022!.viam.app.v1.ListFragmentsRequest\032\"."
-  "viam.app.v1.ListFragmentsResponse\022P\n\013Get"
-  "Fragment\022\037.viam.app.v1.GetFragmentReques"
-  "t\032 .viam.app.v1.GetFragmentResponse\022Y\n\016C"
-  "reateFragment\022\".viam.app.v1.CreateFragme"
-  "ntRequest\032#.viam.app.v1.CreateFragmentRe"
-  "sponse\022Y\n\016UpdateFragment\022\".viam.app.v1.U"
-  "pdateFragmentRequest\032#.viam.app.v1.Updat"
-  "eFragmentResponse\022Y\n\016DeleteFragment\022\".vi"
-  "am.app.v1.DeleteFragmentRequest\032#.viam.a"
-  "pp.v1.DeleteFragmentResponse\022h\n\023ListNest"
-  "edFragments\022\'.viam.app.v1.ListNestedFrag"
-  "mentsRequest\032(.viam.app.v1.ListNestedFra"
-  "gmentsResponse\022k\n\024ListMachineFragments\022("
-  ".viam.app.v1.ListMachineFragmentsRequest"
-  "\032).viam.app.v1.ListMachineFragmentsRespo"
-  "nse\022k\n\024ListMachineSummaries\022(.viam.app.v"
-  "1.ListMachineSummariesRequest\032).viam.app"
-  ".v1.ListMachineSummariesResponse\022e\n\022GetF"
-  "ragmentHistory\022&.viam.app.v1.GetFragment"
-  "HistoryRequest\032\'.viam.app.v1.GetFragment"
-  "HistoryResponse\022_\n\020GetFragmentUsage\022$.vi"
-  "am.app.v1.GetFragmentUsageRequest\032%.viam"
-  ".app.v1.GetFragmentUsageResponse\022Y\n\016SetF"
-  "ragmentTag\022\".viam.app.v1.SetFragmentTagR"
-  "equest\032#.viam.app.v1.SetFragmentTagRespo"
-  "nse\022b\n\021DeleteFragmentTag\022%.viam.app.v1.D"
-  "eleteFragmentTagRequest\032&.viam.app.v1.De"
-  "leteFragmentTagResponse\022D\n\007AddRole\022\033.via"
-  "m.app.v1.AddRoleRequest\032\034.viam.app.v1.Ad"
-  "dRoleResponse\022M\n\nRemoveRole\022\036.viam.app.v"
-  "1.RemoveRoleRequest\032\037.viam.app.v1.Remove"
-  "RoleResponse\022M\n\nChangeRole\022\036.viam.app.v1"
-  ".ChangeRoleRequest\032\037.viam.app.v1.ChangeR"
-  "oleResponse\022e\n\022ListAuthorizations\022&.viam"
-  ".app.v1.ListAuthorizationsRequest\032\'.viam"
-  ".app.v1.ListAuthorizationsResponse\022_\n\020Ch"
-  "eckPermissions\022$.viam.app.v1.CheckPermis"
-  "sionsRequest\032%.viam.app.v1.CheckPermissi"
-  "onsResponse\022\\\n\017GetRegistryItem\022#.viam.ap"
-  "p.v1.GetRegistryItemRequest\032$.viam.app.v"
-  "1.GetRegistryItemResponse\022e\n\022CreateRegis"
-  "tryItem\022&.viam.app.v1.CreateRegistryItem"
-  "Request\032\'.viam.app.v1.CreateRegistryItem"
-  "Response\022e\n\022UpdateRegistryItem\022&.viam.ap"
-  "p.v1.UpdateRegistryItemRequest\032\'.viam.ap"
-  "p.v1.UpdateRegistryItemResponse\022b\n\021ListR"
-  "egistryItems\022%.viam.app.v1.ListRegistryI"
-  "temsRequest\032&.viam.app.v1.ListRegistryIt"
-  "emsResponse\022e\n\022DeleteRegistryItem\022&.viam"
-  ".app.v1.DeleteRegistryItemRequest\032\'.viam"
-  ".app.v1.DeleteRegistryItemResponse\022e\n\022Re"
-  "nameRegistryItem\022&.viam.app.v1.RenameReg"
-  "istryItemRequest\032\'.viam.app.v1.RenameReg"
-  "istryItemResponse\022k\n\024TransferRegistryIte"
-  "m\022(.viam.app.v1.TransferRegistryItemRequ"
-  "est\032).viam.app.v1.TransferRegistryItemRe"
-  "sponse\022n\n\025DeprecateRegistryItem\022).viam.a"
-  "pp.v1.DeprecateRegistryItemRequest\032*.via"
-  "m.app.v1.DeprecateRegistryItemResponse\022t"
-  "\n\027UndeprecateRegistryItem\022+.viam.app.v1."
-  "UndeprecateRegistryItemRequest\032,.viam.ap"
-  "p.v1.UndeprecateRegistryItemResponse\022S\n\014"
-  "CreateModule\022 .viam.app.v1.CreateModuleR"
-  "equest\032!.viam.app.v1.CreateModuleRespons"
-  "e\022S\n\014UpdateModule\022 .viam.app.v1.UpdateMo"
-  "duleRequest\032!.viam.app.v1.UpdateModuleRe"
-  "sponse\022a\n\020UploadModuleFile\022$.viam.app.v1"
-  ".UploadModuleFileRequest\032%.viam.app.v1.U"
-  "ploadModuleFileResponse(\001\022J\n\tGetModule\022\035"
-  ".viam.app.v1.GetModuleRequest\032\036.viam.app"
-  ".v1.GetModuleResponse\022P\n\013ListModules\022\037.v"
-  "iam.app.v1.ListModulesRequest\032 .viam.app"
-  ".v1.ListModulesResponse\022\203\001\n\034DeprecateReg"
-  "istryItemVersion\0220.viam.app.v1.Deprecate"
-  "RegistryItemVersionRequest\0321.viam.app.v1"
-  ".DeprecateRegistryItemVersionResponse\022\211\001"
-  "\n\036UndeprecateRegistryItemVersion\0222.viam."
-  "app.v1.UndeprecateRegistryItemVersionReq"
-  "uest\0323.viam.app.v1.UndeprecateRegistryIt"
-  "emVersionResponse\022J\n\tCreateKey\022\035.viam.ap"
-  "p.v1.CreateKeyRequest\032\036.viam.app.v1.Crea"
-  "teKeyResponse\022J\n\tDeleteKey\022\035.viam.app.v1"
-  ".DeleteKeyRequest\032\036.viam.app.v1.DeleteKe"
-  "yResponse\022G\n\010ListKeys\022\034.viam.app.v1.List"
-  "KeysRequest\032\035.viam.app.v1.ListKeysRespon"
-  "se\022J\n\tRenameKey\022\035.viam.app.v1.RenameKeyR"
-  "equest\032\036.viam.app.v1.RenameKeyResponse\022J"
-  "\n\tRotateKey\022\035.viam.app.v1.RotateKeyReque"
-  "st\032\036.viam.app.v1.RotateKeyResponse\022\241\001\n&C"
-  "reateKeyFromExistingKeyAuthorizations\022:."
-  "viam.app.v1.CreateKeyFromExistingKeyAuth"
-  "orizationsRequest\032;.viam.app.v1.CreateKe"
-  "yFromExistingKeyAuthorizationsResponse\022V"
-  "\n\rGetAppContent\022!.viam.app.v1.GetAppCont"
-  "entRequest\032\".viam.app.v1.GetAppContentRe"
-  "sponse\022Y\n\016GetAppBranding\022\".viam.app.v1.G"
-  "etAppBrandingRequest\032#.viam.app.v1.GetAp"
-  "pBrandingResponse\022n\n\025UploadDevicePushTok"
-  "en\022).viam.app.v1.UploadDevicePushTokenRe"
-  "quest\032*.viam.app.v1.UploadDevicePushToke"
-  "nResponse\022n\n\025DeleteDevicePushToken\022).via"
-  "m.app.v1.DeleteDevicePushTokenRequest\032*."
-  "viam.app.v1.DeleteDevicePushTokenRespons"
-  "e\022h\n\023GetDevicePushTokens\022\'.viam.app.v1.G"
-  "etDevicePushTokensRequest\032(.viam.app.v1."
-  "GetDevicePushTokensResponse\022b\n\021SetFireba"
-  "seConfig\022%.viam.app.v1.SetFirebaseConfig"
-  "Request\032&.viam.app.v1.SetFirebaseConfigR"
-  "esponse\022b\n\021GetFirebaseConfig\022%.viam.app."
-  "v1.GetFirebaseConfigRequest\032&.viam.app.v"
-  "1.GetFirebaseConfigResponse\022k\n\024DeleteFir"
-  "ebaseConfig\022(.viam.app.v1.DeleteFirebase"
-  "ConfigRequest\032).viam.app.v1.DeleteFireba"
-  "seConfigResponse\022j\n\023StreamAssistantTurn\022"
-  "\'.viam.app.v1.StreamAssistantTurnRequest"
-  "\032(.viam.app.v1.StreamAssistantTurnRespon"
-  "se0\001\022b\n\021StopAssistantTurn\022%.viam.app.v1."
-  "StopAssistantTurnRequest\032&.viam.app.v1.S"
-  "topAssistantTurnResponse\022}\n\032ListAssistan"
-  "tConversations\022..viam.app.v1.ListAssista"
-  "ntConversationsRequest\032/.viam.app.v1.Lis"
-  "tAssistantConversationsResponse\022w\n\030GetAs"
-  "sistantConversation\022,.viam.app.v1.GetAss"
-  "istantConversationRequest\032-.viam.app.v1."
-  "GetAssistantConversationResponse\022h\n\023List"
-  "AssistantModels\022\'.viam.app.v1.ListAssist"
-  "antModelsRequest\032(.viam.app.v1.ListAssis"
-  "tantModelsResponse\022t\n\027SubmitAssistantFee"
-  "dback\022+.viam.app.v1.SubmitAssistantFeedb"
-  "ackRequest\032,.viam.app.v1.SubmitAssistant"
-  "FeedbackResponse\022b\n\021GetAssistantUsage\022%."
-  "viam.app.v1.GetAssistantUsageRequest\032&.v"
-  "iam.app.v1.GetAssistantUsageResponseB\030Z\026"
-  "go.viam.com/api/app/v1b\006proto3"
+  "\001(\tR\007robotId\"\266\002\n\006APIKey\022\016\n\002id\030\001 \001(\tR\002id\022"
+  "\020\n\003key\030\002 \001(\tR\003key\022\022\n\004name\030\003 \001(\tR\004name\0229\n"
+  "\ncreated_on\030\004 \001(\0132\032.google.protobuf.Time"
+  "stampR\tcreatedOn\022-\n\022created_by_user_id\030\005"
+  " \001(\tH\000R\017createdByUserId\0222\n\025created_by_ap"
+  "i_key_id\030\006 \001(\tH\000R\021createdByApiKeyId\022<\n\tl"
+  "ast_used\030\007 \001(\0132\032.google.protobuf.Timesta"
+  "mpH\001R\010lastUsed\210\001\001B\014\n\ncreated_byB\014\n\n_last"
+  "_used\"[\n\027GetRobotAPIKeysResponse\022@\n\010api_"
+  "keys\030\001 \003(\0132%.viam.app.v1.APIKeyWithAutho"
+  "rizationsR\007apiKeys\"\031\n\027DeleteRobotPartRes"
+  "ponse\"\266\007\n\010Fragment\0223\n\002id\030\001 \001(\tB#\232\204\236\003\036bso"
+  "n:\"_id\" json:\"id,omitempty\"R\002id\0220\n\004name\030"
+  "\002 \001(\tB\034\232\204\236\003\027bson:\"name\" json:\"name\"R\004nam"
+  "e\022Y\n\010fragment\030\003 \001(\0132\027.google.protobuf.St"
+  "ructB$\232\204\236\003\037bson:\"fragment\" json:\"fragmen"
+  "t\"R\010fragment\022Z\n\022organization_owner\030\004 \001(\t"
+  "B+\232\204\236\003&bson:\"organization_owner\" json:\"o"
+  "wner\"R\021organizationOwner\0228\n\006public\030\005 \001(\010"
+  "B \232\204\236\003\033bson:\"public\" json:\"public\"R\006publ"
+  "ic\022Q\n\ncreated_on\030\006 \001(\0132\032.google.protobuf"
+  ".TimestampB\026\232\204\236\003\021bson:\"created_on\"R\tcrea"
+  "tedOn\022+\n\021organization_name\030\007 \001(\tR\020organi"
+  "zationName\022(\n\020robot_part_count\030\t \001(\005R\016ro"
+  "botPartCount\022-\n\022organization_count\030\n \001(\005"
+  "R\021organizationCount\022+\n\022only_used_by_owne"
+  "r\030\013 \001(\010R\017onlyUsedByOwner\022\?\n\nvisibility\030\014"
+  " \001(\0162\037.viam.app.v1.FragmentVisibilityR\nv"
+  "isibility\022Z\n\014last_updated\030\r \001(\0132\032.google"
+  ".protobuf.TimestampB\033\232\204\236\003\026bson:\"last_upd"
+  "ated_at\"R\013lastUpdated\022\032\n\010revision\030\016 \001(\tR"
+  "\010revision\022.\n\020public_namespace\030\017 \001(\tH\000R\017p"
+  "ublicNamespace\210\001\001\0225\n\024fragment_config_jso"
+  "n\030\020 \001(\tH\001R\022fragmentConfigJson\210\001\001B\023\n\021_pub"
+  "lic_namespaceB\027\n\025_fragment_config_json\"\370"
+  "\003\n\024FragmentHistoryEntry\022@\n\010fragment\030\001 \001("
+  "\tB$\232\204\236\003\037bson:\"fragment\" json:\"fragment\"R"
+  "\010fragment\022_\n\tedited_on\030\002 \001(\0132\032.google.pr"
+  "otobuf.TimestampB&\232\204\236\003!bson:\"edited_on\" "
+  "json:\"edited_on\"R\010editedOn\022C\n\003old\030\003 \001(\0132"
+  "\025.viam.app.v1.FragmentB\032\232\204\236\003\025bson:\"old\" "
+  "json:\"old\"R\003old\022c\n\tedited_by\030\004 \001(\0132\036.via"
+  "m.app.v1.AuthenticatorInfoB&\232\204\236\003!bson:\"e"
+  "dited_by\" json:\"edited_by\"R\010editedBy\022@\n\010"
+  "revision\030\005 \001(\tB$\232\204\236\003\037bson:\"revision\" jso"
+  "n:\"revision\"R\010revision\022Q\n\006config\030\006 \001(\0132\027"
+  ".google.protobuf.StructB \232\204\236\003\033bson:\"conf"
+  "ig\" json:\"config\"R\006config\"i\n\020FragmentRev"
+  "ision\022\032\n\010revision\030\001 \001(\tR\010revision\0229\n\ncre"
+  "ated_at\030\002 \001(\0132\032.google.protobuf.Timestam"
+  "pR\tcreatedAt\";\n\013FragmentTag\022\020\n\003tag\030\001 \001(\t"
+  "R\003tag\022\032\n\010revision\030\002 \001(\tR\010revision\"\207\001\n\rFr"
+  "agmentError\022=\n\nerror_type\030\001 \001(\0162\036.viam.a"
+  "pp.v1.FragmentErrorTypeR\terrorType\022\037\n\013fr"
+  "agment_id\030\002 \001(\tR\nfragmentId\022\026\n\006detail\030\003 "
+  "\001(\tR\006detail\"\324\001\n\rFragmentUsage\022\037\n\013fragmen"
+  "t_id\030\001 \001(\tR\nfragmentId\022$\n\rorganizations\030"
+  "\002 \001(\005R\rorganizations\022\032\n\010machines\030\003 \001(\005R\010"
+  "machines\0225\n\027machines_in_current_org\030\004 \001("
+  "\005R\024machinesInCurrentOrg\022\035\n\007version\030\005 \001(\t"
+  "H\000R\007version\210\001\001B\n\n\010_version\"\343\002\n\016FragmentI"
+  "mport\022\037\n\013fragment_id\030\001 \001(\tR\nfragmentId\022\030"
+  "\n\007version\030\002 \001(\tR\007version\022\033\n\006prefix\030\003 \001(\t"
+  "H\000R\006prefix\210\001\001\022L\n\tvariables\030\004 \003(\0132*.viam."
+  "app.v1.FragmentImport.VariablesEntryB\002\030\001"
+  "R\tvariables\022K\n\022fragment_variables\030\005 \001(\0132"
+  "\027.google.protobuf.StructH\001R\021fragmentVari"
+  "ables\210\001\001\032<\n\016VariablesEntry\022\020\n\003key\030\001 \001(\tR"
+  "\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001B\t\n\007_prefi"
+  "xB\025\n\023_fragment_variables\"\303\001\n\020ResolvedFra"
+  "gment\022\037\n\013fragment_id\030\001 \001(\tR\nfragmentId\022@"
+  "\n\017resolved_config\030\002 \001(\0132\027.google.protobu"
+  "f.StructR\016resolvedConfig\0220\n\005error\030\003 \001(\0132"
+  "\032.viam.app.v1.FragmentErrorR\005error\022\032\n\010re"
+  "vision\030\004 \001(\tR\010revision\"\262\001\n\024ListFragments"
+  "Request\022\'\n\017organization_id\030\001 \001(\tR\016organi"
+  "zationId\022\037\n\013show_public\030\002 \001(\010R\nshowPubli"
+  "c\022P\n\023fragment_visibility\030\003 \003(\0162\037.viam.ap"
+  "p.v1.FragmentVisibilityR\022fragmentVisibil"
+  "ity\"\221\001\n\025ListFragmentsResponse\0223\n\tfragmen"
+  "ts\030\001 \003(\0132\025.viam.app.v1.FragmentR\tfragmen"
+  "ts\022C\n\017fragment_usages\030\002 \003(\0132\032.viam.app.v"
+  "1.FragmentUsageR\016fragmentUsages\"\207\001\n\022GetF"
+  "ragmentRequest\022\016\n\002id\030\001 \001(\tR\002id\0226\n\027curren"
+  "t_organization_id\030\002 \001(\tR\025currentOrganiza"
+  "tionId\022\035\n\007version\030\003 \001(\tH\000R\007version\210\001\001B\n\n"
+  "\010_version\"\366\001\n\023GetFragmentResponse\0221\n\010fra"
+  "gment\030\001 \001(\0132\025.viam.app.v1.FragmentR\010frag"
+  "ment\022A\n\016fragment_usage\030\002 \001(\0132\032.viam.app."
+  "v1.FragmentUsageR\rfragmentUsage\022;\n\trevis"
+  "ions\030\003 \003(\0132\035.viam.app.v1.FragmentRevisio"
+  "nR\trevisions\022,\n\004tags\030\004 \003(\0132\030.viam.app.v1"
+  ".FragmentTagR\004tags\"\332\001\n\025CreateFragmentReq"
+  "uest\022\022\n\004name\030\001 \001(\tR\004name\022/\n\006config\030\002 \001(\013"
+  "2\027.google.protobuf.StructR\006config\022\'\n\017org"
+  "anization_id\030\003 \001(\tR\016organizationId\022D\n\nvi"
+  "sibility\030\004 \001(\0162\037.viam.app.v1.FragmentVis"
+  "ibilityH\000R\nvisibility\210\001\001B\r\n\013_visibility\""
+  "K\n\026CreateFragmentResponse\0221\n\010fragment\030\001 "
+  "\001(\0132\025.viam.app.v1.FragmentR\010fragment\"\234\003\n"
+  "\025UpdateFragmentRequest\022\016\n\002id\030\001 \001(\tR\002id\022\022"
+  "\n\004name\030\002 \001(\tR\004name\022/\n\006config\030\003 \001(\0132\027.goo"
+  "gle.protobuf.StructR\006config\022\033\n\006public\030\004 "
+  "\001(\010H\000R\006public\210\001\001\022D\n\nvisibility\030\005 \001(\0162\037.v"
+  "iam.app.v1.FragmentVisibilityH\001R\nvisibil"
+  "ity\210\001\001\022K\n\021last_known_update\030\006 \001(\0132\032.goog"
+  "le.protobuf.TimestampH\002R\017lastKnownUpdate"
+  "\210\001\001\0225\n\024fragment_config_json\030\007 \001(\tH\003R\022fra"
+  "gmentConfigJson\210\001\001B\t\n\007_publicB\r\n\013_visibi"
+  "lityB\024\n\022_last_known_updateB\027\n\025_fragment_"
+  "config_json\"K\n\026UpdateFragmentResponse\0221\n"
+  "\010fragment\030\001 \001(\0132\025.viam.app.v1.FragmentR\010"
+  "fragment\"\'\n\025DeleteFragmentRequest\022\016\n\002id\030"
+  "\001 \001(\tR\002id\"\030\n\026DeleteFragmentResponse\"\221\001\n\031"
+  "GetFragmentHistoryRequest\022\016\n\002id\030\001 \001(\tR\002i"
+  "d\022\"\n\npage_token\030\002 \001(\tH\000R\tpageToken\210\001\001\022\"\n"
+  "\npage_limit\030\003 \001(\003H\001R\tpageLimit\210\001\001B\r\n\013_pa"
+  "ge_tokenB\r\n\013_page_limit\"\201\001\n\032GetFragmentH"
+  "istoryResponse\022;\n\007history\030\001 \003(\0132!.viam.a"
+  "pp.v1.FragmentHistoryEntryR\007history\022&\n\017n"
+  "ext_page_token\030\002 \001(\tR\rnextPageToken\":\n\027G"
+  "etFragmentUsageRequest\022\037\n\013fragment_id\030\001 "
+  "\001(\tR\nfragmentId\"]\n\030GetFragmentUsageRespo"
+  "nse\022A\n\016version_usages\030\001 \003(\0132\032.viam.app.v"
+  "1.FragmentUsageR\rversionUsages\"f\n\025SetFra"
+  "gmentTagRequest\022\037\n\013fragment_id\030\001 \001(\tR\nfr"
+  "agmentId\022\020\n\003tag\030\002 \001(\tR\003tag\022\032\n\010revision\030\003"
+  " \001(\tR\010revision\"F\n\026SetFragmentTagResponse"
+  "\022,\n\004tags\030\001 \003(\0132\030.viam.app.v1.FragmentTag"
+  "R\004tags\"M\n\030DeleteFragmentTagRequest\022\037\n\013fr"
+  "agment_id\030\001 \001(\tR\nfragmentId\022\020\n\003tag\030\002 \001(\t"
+  "R\003tag\"I\n\031DeleteFragmentTagResponse\022,\n\004ta"
+  "gs\030\001 \003(\0132\030.viam.app.v1.FragmentTagR\004tags"
+  "\"4\n\021ListRobotsRequest\022\037\n\013location_id\030\001 \001"
+  "(\tR\nlocationId\"B\n\035ListRobotsForLocations"
+  "Request\022!\n\014location_ids\030\001 \003(\tR\013locationI"
+  "ds\"0\n\027ListRobotsForOrgRequest\022\025\n\006org_id\030"
+  "\001 \001(\tR\005orgId\"`\n\022AdditionalFragment\022\037\n\013fr"
+  "agment_id\030\001 \001(\tR\nfragmentId\022\035\n\007version\030\002"
+  " \001(\tH\000R\007version\210\001\001B\n\n\010_version\"\246\001\n\032ListN"
+  "estedFragmentsRequest\022$\n\013fragment_id\030\001 \001"
+  "(\tH\000R\nfragmentId\210\001\001\022R\n\024additional_fragme"
+  "nts\030\002 \003(\0132\037.viam.app.v1.AdditionalFragme"
+  "ntR\023additionalFragmentsB\016\n\014_fragment_id\""
+  "\240\001\n\033ListNestedFragmentsResponse\0223\n\tfragm"
+  "ents\030\001 \003(\0132\025.viam.app.v1.FragmentR\tfragm"
+  "ents\022L\n\022resolved_fragments\030\002 \003(\0132\035.viam."
+  "app.v1.ResolvedFragmentR\021resolvedFragmen"
+  "ts\"\310\001\n\033ListMachineFragmentsRequest\022\035\n\nma"
+  "chine_id\030\001 \001(\tR\tmachineId\0226\n\027additional_"
+  "fragment_ids\030\002 \003(\tR\025additionalFragmentId"
+  "s\022R\n\024additional_fragments\030\003 \003(\0132\037.viam.a"
+  "pp.v1.AdditionalFragmentR\023additionalFrag"
+  "ments\"\241\001\n\034ListMachineFragmentsResponse\0223"
+  "\n\tfragments\030\001 \003(\0132\025.viam.app.v1.Fragment"
+  "R\tfragments\022L\n\022resolved_fragments\030\002 \003(\0132"
+  "\035.viam.app.v1.ResolvedFragmentR\021resolved"
+  "Fragments\"\261\001\n\033ListMachineSummariesReques"
+  "t\022\'\n\017organization_id\030\001 \001(\tR\016organization"
+  "Id\022!\n\014fragment_ids\030\002 \003(\tR\013fragmentIds\022!\n"
+  "\014location_ids\030\003 \003(\tR\013locationIds\022\031\n\005limi"
+  "t\030\004 \001(\005H\000R\005limit\210\001\001B\010\n\006_limit\"k\n\034ListMac"
+  "hineSummariesResponse\022K\n\022location_summar"
+  "ies\030\001 \003(\0132\034.viam.app.v1.LocationSummaryR"
+  "\021locationSummaries\"\241\001\n\017LocationSummary\022\037"
+  "\n\013location_id\030\001 \001(\tR\nlocationId\022#\n\rlocat"
+  "ion_name\030\002 \001(\tR\014locationName\022H\n\021machine_"
+  "summaries\030\003 \003(\0132\033.viam.app.v1.MachineSum"
+  "maryR\020machineSummaries\"\223\001\n\016MachineSummar"
+  "y\022\035\n\nmachine_id\030\001 \001(\tR\tmachineId\022!\n\014mach"
+  "ine_name\030\002 \001(\tR\013machineName\022\?\n\016part_summ"
+  "aries\030\003 \003(\0132\030.viam.app.v1.PartSummaryR\rp"
+  "artSummaries\";\n\017FragmentSummary\022\016\n\002id\030\001 "
+  "\001(\tR\002id\022\022\n\004name\030\003 \001(\tR\004nameJ\004\010\002\020\003\"N\n\021Via"
+  "mServerVersion\022\026\n\005major\030\001 \001(\tH\000R\005major\022\026"
+  "\n\005minor\030\002 \001(\tH\000R\005minorB\t\n\007version\"M\n\020Via"
+  "mAgentVersion\022\026\n\005major\030\001 \001(\tH\000R\005major\022\026\n"
+  "\005minor\030\002 \001(\tH\000R\005minorB\t\n\007version\"\310\006\n\013Par"
+  "tSummary\022\027\n\007part_id\030\001 \001(\tR\006partId\022\033\n\tpar"
+  "t_name\030\002 \001(\tR\010partName\022 \n\014is_main_part\030\013"
+  " \001(\010R\nisMainPart\022;\n\014online_state\030\014 \001(\0162\030"
+  ".viam.app.v1.OnlineStateR\013onlineState\0220\n"
+  "\024seconds_since_online\030\r \001(\003R\022secondsSinc"
+  "eOnline\022@\n\013last_access\030\016 \001(\0132\032.google.pr"
+  "otobuf.TimestampH\000R\nlastAccess\210\001\001\022@\n\013las"
+  "t_online\030\003 \001(\0132\032.google.protobuf.Timesta"
+  "mpH\001R\nlastOnline\210\001\001\022S\n\023viam_server_versi"
+  "on\030\004 \001(\0132\036.viam.app.v1.ViamServerVersion"
+  "H\002R\021viamServerVersion\210\001\001\022P\n\022viam_agent_v"
+  "ersion\030\005 \001(\0132\035.viam.app.v1.ViamAgentVers"
+  "ionH\003R\020viamAgentVersion\210\001\001\022\023\n\002os\030\006 \001(\tH\004"
+  "R\002os\210\001\001\022\037\n\010platform\030\007 \001(\tH\005R\010platform\210\001\001"
+  "\022/\n\021public_ip_address\030\010 \001(\tH\006R\017publicIpA"
+  "ddress\210\001\001\022\036\n\010dns_name\030\n \001(\tH\007R\007dnsName\210\001"
+  "\001\022:\n\tfragments\030\t \003(\0132\034.viam.app.v1.Fragm"
+  "entSummaryR\tfragmentsB\016\n\014_last_accessB\016\n"
+  "\014_last_onlineB\026\n\024_viam_server_versionB\025\n"
+  "\023_viam_agent_versionB\005\n\003_osB\013\n\t_platform"
+  "B\024\n\022_public_ip_addressB\013\n\t_dns_name\"@\n\022L"
+  "istRobotsResponse\022*\n\006robots\030\001 \003(\0132\022.viam"
+  ".app.v1.RobotR\006robots\"L\n\036ListRobotsForLo"
+  "cationsResponse\022*\n\006robots\030\001 \003(\0132\022.viam.a"
+  "pp.v1.RobotR\006robots\"F\n\030ListRobotsForOrgR"
+  "esponse\022*\n\006robots\030\001 \003(\0132\022.viam.app.v1.Ro"
+  "botR\006robots\"A\n\017NewRobotRequest\022\022\n\004name\030\001"
+  " \001(\tR\004name\022\032\n\010location\030\002 \001(\tR\010location\"\""
+  "\n\020NewRobotResponse\022\016\n\002id\030\001 \001(\tR\002id\"T\n\022Up"
+  "dateRobotRequest\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004name"
+  "\030\002 \001(\tR\004name\022\032\n\010location\030\003 \001(\tR\010location"
+  "\"\?\n\023UpdateRobotResponse\022(\n\005robot\030\001 \001(\0132\022"
+  ".viam.app.v1.RobotR\005robot\"$\n\022DeleteRobot"
+  "Request\022\016\n\002id\030\001 \001(\tR\002id\"\025\n\023DeleteRobotRe"
+  "sponse\"\243\001\n\017FavoriteMachine\022,\n\007machine\030\001 "
+  "\001(\0132\022.viam.app.v1.RobotR\007machine\022\'\n\017orga"
+  "nization_id\030\002 \001(\tR\016organizationId\0229\n\ncre"
+  "ated_on\030\003 \001(\0132\032.google.protobuf.Timestam"
+  "pR\tcreatedOn\":\n\031AddFavoriteMachineReques"
+  "t\022\035\n\nmachine_id\030\001 \001(\tR\tmachineId\"\034\n\032AddF"
+  "avoriteMachineResponse\"=\n\034RemoveFavorite"
+  "MachineRequest\022\035\n\nmachine_id\030\001 \001(\tR\tmach"
+  "ineId\"\037\n\035RemoveFavoriteMachineResponse\"\035"
+  "\n\033ListFavoriteMachinesRequest\"Z\n\034ListFav"
+  "oriteMachinesResponse\022:\n\tfavorites\030\001 \003(\013"
+  "2\034.viam.app.v1.FavoriteMachineR\tfavorite"
+  "s\")\n\027GetRobotMetadataRequest\022\016\n\002id\030\001 \001(\t"
+  "R\002id\"G\n\030GetRobotMetadataResponse\022+\n\004data"
+  "\030\001 \001(\0132\027.google.protobuf.StructR\004data\"Y\n"
+  "\032UpdateRobotMetadataRequest\022\016\n\002id\030\001 \001(\tR"
+  "\002id\022+\n\004data\030\002 \001(\0132\027.google.protobuf.Stru"
+  "ctR\004data\"\035\n\033UpdateRobotMetadataResponse\""
+  "0\n\025MarkPartAsMainRequest\022\027\n\007part_id\030\001 \001("
+  "\tR\006partId\"\030\n\026MarkPartAsMainResponse\"4\n\031M"
+  "arkPartForRestartRequest\022\027\n\007part_id\030\001 \001("
+  "\tR\006partId\"\034\n\032MarkPartForRestartResponse\""
+  "7\n\034CreateRobotPartSecretRequest\022\027\n\007part_"
+  "id\030\001 \001(\tR\006partId\"K\n\035CreateRobotPartSecre"
+  "tResponse\022*\n\004part\030\001 \001(\0132\026.viam.app.v1.Ro"
+  "botPartR\004part\"T\n\034DeleteRobotPartSecretRe"
+  "quest\022\027\n\007part_id\030\001 \001(\tR\006partId\022\033\n\tsecret"
+  "_id\030\002 \001(\tR\010secretId\"\037\n\035DeleteRobotPartSe"
+  "cretResponse\"\236\002\n\rAuthorization\022-\n\022author"
+  "ization_type\030\001 \001(\tR\021authorizationType\022)\n"
+  "\020authorization_id\030\002 \001(\tR\017authorizationId"
+  "\022#\n\rresource_type\030\003 \001(\tR\014resourceType\022\037\n"
+  "\013resource_id\030\004 \001(\tR\nresourceId\022\037\n\013identi"
+  "ty_id\030\005 \001(\tR\nidentityId\022\'\n\017organization_"
+  "id\030\006 \001(\tR\016organizationId\022#\n\ridentity_typ"
+  "e\030\007 \001(\tR\014identityType\"R\n\016AddRoleRequest\022"
+  "@\n\rauthorization\030\001 \001(\0132\032.viam.app.v1.Aut"
+  "horizationR\rauthorization\"\021\n\017AddRoleResp"
+  "onse\"U\n\021RemoveRoleRequest\022@\n\rauthorizati"
+  "on\030\001 \001(\0132\032.viam.app.v1.AuthorizationR\rau"
+  "thorization\"\024\n\022RemoveRoleResponse\"\245\001\n\021Ch"
+  "angeRoleRequest\022G\n\021old_authorization\030\001 \001"
+  "(\0132\032.viam.app.v1.AuthorizationR\020oldAutho"
+  "rization\022G\n\021new_authorization\030\002 \001(\0132\032.vi"
+  "am.app.v1.AuthorizationR\020newAuthorizatio"
+  "n\"\024\n\022ChangeRoleResponse\"g\n\031ListAuthoriza"
+  "tionsRequest\022\'\n\017organization_id\030\001 \001(\tR\016o"
+  "rganizationId\022!\n\014resource_ids\030\002 \003(\tR\013res"
+  "ourceIds\"`\n\032ListAuthorizationsResponse\022B"
+  "\n\016authorizations\030\001 \003(\0132\032.viam.app.v1.Aut"
+  "horizationR\016authorizations\"_\n\027CheckPermi"
+  "ssionsRequest\022D\n\013permissions\030\001 \003(\0132\".via"
+  "m.app.v1.AuthorizedPermissionsR\013permissi"
+  "ons\"\177\n\025AuthorizedPermissions\022#\n\rresource"
+  "_type\030\001 \001(\tR\014resourceType\022\037\n\013resource_id"
+  "\030\002 \001(\tR\nresourceId\022 \n\013permissions\030\003 \003(\tR"
+  "\013permissions\"u\n\030CheckPermissionsResponse"
+  "\022Y\n\026authorized_permissions\030\001 \003(\0132\".viam."
+  "app.v1.AuthorizedPermissionsR\025authorized"
+  "Permissions\"\207\004\n\rModuleVersion\022\030\n\007version"
+  "\030\001 \001(\tR\007version\022*\n\005files\030\002 \003(\0132\024.viam.ap"
+  "p.v1.UploadsR\005files\022*\n\006models\030\003 \003(\0132\022.vi"
+  "am.app.v1.ModelR\006models\022\036\n\nentrypoint\030\004 "
+  "\001(\tR\nentrypoint\022 \n\tfirst_run\030\005 \001(\tH\000R\010fi"
+  "rstRun\210\001\001\0226\n\024markdown_description\030\006 \001(\tH"
+  "\001R\023markdownDescription\210\001\001\022$\n\004apps\030\007 \003(\0132"
+  "\020.viam.app.v1.AppR\004apps\022O\n\021deprecated_st"
+  "atus\030\010 \001(\0132\035.viam.app.v1.DeprecatedStatu"
+  "sH\002R\020deprecatedStatus\210\001\001\022:\n\027min_viam_ser"
+  "ver_version\030\t \001(\tH\003R\024minViamServerVersio"
+  "n\210\001\001B\014\n\n_first_runB\027\n\025_markdown_descript"
+  "ionB\024\n\022_deprecated_statusB\032\n\030_min_viam_s"
+  "erver_version\"\263\004\n\016ModuleMetadata\022*\n\006mode"
+  "ls\030\001 \003(\0132\022.viam.app.v1.ModelR\006models\0226\n\010"
+  "versions\030\002 \003(\0132\032.viam.app.v1.ModuleVersi"
+  "onR\010versions\022\036\n\nentrypoint\030\003 \001(\tR\nentryp"
+  "oint\022 \n\tfirst_run\030\004 \001(\tH\000R\010firstRun\210\001\001\0226"
+  "\n\024markdown_description\030\005 \001(\tH\001R\023markdown"
+  "Description\210\001\001\022$\n\004apps\030\006 \003(\0132\020.viam.app."
+  "v1.AppR\004apps\022C\n\013source_type\030\007 \001(\0162\035.viam"
+  ".app.v1.ModuleSourceTypeH\002R\nsourceType\210\001"
+  "\001\022<\n\010language\030\010 \001(\0162\033.viam.app.v1.Module"
+  "LanguageH\003R\010language\210\001\001\022:\n\027min_viam_serv"
+  "er_version\030\t \001(\tH\004R\024minViamServerVersion"
+  "\210\001\001B\014\n\n_first_runB\027\n\025_markdown_descripti"
+  "onB\016\n\014_source_typeB\013\n\t_languageB\032\n\030_min_"
+  "viam_server_version\"e\n\016MLModelVersion\022\030\n"
+  "\007version\030\001 \001(\tR\007version\0229\n\ncreated_on\030\002 "
+  "\001(\0132\032.google.protobuf.TimestampR\tcreated"
+  "On\"\320\002\n\017MLModelMetadata\022\036\n\010versions\030\001 \003(\t"
+  "B\002\030\001R\010versions\022@\n\nmodel_type\030\002 \001(\0162!.via"
+  "m.app.mltraining.v1.ModelTypeR\tmodelType"
+  "\022O\n\017model_framework\030\003 \001(\0162&.viam.app.mlt"
+  "raining.v1.ModelFrameworkR\016modelFramewor"
+  "k\022H\n\021detailed_versions\030\004 \003(\0132\033.viam.app."
+  "v1.MLModelVersionR\020detailedVersions\022@\n\034d"
+  "eployment_modular_resources\030\005 \003(\tR\032deplo"
+  "ymentModularResources\"b\n\013FileVersion\022\030\n\007"
+  "version\030\001 \001(\tR\007version\0229\n\ncreated_on\030\002 \001"
+  "(\0132\032.google.protobuf.TimestampR\tcreatedO"
+  "n\"D\n\014FileMetadata\0224\n\010versions\030\001 \003(\0132\030.vi"
+  "am.app.v1.FileVersionR\010versions\"h\n\021MLTra"
+  "iningVersion\022\030\n\007version\030\001 \001(\tR\007version\0229"
+  "\n\ncreated_on\030\002 \001(\0132\032.google.protobuf.Tim"
+  "estampR\tcreatedOn\"\301\002\n\022MLTrainingMetadata"
+  "\022:\n\010versions\030\005 \003(\0132\036.viam.app.v1.MLTrain"
+  "ingVersionR\010versions\022@\n\nmodel_type\030\002 \001(\016"
+  "2!.viam.app.mltraining.v1.ModelTypeR\tmod"
+  "elType\022O\n\017model_framework\030\003 \001(\0162&.viam.a"
+  "pp.mltraining.v1.ModelFrameworkR\016modelFr"
+  "amework\022\024\n\005draft\030\004 \001(\010R\005draft\022@\n\034deploym"
+  "ent_modular_resources\030\006 \003(\tR\032deploymentM"
+  "odularResourcesJ\004\010\001\020\002\"m\n\020DeprecatedStatu"
+  "s\022\?\n\rdeprecated_at\030\001 \001(\0132\032.google.protob"
+  "uf.TimestampR\014deprecatedAt\022\030\n\007message\030\002 "
+  "\001(\tR\007message\"\302\001\n\023RegistryItemBilling\022O\n\016"
+  "cost_per_month\030\001 \001(\0132\'.viam.app.v1.Regis"
+  "tryItemCostByResourceH\000R\014costPerMonth\022M\n"
+  "\rcost_per_year\030\002 \001(\0132\'.viam.app.v1.Regis"
+  "tryItemCostByResourceH\000R\013costPerYearB\013\n\t"
+  "frequency\"=\n\032RegistryItemCostByResource\022"
+  "\037\n\013per_machine\030\001 \001(\001R\nperMachine\"\202\t\n\014Reg"
+  "istryItem\022\027\n\007item_id\030\001 \001(\tR\006itemId\022\'\n\017or"
+  "ganization_id\030\002 \001(\tR\016organizationId\022)\n\020p"
+  "ublic_namespace\030\003 \001(\tR\017publicNamespace\022\022"
+  "\n\004name\030\004 \001(\tR\004name\0225\n\004type\030\005 \001(\0162!.viam."
+  "app.packages.v1.PackageTypeR\004type\0227\n\nvis"
+  "ibility\030\006 \001(\0162\027.viam.app.v1.VisibilityR\n"
+  "visibility\022\020\n\003url\030\007 \001(\tR\003url\022 \n\013descript"
+  "ion\030\010 \001(\tR\013description\022*\n\021total_robot_us"
+  "age\030\t \001(\003R\017totalRobotUsage\022;\n\032total_exte"
+  "rnal_robot_usage\030\r \001(\003R\027totalExternalRob"
+  "otUsage\0228\n\030total_organization_usage\030\n \001("
+  "\003R\026totalOrganizationUsage\022I\n!total_exter"
+  "nal_organization_usage\030\016 \001(\003R\036totalExter"
+  "nalOrganizationUsage\022F\n\017module_metadata\030"
+  "\013 \001(\0132\033.viam.app.v1.ModuleMetadataH\000R\016mo"
+  "duleMetadata\022J\n\021ml_model_metadata\030\014 \001(\0132"
+  "\034.viam.app.v1.MLModelMetadataH\000R\017mlModel"
+  "Metadata\022S\n\024ml_training_metadata\030\022 \001(\0132\037"
+  ".viam.app.v1.MLTrainingMetadataH\000R\022mlTra"
+  "iningMetadata\022@\n\rfile_metadata\030\024 \001(\0132\031.v"
+  "iam.app.v1.FileMetadataH\000R\014fileMetadata\022"
+  "9\n\ncreated_at\030\017 \001(\0132\032.google.protobuf.Ti"
+  "mestampR\tcreatedAt\0229\n\nupdated_at\030\020 \001(\0132\032"
+  ".google.protobuf.TimestampR\tupdatedAt\022O\n"
+  "\021deprecated_status\030\021 \001(\0132\035.viam.app.v1.D"
+  "eprecatedStatusH\001R\020deprecatedStatus\210\001\001\022\?"
+  "\n\007billing\030\023 \001(\0132 .viam.app.v1.RegistryIt"
+  "emBillingH\002R\007billing\210\001\001B\n\n\010metadataB\024\n\022_"
+  "deprecated_statusB\n\n\010_billing\"\237\001\n\026GetReg"
+  "istryItemRequest\022\027\n\007item_id\030\001 \001(\tR\006itemI"
+  "d\022I\n\036include_markdown_documentation\030\002 \001("
+  "\010H\000R\034includeMarkdownDocumentation\210\001\001B!\n\037"
+  "_include_markdown_documentation\"H\n\027GetRe"
+  "gistryItemResponse\022-\n\004item\030\001 \001(\0132\031.viam."
+  "app.v1.RegistryItemR\004item\"\217\001\n\031CreateRegi"
+  "stryItemRequest\022\'\n\017organization_id\030\001 \001(\t"
+  "R\016organizationId\022\022\n\004name\030\002 \001(\tR\004name\0225\n\004"
+  "type\030\003 \001(\0162!.viam.app.packages.v1.Packag"
+  "eTypeR\004type\"\034\n\032CreateRegistryItemRespons"
+  "e\"\261\005\n\031UpdateRegistryItemRequest\022\027\n\007item_"
+  "id\030\001 \001(\tR\006itemId\0225\n\004type\030\002 \001(\0162!.viam.ap"
+  "p.packages.v1.PackageTypeR\004type\022 \n\013descr"
+  "iption\030\003 \001(\tR\013description\0227\n\nvisibility\030"
+  "\004 \001(\0162\027.viam.app.v1.VisibilityR\nvisibili"
+  "ty\022\025\n\003url\030\005 \001(\tH\001R\003url\210\001\001\022Y\n\026update_modu"
+  "le_metadata\030\006 \001(\0132!.viam.app.v1.UpdateMo"
+  "duleMetadataH\000R\024updateModuleMetadata\022]\n\030"
+  "update_ml_model_metadata\030\007 \001(\0132\".viam.ap"
+  "p.v1.UpdateMLModelMetadataH\000R\025updateMlMo"
+  "delMetadata\022f\n\033update_ml_training_metada"
+  "ta\030\010 \001(\0132%.viam.app.v1.UpdateMLTrainingM"
+  "etadataH\000R\030updateMlTrainingMetadata\0226\n\024m"
+  "arkdown_description\030\t \001(\tH\002R\023markdownDes"
+  "cription\210\001\001\022\?\n\007billing\030\n \001(\0132 .viam.app."
+  "v1.RegistryItemBillingH\003R\007billing\210\001\001B\n\n\010"
+  "metadataB\006\n\004_urlB\027\n\025_markdown_descriptio"
+  "nB\n\n\010_billing\"\034\n\032UpdateRegistryItemRespo"
+  "nse\"\233\006\n\030ListRegistryItemsRequest\022,\n\017orga"
+  "nization_id\030\001 \001(\tH\000R\016organizationId\210\001\001\0227"
+  "\n\005types\030\002 \003(\0162!.viam.app.packages.v1.Pac"
+  "kageTypeR\005types\022;\n\014visibilities\030\003 \003(\0162\027."
+  "viam.app.v1.VisibilityR\014visibilities\022\034\n\t"
+  "platforms\030\004 \003(\tR\tplatforms\022;\n\010statuses\030\005"
+  " \003(\0162\037.viam.app.v1.RegistryItemStatusR\010s"
+  "tatuses\022$\n\013search_term\030\006 \001(\tH\001R\nsearchTe"
+  "rm\210\001\001\022\"\n\npage_token\030\007 \001(\tH\002R\tpageToken\210\001"
+  "\001\022+\n\021public_namespaces\030\010 \003(\tR\020publicName"
+  "spaces\022I\n\036include_markdown_documentation"
+  "\030\t \001(\010H\003R\034includeMarkdownDocumentation\210\001"
+  "\001\022M\n\023module_source_types\030\n \003(\0162\035.viam.ap"
+  "p.v1.ModuleSourceTypeR\021moduleSourceTypes"
+  "\022F\n\020module_languages\030\013 \003(\0162\033.viam.app.v1"
+  ".ModuleLanguageR\017moduleLanguages\0227\n\025show"
+  "_owned_deprecated\030\014 \001(\010H\004R\023showOwnedDepr"
+  "ecated\210\001\001B\022\n\020_organization_idB\016\n\014_search"
+  "_termB\r\n\013_page_tokenB!\n\037_include_markdow"
+  "n_documentationB\030\n\026_show_owned_deprecate"
+  "d\"L\n\031ListRegistryItemsResponse\022/\n\005items\030"
+  "\001 \003(\0132\031.viam.app.v1.RegistryItemR\005items\""
+  "4\n\031DeleteRegistryItemRequest\022\027\n\007item_id\030"
+  "\001 \001(\tR\006itemId\"\034\n\032DeleteRegistryItemRespo"
+  "nse\"O\n\031RenameRegistryItemRequest\022\027\n\007item"
+  "_id\030\001 \001(\tR\006itemId\022\031\n\010new_name\030\002 \001(\tR\007new"
+  "Name\"K\n\032RenameRegistryItemResponse\022-\n\004it"
+  "em\030\001 \001(\0132\031.viam.app.v1.RegistryItemR\004ite"
+  "m\"h\n\033TransferRegistryItemRequest\022\027\n\007item"
+  "_id\030\001 \001(\tR\006itemId\0220\n\024new_public_namespac"
+  "e\030\002 \001(\tR\022newPublicNamespace\"\036\n\034TransferR"
+  "egistryItemResponse\"Q\n\034DeprecateRegistry"
+  "ItemRequest\022\027\n\007item_id\030\001 \001(\tR\006itemId\022\030\n\007"
+  "message\030\002 \001(\tR\007message\"\037\n\035DeprecateRegis"
+  "tryItemResponse\"9\n\036UndeprecateRegistryIt"
+  "emRequest\022\027\n\007item_id\030\001 \001(\tR\006itemId\"!\n\037Un"
+  "deprecateRegistryItemResponse\"R\n\023CreateM"
+  "oduleRequest\022\'\n\017organization_id\030\001 \001(\tR\016o"
+  "rganizationId\022\022\n\004name\030\002 \001(\tR\004name\"E\n\024Cre"
+  "ateModuleResponse\022\033\n\tmodule_id\030\001 \001(\tR\010mo"
+  "duleId\022\020\n\003url\030\002 \001(\tR\003url\"\222\003\n\023UpdateModul"
+  "eRequest\022\033\n\tmodule_id\030\001 \001(\tR\010moduleId\0227\n"
+  "\nvisibility\030\002 \001(\0162\027.viam.app.v1.Visibili"
+  "tyR\nvisibility\022\020\n\003url\030\003 \001(\tR\003url\022 \n\013desc"
+  "ription\030\004 \001(\tR\013description\022*\n\006models\030\005 \003"
+  "(\0132\022.viam.app.v1.ModelR\006models\022\036\n\nentryp"
+  "oint\030\006 \001(\tR\nentrypoint\022 \n\tfirst_run\030\007 \001("
+  "\tH\000R\010firstRun\210\001\001\022$\n\004apps\030\010 \003(\0132\020.viam.ap"
+  "p.v1.AppR\004apps\0226\n\024markdown_description\030\t"
+  " \001(\tH\001R\023markdownDescription\210\001\001B\014\n\n_first"
+  "_runB\027\n\025_markdown_description\"!\n\rAllowed"
+  "OrgIDs\022\020\n\003ids\030\001 \003(\tR\003ids\"\305\002\n\003App\022\022\n\004name"
+  "\030\001 \001(\tR\004name\022\022\n\004type\030\002 \001(\tR\004type\022\036\n\nentr"
+  "ypoint\030\003 \001(\tR\nentrypoint\022!\n\014fragment_ids"
+  "\030\004 \003(\tR\013fragmentIds\022 \n\tlogo_path\030\005 \001(\tH\000"
+  "R\010logoPath\210\001\001\022F\n\016customizations\030\006 \001(\0132\036."
+  "viam.app.v1.AppCustomizationsR\016customiza"
+  "tions\022G\n\017allowed_org_ids\030\007 \001(\0132\032.viam.ap"
+  "p.v1.AllowedOrgIDsH\001R\rallowedOrgIds\210\001\001B\014"
+  "\n\n_logo_pathB\022\n\020_allowed_org_ids\"(\n\024Upda"
+  "teModuleResponse\022\020\n\003url\030\001 \001(\tR\003url\"\200\003\n\024U"
+  "pdateModuleMetadata\022*\n\006models\030\001 \003(\0132\022.vi"
+  "am.app.v1.ModelR\006models\022\036\n\nentrypoint\030\002 "
+  "\001(\tR\nentrypoint\022$\n\004apps\030\003 \003(\0132\020.viam.app"
+  ".v1.AppR\004apps\022C\n\013source_type\030\004 \001(\0162\035.via"
+  "m.app.v1.ModuleSourceTypeH\000R\nsourceType\210"
+  "\001\001\022<\n\010language\030\005 \001(\0162\033.viam.app.v1.Modul"
+  "eLanguageH\001R\010language\210\001\001\022:\n\027min_viam_ser"
+  "ver_version\030\006 \001(\tH\002R\024minViamServerVersio"
+  "n\210\001\001B\016\n\014_source_typeB\013\n\t_languageB\032\n\030_mi"
+  "n_viam_server_version\"\354\001\n\025UpdateMLModelM"
+  "etadata\022@\n\nmodel_type\030\001 \001(\0162!.viam.app.m"
+  "ltraining.v1.ModelTypeR\tmodelType\022O\n\017mod"
+  "el_framework\030\002 \001(\0162&.viam.app.mltraining"
+  ".v1.ModelFrameworkR\016modelFramework\022@\n\034de"
+  "ployment_modular_resources\030\003 \003(\tR\032deploy"
+  "mentModularResources\"\205\002\n\030UpdateMLTrainin"
+  "gMetadata\022@\n\nmodel_type\030\001 \001(\0162!.viam.app"
+  ".mltraining.v1.ModelTypeR\tmodelType\022O\n\017m"
+  "odel_framework\030\002 \001(\0162&.viam.app.mltraini"
+  "ng.v1.ModelFrameworkR\016modelFramework\022\024\n\005"
+  "draft\030\003 \001(\010R\005draft\022@\n\034deployment_modular"
+  "_resources\030\004 \003(\tR\032deploymentModularResou"
+  "rces\"\200\002\n\005Model\022\020\n\003api\030\001 \001(\tR\003api\022\024\n\005mode"
+  "l\030\002 \001(\tR\005model\022:\n\026markdown_documentation"
+  "\030\003 \001(\tH\000R\025markdownDocumentation\210\001\001\022%\n\013de"
+  "scription\030\004 \001(\tH\001R\013description\210\001\001\022-\n\022sup"
+  "ported_hardware\030\005 \003(\tR\021supportedHardware"
+  "\022\022\n\004apis\030\006 \003(\tR\004apisB\031\n\027_markdown_docume"
+  "ntationB\016\n\014_description\"\210\001\n\016ModuleFileIn"
+  "fo\022\033\n\tmodule_id\030\001 \001(\tR\010moduleId\022\030\n\007versi"
+  "on\030\002 \001(\tR\007version\022\032\n\010platform\030\003 \001(\tR\010pla"
+  "tform\022#\n\rplatform_tags\030\005 \003(\tR\014platformTa"
+  "gs\"\207\001\n\027UploadModuleFileRequest\022G\n\020module"
+  "_file_info\030\001 \001(\0132\033.viam.app.v1.ModuleFil"
+  "eInfoH\000R\016moduleFileInfo\022\024\n\004file\030\002 \001(\014H\000R"
+  "\004fileB\r\n\013module_file\",\n\030UploadModuleFile"
+  "Response\022\020\n\003url\030\001 \001(\tR\003url\"\235\001\n\020GetModule"
+  "Request\022\033\n\tmodule_id\030\001 \001(\tR\010moduleId\022I\n\036"
+  "include_markdown_documentation\030\002 \001(\010H\000R\034"
+  "includeMarkdownDocumentation\210\001\001B!\n\037_incl"
+  "ude_markdown_documentation\"@\n\021GetModuleR"
+  "esponse\022+\n\006module\030\001 \001(\0132\023.viam.app.v1.Mo"
+  "duleR\006module\"\363\005\n\006Module\022\033\n\tmodule_id\030\001 \001"
+  "(\tR\010moduleId\022\022\n\004name\030\002 \001(\tR\004name\0227\n\nvisi"
+  "bility\030\003 \001(\0162\027.viam.app.v1.VisibilityR\nv"
+  "isibility\0227\n\010versions\030\004 \003(\0132\033.viam.app.v"
+  "1.VersionHistoryR\010versions\022\020\n\003url\030\005 \001(\tR"
+  "\003url\022 \n\013description\030\006 \001(\tR\013description\022*"
+  "\n\006models\030\007 \003(\0132\022.viam.app.v1.ModelR\006mode"
+  "ls\022*\n\021total_robot_usage\030\010 \001(\003R\017totalRobo"
+  "tUsage\0228\n\030total_organization_usage\030\t \001(\003"
+  "R\026totalOrganizationUsage\022\'\n\017organization"
+  "_id\030\n \001(\tR\016organizationId\022\036\n\nentrypoint\030"
+  "\013 \001(\tR\nentrypoint\022)\n\020public_namespace\030\014 "
+  "\001(\tR\017publicNamespace\022 \n\tfirst_run\030\r \001(\tH"
+  "\000R\010firstRun\210\001\001\0226\n\024markdown_description\030\016"
+  " \001(\tH\001R\023markdownDescription\210\001\001\022$\n\004apps\030\017"
+  " \003(\0132\020.viam.app.v1.AppR\004apps\022O\n\021deprecat"
+  "ed_status\030\020 \001(\0132\035.viam.app.v1.Deprecated"
+  "StatusH\002R\020deprecatedStatus\210\001\001B\014\n\n_first_"
+  "runB\027\n\025_markdown_descriptionB\024\n\022_depreca"
+  "ted_status\"\260\003\n\016VersionHistory\022\030\n\007version"
+  "\030\001 \001(\tR\007version\022*\n\005files\030\002 \003(\0132\024.viam.ap"
+  "p.v1.UploadsR\005files\022*\n\006models\030\003 \003(\0132\022.vi"
+  "am.app.v1.ModelR\006models\022\036\n\nentrypoint\030\004 "
+  "\001(\tR\nentrypoint\022 \n\tfirst_run\030\005 \001(\tH\000R\010fi"
+  "rstRun\210\001\001\0226\n\024markdown_description\030\006 \001(\tH"
+  "\001R\023markdownDescription\210\001\001\022$\n\004apps\030\007 \003(\0132"
+  "\020.viam.app.v1.AppR\004apps\022O\n\021deprecated_st"
+  "atus\030\010 \001(\0132\035.viam.app.v1.DeprecatedStatu"
+  "sH\002R\020deprecatedStatus\210\001\001B\014\n\n_first_runB\027"
+  "\n\025_markdown_descriptionB\024\n\022_deprecated_s"
+  "tatus\"b\n\007Uploads\022\032\n\010platform\030\001 \001(\tR\010plat"
+  "form\022;\n\013uploaded_at\030\002 \001(\0132\032.google.proto"
+  "buf.TimestampR\nuploadedAt\"\304\001\n\022ListModule"
+  "sRequest\022,\n\017organization_id\030\001 \001(\tH\000R\016org"
+  "anizationId\210\001\001\022I\n\036include_markdown_docum"
+  "entation\030\002 \001(\010H\001R\034includeMarkdownDocumen"
+  "tation\210\001\001B\022\n\020_organization_idB!\n\037_includ"
+  "e_markdown_documentation\"D\n\023ListModulesR"
+  "esponse\022-\n\007modules\030\001 \003(\0132\023.viam.app.v1.M"
+  "oduleR\007modules\"r\n#DeprecateRegistryItemV"
+  "ersionRequest\022\027\n\007item_id\030\001 \001(\tR\006itemId\022\030"
+  "\n\007version\030\002 \001(\tR\007version\022\030\n\007message\030\003 \001("
+  "\tR\007message\"&\n$DeprecateRegistryItemVersi"
+  "onResponse\"Z\n%UndeprecateRegistryItemVer"
+  "sionRequest\022\027\n\007item_id\030\001 \001(\tR\006itemId\022\030\n\007"
+  "version\030\002 \001(\tR\007version\"(\n&UndeprecateReg"
+  "istryItemVersionResponse\"/\n\027GetUserIDByE"
+  "mailRequest\022\024\n\005email\030\001 \001(\tR\005email\"3\n\030Get"
+  "UserIDByEmailResponse\022\027\n\007user_id\030\001 \001(\tR\006"
+  "userId\"9\n\036ListOrganizationsByUserRequest"
+  "\022\027\n\007user_id\030\001 \001(\tR\006userId\"\346\001\n\nOrgDetails"
+  "\022\025\n\006org_id\030\001 \001(\tR\005orgId\022\031\n\010org_name\030\002 \001("
+  "\tR\007orgName\022\034\n\007org_cid\030\003 \001(\tH\000R\006orgCid\210\001\001"
+  "\022.\n\020public_namespace\030\004 \001(\tH\001R\017publicName"
+  "space\210\001\001\022&\n\014billing_tier\030\005 \001(\tH\002R\013billin"
+  "gTier\210\001\001B\n\n\010_org_cidB\023\n\021_public_namespac"
+  "eB\017\n\r_billing_tier\"N\n\037ListOrganizationsB"
+  "yUserResponse\022+\n\004orgs\030\001 \003(\0132\027.viam.app.v"
+  "1.OrgDetailsR\004orgs\"\324\001\n\032SearchOrganizatio"
+  "nsRequest\022\032\n\006org_id\030\001 \001(\tH\000R\005orgId\210\001\001\022\036\n"
+  "\010org_name\030\002 \001(\tH\001R\007orgName\210\001\001\022\025\n\003cid\030\003 \001"
+  "(\tH\002R\003cid\210\001\001\022.\n\020public_namespace\030\004 \001(\tH\003"
+  "R\017publicNamespace\210\001\001B\t\n\007_org_idB\013\n\t_org_"
+  "nameB\006\n\004_cidB\023\n\021_public_namespace\"\\\n\033Sea"
+  "rchOrganizationsResponse\022=\n\rorganization"
+  "s\030\001 \003(\0132\027.viam.app.v1.OrgDetailsR\rorgani"
+  "zations\"j\n\020CreateKeyRequest\022B\n\016authoriza"
+  "tions\030\001 \003(\0132\032.viam.app.v1.AuthorizationR"
+  "\016authorizations\022\022\n\004name\030\002 \001(\tR\004name\"5\n\021C"
+  "reateKeyResponse\022\020\n\003key\030\001 \001(\tR\003key\022\016\n\002id"
+  "\030\002 \001(\tR\002id\"\"\n\020DeleteKeyRequest\022\016\n\002id\030\001 \001"
+  "(\tR\002id\"\023\n\021DeleteKeyResponse\"6\n\020RenameKey"
+  "Request\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004name\030\002 \001(\tR\004n"
+  "ame\"7\n\021RenameKeyResponse\022\016\n\002id\030\001 \001(\tR\002id"
+  "\022\022\n\004name\030\002 \001(\tR\004name\"\315\001\n\024AuthorizationDe"
+  "tails\022-\n\022authorization_type\030\001 \001(\tR\021autho"
+  "rizationType\022)\n\020authorization_id\030\002 \001(\tR\017"
+  "authorizationId\022#\n\rresource_type\030\003 \001(\tR\014"
+  "resourceType\022\037\n\013resource_id\030\004 \001(\tR\nresou"
+  "rceId\022\025\n\006org_id\030\005 \001(\tR\005orgId\"\223\001\n\030APIKeyW"
+  "ithAuthorizations\022,\n\007api_key\030\001 \001(\0132\023.via"
+  "m.app.v1.APIKeyR\006apiKey\022I\n\016authorization"
+  "s\030\002 \003(\0132!.viam.app.v1.AuthorizationDetai"
+  "lsR\016authorizations\"(\n\017ListKeysRequest\022\025\n"
+  "\006org_id\030\001 \001(\tR\005orgId\"T\n\020ListKeysResponse"
+  "\022@\n\010api_keys\030\001 \003(\0132%.viam.app.v1.APIKeyW"
+  "ithAuthorizationsR\007apiKeys\"\"\n\020RotateKeyR"
+  "equest\022\016\n\002id\030\001 \001(\tR\002id\"5\n\021RotateKeyRespo"
+  "nse\022\016\n\002id\030\001 \001(\tR\002id\022\020\n\003key\030\002 \001(\tR\003key\"\?\n"
+  "-CreateKeyFromExistingKeyAuthorizationsR"
+  "equest\022\016\n\002id\030\001 \001(\tR\002id\"R\n.CreateKeyFromE"
+  "xistingKeyAuthorizationsResponse\022\016\n\002id\030\001"
+  " \001(\tR\002id\022\020\n\003key\030\002 \001(\tR\003key\"U\n\024GetAppCont"
+  "entRequest\022)\n\020public_namespace\030\001 \001(\tR\017pu"
+  "blicNamespace\022\022\n\004name\030\002 \001(\tR\004name\"\235\001\n\025Ge"
+  "tAppContentResponse\022\033\n\tblob_path\030\001 \001(\tR\010"
+  "blobPath\022\036\n\nentrypoint\030\002 \001(\tR\nentrypoint"
+  "\022/\n\010app_type\030\003 \001(\0162\024.viam.app.v1.AppType"
+  "R\007appType\022\026\n\006public\030\004 \001(\010R\006public\"G\n\032Org"
+  "anizationSetLogoRequest\022\025\n\006org_id\030\001 \001(\tR"
+  "\005orgId\022\022\n\004logo\030\002 \001(\014R\004logo\"\035\n\033Organizati"
+  "onSetLogoResponse\"3\n\032OrganizationGetLogo"
+  "Request\022\025\n\006org_id\030\001 \001(\tR\005orgId\"/\n\033Organi"
+  "zationGetLogoResponse\022\020\n\003url\030\001 \001(\tR\003url\""
+  "1\n\030EnableAuthServiceRequest\022\025\n\006org_id\030\001 "
+  "\001(\tR\005orgId\"\033\n\031EnableAuthServiceResponse\""
+  "2\n\031DisableAuthServiceRequest\022\025\n\006org_id\030\001"
+  " \001(\tR\005orgId\"\034\n\032DisableAuthServiceRespons"
+  "e\"\214\001\n\025CreateOAuthAppRequest\022\025\n\006org_id\030\001 "
+  "\001(\tR\005orgId\022\037\n\013client_name\030\002 \001(\tR\nclientN"
+  "ame\022;\n\014oauth_config\030\003 \001(\0132\030.viam.app.v1."
+  "OAuthConfigR\013oauthConfig\"Z\n\026CreateOAuthA"
+  "ppResponse\022\033\n\tclient_id\030\001 \001(\tR\010clientId\022"
+  "#\n\rclient_secret\030\002 \001(\tR\014clientSecret\"I\n\023"
+  "ReadOAuthAppRequest\022\025\n\006org_id\030\001 \001(\tR\005org"
+  "Id\022\033\n\tclient_id\030\002 \001(\tR\010clientId\"\231\001\n\024Read"
+  "OAuthAppResponse\022\037\n\013client_name\030\001 \001(\tR\nc"
+  "lientName\022#\n\rclient_secret\030\002 \001(\tR\014client"
+  "Secret\022;\n\014oauth_config\030\003 \001(\0132\030.viam.app."
+  "v1.OAuthConfigR\013oauthConfig\"\251\001\n\025UpdateOA"
+  "uthAppRequest\022\025\n\006org_id\030\001 \001(\tR\005orgId\022\033\n\t"
+  "client_id\030\002 \001(\tR\010clientId\022\037\n\013client_name"
+  "\030\003 \001(\tR\nclientName\022;\n\014oauth_config\030\004 \001(\013"
+  "2\030.viam.app.v1.OAuthConfigR\013oauthConfig\""
+  "\030\n\026UpdateOAuthAppResponse\"K\n\025DeleteOAuth"
+  "AppRequest\022\025\n\006org_id\030\001 \001(\tR\005orgId\022\033\n\tcli"
+  "ent_id\030\002 \001(\tR\010clientId\"\030\n\026DeleteOAuthApp"
+  "Response\"-\n\024ListOAuthAppsRequest\022\025\n\006org_"
+  "id\030\001 \001(\tR\005orgId\"6\n\025ListOAuthAppsResponse"
+  "\022\035\n\nclient_ids\030\001 \003(\tR\tclientIds\"\307\001\n\031Crea"
+  "teOAuthAppUserRequest\022\025\n\006org_id\030\001 \001(\tR\005o"
+  "rgId\022%\n\016application_id\030\002 \001(\tR\rapplicatio"
+  "nId\022\024\n\005email\030\003 \001(\tR\005email\022\035\n\nfirst_name\030"
+  "\004 \001(\tR\tfirstName\022\033\n\tlast_name\030\005 \001(\tR\010las"
+  "tName\022\032\n\010password\030\006 \001(\tR\010password\"\242\001\n\032Cr"
+  "eateOAuthAppUserResponse\022\035\n\nauth_token\030\001"
+  " \001(\tR\tauthToken\022\'\n\017registration_id\030\002 \001(\t"
+  "R\016registrationId\022\027\n\007user_id\030\003 \001(\tR\006userI"
+  "d\022#\n\rrefresh_token\030\004 \001(\tR\014refreshToken\"\246"
+  "\003\n\013OAuthConfig\022V\n\025client_authentication\030"
+  "\001 \001(\0162!.viam.app.v1.ClientAuthentication"
+  "R\024clientAuthentication\022%\n\004pkce\030\002 \001(\0162\021.v"
+  "iam.app.v1.PKCER\004pkce\022A\n\016url_validation\030"
+  "\003 \001(\0162\032.viam.app.v1.URLValidationR\rurlVa"
+  "lidation\022\037\n\013origin_uris\030\004 \003(\tR\noriginUri"
+  "s\022#\n\rredirect_uris\030\005 \003(\tR\014redirectUris\022\035"
+  "\n\nlogout_uri\030\006 \001(\tR\tlogoutUri\022@\n\016enabled"
+  "_grants\030\007 \003(\0162\031.viam.app.v1.EnabledGrant"
+  "R\renabledGrants\022.\n\023invite_redirect_uri\030\010"
+  " \001(\tR\021inviteRedirectUri\"V\n\025GetAppBrandin"
+  "gRequest\022)\n\020public_namespace\030\001 \001(\tR\017publ"
+  "icNamespace\022\022\n\004name\030\002 \001(\tR\004name\"\212\001\n\rText"
+  "Overrides\022>\n\006fields\030\001 \003(\0132&.viam.app.v1."
+  "TextOverrides.FieldsEntryR\006fields\0329\n\013Fie"
+  "ldsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001("
+  "\tR\005value:\0028\001\"\344\002\n\026GetAppBrandingResponse\022"
+  " \n\tlogo_path\030\001 \001(\tH\000R\010logoPath\210\001\001\022l\n\023tex"
+  "t_customizations\030\002 \003(\0132;.viam.app.v1.Get"
+  "AppBrandingResponse.TextCustomizationsEn"
+  "tryR\022textCustomizations\022!\n\014fragment_ids\030"
+  "\003 \003(\tR\013fragmentIds\022&\n\017allowed_org_ids\030\004 "
+  "\003(\tR\rallowedOrgIds\032a\n\027TextCustomizations"
+  "Entry\022\020\n\003key\030\001 \001(\tR\003key\0220\n\005value\030\002 \001(\0132\032"
+  ".viam.app.v1.TextOverridesR\005value:\0028\001B\014\n"
+  "\n_logo_path\"d\n\021AppCustomizations\022O\n\016mach"
+  "ine_picker\030\001 \001(\0132(.viam.app.v1.MachinePi"
+  "ckerCustomizationsR\rmachinePicker\"|\n\033Mac"
+  "hinePickerCustomizations\022\035\n\007heading\030\001 \001("
+  "\tH\000R\007heading\210\001\001\022#\n\nsubheading\030\002 \001(\tH\001R\ns"
+  "ubheading\210\001\001B\n\n\010_headingB\r\n\013_subheading\""
+  "y\n\034UploadDevicePushTokenRequest\022\025\n\006app_i"
+  "d\030\001 \001(\tR\005appId\022!\n\014device_token\030\002 \001(\tR\013de"
+  "viceToken\022\037\n\013device_uuid\030\003 \001(\tR\ndeviceUu"
+  "id\"\037\n\035UploadDevicePushTokenResponse\"V\n\034D"
+  "eleteDevicePushTokenRequest\022\025\n\006app_id\030\001 "
+  "\001(\tR\005appId\022\037\n\013device_uuid\030\002 \001(\tR\ndeviceU"
+  "uid\"\037\n\035DeleteDevicePushTokenResponse\"3\n\032"
+  "GetDevicePushTokensRequest\022\025\n\006app_id\030\001 \001"
+  "(\tR\005appId\"B\n\033GetDevicePushTokensResponse"
+  "\022#\n\rdevice_tokens\030\001 \003(\tR\014deviceTokens\"i\n"
+  "\030SetFirebaseConfigRequest\022\025\n\006org_id\030\001 \001("
+  "\tR\005orgId\022\025\n\006app_id\030\002 \001(\tR\005appId\022\037\n\013confi"
+  "g_json\030\003 \001(\tR\nconfigJson\"\033\n\031SetFirebaseC"
+  "onfigResponse\"1\n\030GetFirebaseConfigReques"
+  "t\022\025\n\006org_id\030\001 \001(\tR\005orgId\"2\n\031GetFirebaseC"
+  "onfigResponse\022\025\n\006app_id\030\001 \001(\tR\005appId\"K\n\033"
+  "DeleteFirebaseConfigRequest\022\025\n\006org_id\030\001 "
+  "\001(\tR\005orgId\022\025\n\006app_id\030\002 \001(\tR\005appId\"\036\n\034Del"
+  "eteFirebaseConfigResponse*\177\n\013OnlineState"
+  "\022\034\n\030ONLINE_STATE_UNSPECIFIED\020\000\022\027\n\023ONLINE"
+  "_STATE_ONLINE\020\001\022\030\n\024ONLINE_STATE_OFFLINE\020"
+  "\002\022\037\n\033ONLINE_STATE_AWAITING_SETUP\020\003*\321\001\n\022A"
+  "uthenticationType\022#\n\037AUTHENTICATION_TYPE"
+  "_UNSPECIFIED\020\000\022!\n\035AUTHENTICATION_TYPE_WE"
+  "B_OAUTH\020\001\022\037\n\033AUTHENTICATION_TYPE_API_KEY"
+  "\020\002\022)\n%AUTHENTICATION_TYPE_ROBOT_PART_SEC"
+  "RET\020\003\022\'\n#AUTHENTICATION_TYPE_LOCATION_SE"
+  "CRET\020\004*\220\001\n\013LoginMethod\022\034\n\030LOGIN_METHOD_U"
+  "NSPECIFIED\020\000\022\031\n\025LOGIN_METHOD_PASSWORD\020\001\022"
+  "\027\n\023LOGIN_METHOD_GOOGLE\020\002\022\027\n\023LOGIN_METHOD"
+  "_GITHUB\020\003\022\026\n\022LOGIN_METHOD_APPLE\020\004*X\n\010Log"
+  "Order\022\031\n\025LOG_ORDER_UNSPECIFIED\020\000\022\027\n\023LOG_"
+  "ORDER_ASCENDING\020\001\022\030\n\024LOG_ORDER_DESCENDIN"
+  "G\020\002*\243\001\n\022FragmentVisibility\022#\n\037FRAGMENT_V"
+  "ISIBILITY_UNSPECIFIED\020\000\022\037\n\033FRAGMENT_VISI"
+  "BILITY_PRIVATE\020\001\022\036\n\032FRAGMENT_VISIBILITY_"
+  "PUBLIC\020\002\022\'\n#FRAGMENT_VISIBILITY_PUBLIC_U"
+  "NLISTED\020\003*\335\001\n\021FragmentErrorType\022#\n\037FRAGM"
+  "ENT_ERROR_TYPE_UNSPECIFIED\020\000\022!\n\035FRAGMENT"
+  "_ERROR_TYPE_NO_ACCESS\020\001\022.\n*FRAGMENT_ERRO"
+  "R_TYPE_NESTING_LIMIT_EXCEEDED\020\002\022(\n$FRAGM"
+  "ENT_ERROR_TYPE_CHILD_ID_INVALID\020\003\022&\n\"FRA"
+  "GMENT_ERROR_TYPE_CYCLE_DETECTED\020\004*{\n\020Mod"
+  "uleSourceType\022\"\n\036MODULE_SOURCE_TYPE_UNSP"
+  "ECIFIED\020\000\022\037\n\033MODULE_SOURCE_TYPE_EXTERNAL"
+  "\020\001\022\"\n\036MODULE_SOURCE_TYPE_VIAM_HOSTED\020\002*\202"
+  "\001\n\016ModuleLanguage\022\037\n\033MODULE_LANGUAGE_UNS"
+  "PECIFIED\020\000\022\032\n\026MODULE_LANGUAGE_GOLANG\020\001\022\032"
+  "\n\026MODULE_LANGUAGE_PYTHON\020\002\022\027\n\023MODULE_LAN"
+  "GUAGE_CPP\020\003*\207\001\n\022RegistryItemStatus\022$\n RE"
+  "GISTRY_ITEM_STATUS_UNSPECIFIED\020\000\022\"\n\036REGI"
+  "STRY_ITEM_STATUS_PUBLISHED\020\001\022\'\n#REGISTRY"
+  "_ITEM_STATUS_IN_DEVELOPMENT\020\002*w\n\nVisibil"
+  "ity\022\032\n\026VISIBILITY_UNSPECIFIED\020\000\022\026\n\022VISIB"
+  "ILITY_PRIVATE\020\001\022\025\n\021VISIBILITY_PUBLIC\020\002\022\036"
+  "\n\032VISIBILITY_PUBLIC_UNLISTED\020\003*\\\n\007AppTyp"
+  "e\022\030\n\024APP_TYPE_UNSPECIFIED\020\000\022\033\n\027APP_TYPE_"
+  "SINGLE_MACHINE\020\001\022\032\n\026APP_TYPE_MULTI_MACHI"
+  "NE\020\002*\301\001\n\024ClientAuthentication\022%\n!CLIENT_"
+  "AUTHENTICATION_UNSPECIFIED\020\000\022\"\n\036CLIENT_A"
+  "UTHENTICATION_REQUIRED\020\001\022&\n\"CLIENT_AUTHE"
+  "NTICATION_NOT_REQUIRED\020\002\0226\n2CLIENT_AUTHE"
+  "NTICATION_NOT_REQUIRED_WHEN_USING_PKCE\020\003"
+  "*~\n\004PKCE\022\024\n\020PKCE_UNSPECIFIED\020\000\022\021\n\rPKCE_R"
+  "EQUIRED\020\001\022\025\n\021PKCE_NOT_REQUIRED\020\002\0226\n2PKCE"
+  "_NOT_REQUIRED_WHEN_USING_CLIENT_AUTHENTI"
+  "CATION\020\003*s\n\rURLValidation\022\036\n\032URL_VALIDAT"
+  "ION_UNSPECIFIED\020\000\022\036\n\032URL_VALIDATION_EXAC"
+  "T_MATCH\020\001\022\"\n\036URL_VALIDATION_ALLOW_WILDCA"
+  "RDS\020\002*\313\001\n\014EnabledGrant\022\035\n\031ENABLED_GRANT_"
+  "UNSPECIFIED\020\000\022$\n ENABLED_GRANT_AUTHORIZA"
+  "TION_CODE\020\001\022\032\n\026ENABLED_GRANT_IMPLICIT\020\002\022"
+  "\032\n\026ENABLED_GRANT_PASSWORD\020\003\022\037\n\033ENABLED_G"
+  "RANT_REFRESH_TOKEN\020\004\022\035\n\031ENABLED_GRANT_DE"
+  "VICE_CODE\020\0052\214i\n\nAppService\022_\n\020GetUserIDB"
+  "yEmail\022$.viam.app.v1.GetUserIDByEmailReq"
+  "uest\032%.viam.app.v1.GetUserIDByEmailRespo"
+  "nse\022e\n\022CreateOrganization\022&.viam.app.v1."
+  "CreateOrganizationRequest\032\'.viam.app.v1."
+  "CreateOrganizationResponse\022b\n\021ListOrgani"
+  "zations\022%.viam.app.v1.ListOrganizationsR"
+  "equest\032&.viam.app.v1.ListOrganizationsRe"
+  "sponse\022\233\001\n$GetOrganizationsWithAccessToL"
+  "ocation\0228.viam.app.v1.GetOrganizationsWi"
+  "thAccessToLocationRequest\0329.viam.app.v1."
+  "GetOrganizationsWithAccessToLocationResp"
+  "onse\022t\n\027ListOrganizationsByUser\022+.viam.a"
+  "pp.v1.ListOrganizationsByUserRequest\032,.v"
+  "iam.app.v1.ListOrganizationsByUserRespon"
+  "se\022h\n\023SearchOrganizations\022\'.viam.app.v1."
+  "SearchOrganizationsRequest\032(.viam.app.v1"
+  ".SearchOrganizationsResponse\022\\\n\017GetOrgan"
+  "ization\022#.viam.app.v1.GetOrganizationReq"
+  "uest\032$.viam.app.v1.GetOrganizationRespon"
+  "se\022\233\001\n$GetOrganizationNamespaceAvailabil"
+  "ity\0228.viam.app.v1.GetOrganizationNamespa"
+  "ceAvailabilityRequest\0329.viam.app.v1.GetO"
+  "rganizationNamespaceAvailabilityResponse"
+  "\022e\n\022UpdateOrganization\022&.viam.app.v1.Upd"
+  "ateOrganizationRequest\032\'.viam.app.v1.Upd"
+  "ateOrganizationResponse\022\200\001\n\033UpdateOrgani"
+  "zationNamespace\022/.viam.app.v1.UpdateOrga"
+  "nizationNamespaceRequest\0320.viam.app.v1.U"
+  "pdateOrganizationNamespaceResponse\022e\n\022De"
+  "leteOrganization\022&.viam.app.v1.DeleteOrg"
+  "anizationRequest\032\'.viam.app.v1.DeleteOrg"
+  "anizationResponse\022t\n\027GetOrganizationMeta"
+  "data\022+.viam.app.v1.GetOrganizationMetada"
+  "taRequest\032,.viam.app.v1.GetOrganizationM"
+  "etadataResponse\022}\n\032UpdateOrganizationMet"
+  "adata\022..viam.app.v1.UpdateOrganizationMe"
+  "tadataRequest\032/.viam.app.v1.UpdateOrgani"
+  "zationMetadataResponse\022t\n\027ListOrganizati"
+  "onMembers\022+.viam.app.v1.ListOrganization"
+  "MembersRequest\032,.viam.app.v1.ListOrganiz"
+  "ationMembersResponse\022w\n\030CreateOrganizati"
+  "onInvite\022,.viam.app.v1.CreateOrganizatio"
+  "nInviteRequest\032-.viam.app.v1.CreateOrgan"
+  "izationInviteResponse\022\241\001\n&UpdateOrganiza"
+  "tionInviteAuthorizations\022:.viam.app.v1.U"
+  "pdateOrganizationInviteAuthorizationsReq"
+  "uest\032;.viam.app.v1.UpdateOrganizationInv"
+  "iteAuthorizationsResponse\022w\n\030DeleteOrgan"
+  "izationMember\022,.viam.app.v1.DeleteOrgani"
+  "zationMemberRequest\032-.viam.app.v1.Delete"
+  "OrganizationMemberResponse\022w\n\030DeleteOrga"
+  "nizationInvite\022,.viam.app.v1.DeleteOrgan"
+  "izationInviteRequest\032-.viam.app.v1.Delet"
+  "eOrganizationInviteResponse\022w\n\030ResendOrg"
+  "anizationInvite\022,.viam.app.v1.ResendOrga"
+  "nizationInviteRequest\032-.viam.app.v1.Rese"
+  "ndOrganizationInviteResponse\022k\n\024EnableBi"
+  "llingService\022(.viam.app.v1.EnableBilling"
+  "ServiceRequest\032).viam.app.v1.EnableBilli"
+  "ngServiceResponse\022n\n\025DisableBillingServi"
+  "ce\022).viam.app.v1.DisableBillingServiceRe"
+  "quest\032*.viam.app.v1.DisableBillingServic"
+  "eResponse\022k\n\024UpdateBillingService\022(.viam"
+  ".app.v1.UpdateBillingServiceRequest\032).vi"
+  "am.app.v1.UpdateBillingServiceResponse\022t"
+  "\n\027GetBillingServiceConfig\022+.viam.app.v1."
+  "GetBillingServiceConfigRequest\032,.viam.ap"
+  "p.v1.GetBillingServiceConfigResponse\022\200\001\n"
+  "\033OrganizationSetSupportEmail\022/.viam.app."
+  "v1.OrganizationSetSupportEmailRequest\0320."
+  "viam.app.v1.OrganizationSetSupportEmailR"
+  "esponse\022\200\001\n\033OrganizationGetSupportEmail\022"
+  "/.viam.app.v1.OrganizationGetSupportEmai"
+  "lRequest\0320.viam.app.v1.OrganizationGetSu"
+  "pportEmailResponse\022h\n\023OrganizationSetLog"
+  "o\022\'.viam.app.v1.OrganizationSetLogoReque"
+  "st\032(.viam.app.v1.OrganizationSetLogoResp"
+  "onse\022h\n\023OrganizationGetLogo\022\'.viam.app.v"
+  "1.OrganizationGetLogoRequest\032(.viam.app."
+  "v1.OrganizationGetLogoResponse\022b\n\021Enable"
+  "AuthService\022%.viam.app.v1.EnableAuthServ"
+  "iceRequest\032&.viam.app.v1.EnableAuthServi"
+  "ceResponse\022e\n\022DisableAuthService\022&.viam."
+  "app.v1.DisableAuthServiceRequest\032\'.viam."
+  "app.v1.DisableAuthServiceResponse\022Y\n\016Cre"
+  "ateOAuthApp\022\".viam.app.v1.CreateOAuthApp"
+  "Request\032#.viam.app.v1.CreateOAuthAppResp"
+  "onse\022S\n\014ReadOAuthApp\022 .viam.app.v1.ReadO"
+  "AuthAppRequest\032!.viam.app.v1.ReadOAuthAp"
+  "pResponse\022Y\n\016UpdateOAuthApp\022\".viam.app.v"
+  "1.UpdateOAuthAppRequest\032#.viam.app.v1.Up"
+  "dateOAuthAppResponse\022Y\n\016DeleteOAuthApp\022\""
+  ".viam.app.v1.DeleteOAuthAppRequest\032#.via"
+  "m.app.v1.DeleteOAuthAppResponse\022V\n\rListO"
+  "AuthApps\022!.viam.app.v1.ListOAuthAppsRequ"
+  "est\032\".viam.app.v1.ListOAuthAppsResponse\022"
+  "e\n\022CreateOAuthAppUser\022&.viam.app.v1.Crea"
+  "teOAuthAppUserRequest\032\'.viam.app.v1.Crea"
+  "teOAuthAppUserResponse\022Y\n\016CreateLocation"
+  "\022\".viam.app.v1.CreateLocationRequest\032#.v"
+  "iam.app.v1.CreateLocationResponse\022P\n\013Get"
+  "Location\022\037.viam.app.v1.GetLocationReques"
+  "t\032 .viam.app.v1.GetLocationResponse\022Y\n\016U"
+  "pdateLocation\022\".viam.app.v1.UpdateLocati"
+  "onRequest\032#.viam.app.v1.UpdateLocationRe"
+  "sponse\022Y\n\016DeleteLocation\022\".viam.app.v1.D"
+  "eleteLocationRequest\032#.viam.app.v1.Delet"
+  "eLocationResponse\022h\n\023GetLocationMetadata"
+  "\022\'.viam.app.v1.GetLocationMetadataReques"
+  "t\032(.viam.app.v1.GetLocationMetadataRespo"
+  "nse\022q\n\026UpdateLocationMetadata\022*.viam.app"
+  ".v1.UpdateLocationMetadataRequest\032+.viam"
+  ".app.v1.UpdateLocationMetadataResponse\022V"
+  "\n\rListLocations\022!.viam.app.v1.ListLocati"
+  "onsRequest\032\".viam.app.v1.ListLocationsRe"
+  "sponse\022V\n\rShareLocation\022!.viam.app.v1.Sh"
+  "areLocationRequest\032\".viam.app.v1.ShareLo"
+  "cationResponse\022\\\n\017UnshareLocation\022#.viam"
+  ".app.v1.UnshareLocationRequest\032$.viam.ap"
+  "p.v1.UnshareLocationResponse\022S\n\014Location"
+  "Auth\022 .viam.app.v1.LocationAuthRequest\032!"
+  ".viam.app.v1.LocationAuthResponse\022k\n\024Cre"
+  "ateLocationSecret\022(.viam.app.v1.CreateLo"
+  "cationSecretRequest\032).viam.app.v1.Create"
+  "LocationSecretResponse\022k\n\024DeleteLocation"
+  "Secret\022(.viam.app.v1.DeleteLocationSecre"
+  "tRequest\032).viam.app.v1.DeleteLocationSec"
+  "retResponse\022G\n\010GetRobot\022\034.viam.app.v1.Ge"
+  "tRobotRequest\032\035.viam.app.v1.GetRobotResp"
+  "onse\022_\n\020GetRobotMetadata\022$.viam.app.v1.G"
+  "etRobotMetadataRequest\032%.viam.app.v1.Get"
+  "RobotMetadataResponse\022h\n\023UpdateRobotMeta"
+  "data\022\'.viam.app.v1.UpdateRobotMetadataRe"
+  "quest\032(.viam.app.v1.UpdateRobotMetadataR"
+  "esponse\022k\n\024GetRoverRentalRobots\022(.viam.a"
+  "pp.v1.GetRoverRentalRobotsRequest\032).viam"
+  ".app.v1.GetRoverRentalRobotsResponse\022V\n\r"
+  "GetRobotParts\022!.viam.app.v1.GetRobotPart"
+  "sRequest\032\".viam.app.v1.GetRobotPartsResp"
+  "onse\022S\n\014GetRobotPart\022 .viam.app.v1.GetRo"
+  "botPartRequest\032!.viam.app.v1.GetRobotPar"
+  "tResponse\022\206\001\n\035GetRobotPartByNameAndLocat"
+  "ion\0221.viam.app.v1.GetRobotPartByNameAndL"
+  "ocationRequest\0322.viam.app.v1.GetRobotPar"
+  "tByNameAndLocationResponse\022_\n\020GetRobotPa"
+  "rtLogs\022$.viam.app.v1.GetRobotPartLogsReq"
+  "uest\032%.viam.app.v1.GetRobotPartLogsRespo"
+  "nse\022d\n\021TailRobotPartLogs\022%.viam.app.v1.T"
+  "ailRobotPartLogsRequest\032&.viam.app.v1.Ta"
+  "ilRobotPartLogsResponse0\001\022h\n\023GetRobotPar"
+  "tHistory\022\'.viam.app.v1.GetRobotPartHisto"
+  "ryRequest\032(.viam.app.v1.GetRobotPartHist"
+  "oryResponse\022\\\n\017UpdateRobotPart\022#.viam.ap"
+  "p.v1.UpdateRobotPartRequest\032$.viam.app.v"
+  "1.UpdateRobotPartResponse\022b\n\021SetConfigPr"
+  "operty\022%.viam.app.v1.SetConfigPropertyRe"
+  "quest\032&.viam.app.v1.SetConfigPropertyRes"
+  "ponse\022S\n\014NewRobotPart\022 .viam.app.v1.NewR"
+  "obotPartRequest\032!.viam.app.v1.NewRobotPa"
+  "rtResponse\022\\\n\017DeleteRobotPart\022#.viam.app"
+  ".v1.DeleteRobotPartRequest\032$.viam.app.v1"
+  ".DeleteRobotPartResponse\022k\n\024GetRobotPart"
+  "Metadata\022(.viam.app.v1.GetRobotPartMetad"
+  "ataRequest\032).viam.app.v1.GetRobotPartMet"
+  "adataResponse\022t\n\027UpdateRobotPartMetadata"
+  "\022+.viam.app.v1.UpdateRobotPartMetadataRe"
+  "quest\032,.viam.app.v1.UpdateRobotPartMetad"
+  "ataResponse\022\\\n\017GetRobotAPIKeys\022#.viam.ap"
+  "p.v1.GetRobotAPIKeysRequest\032$.viam.app.v"
+  "1.GetRobotAPIKeysResponse\022Y\n\016MarkPartAsM"
+  "ain\022\".viam.app.v1.MarkPartAsMainRequest\032"
+  "#.viam.app.v1.MarkPartAsMainResponse\022e\n\022"
+  "MarkPartForRestart\022&.viam.app.v1.MarkPar"
+  "tForRestartRequest\032\'.viam.app.v1.MarkPar"
+  "tForRestartResponse\022n\n\025CreateRobotPartSe"
+  "cret\022).viam.app.v1.CreateRobotPartSecret"
+  "Request\032*.viam.app.v1.CreateRobotPartSec"
+  "retResponse\022n\n\025DeleteRobotPartSecret\022).v"
+  "iam.app.v1.DeleteRobotPartSecretRequest\032"
+  "*.viam.app.v1.DeleteRobotPartSecretRespo"
+  "nse\022M\n\nListRobots\022\036.viam.app.v1.ListRobo"
+  "tsRequest\032\037.viam.app.v1.ListRobotsRespon"
+  "se\022q\n\026ListRobotsForLocations\022*.viam.app."
+  "v1.ListRobotsForLocationsRequest\032+.viam."
+  "app.v1.ListRobotsForLocationsResponse\022_\n"
+  "\020ListRobotsForOrg\022$.viam.app.v1.ListRobo"
+  "tsForOrgRequest\032%.viam.app.v1.ListRobots"
+  "ForOrgResponse\022G\n\010NewRobot\022\034.viam.app.v1"
+  ".NewRobotRequest\032\035.viam.app.v1.NewRobotR"
+  "esponse\022P\n\013UpdateRobot\022\037.viam.app.v1.Upd"
+  "ateRobotRequest\032 .viam.app.v1.UpdateRobo"
+  "tResponse\022P\n\013DeleteRobot\022\037.viam.app.v1.D"
+  "eleteRobotRequest\032 .viam.app.v1.DeleteRo"
+  "botResponse\022e\n\022AddFavoriteMachine\022&.viam"
+  ".app.v1.AddFavoriteMachineRequest\032\'.viam"
+  ".app.v1.AddFavoriteMachineResponse\022n\n\025Re"
+  "moveFavoriteMachine\022).viam.app.v1.Remove"
+  "FavoriteMachineRequest\032*.viam.app.v1.Rem"
+  "oveFavoriteMachineResponse\022k\n\024ListFavori"
+  "teMachines\022(.viam.app.v1.ListFavoriteMac"
+  "hinesRequest\032).viam.app.v1.ListFavoriteM"
+  "achinesResponse\022V\n\rListFragments\022!.viam."
+  "app.v1.ListFragmentsRequest\032\".viam.app.v"
+  "1.ListFragmentsResponse\022P\n\013GetFragment\022\037"
+  ".viam.app.v1.GetFragmentRequest\032 .viam.a"
+  "pp.v1.GetFragmentResponse\022Y\n\016CreateFragm"
+  "ent\022\".viam.app.v1.CreateFragmentRequest\032"
+  "#.viam.app.v1.CreateFragmentResponse\022Y\n\016"
+  "UpdateFragment\022\".viam.app.v1.UpdateFragm"
+  "entRequest\032#.viam.app.v1.UpdateFragmentR"
+  "esponse\022Y\n\016DeleteFragment\022\".viam.app.v1."
+  "DeleteFragmentRequest\032#.viam.app.v1.Dele"
+  "teFragmentResponse\022h\n\023ListNestedFragment"
+  "s\022\'.viam.app.v1.ListNestedFragmentsReque"
+  "st\032(.viam.app.v1.ListNestedFragmentsResp"
+  "onse\022k\n\024ListMachineFragments\022(.viam.app."
+  "v1.ListMachineFragmentsRequest\032).viam.ap"
+  "p.v1.ListMachineFragmentsResponse\022k\n\024Lis"
+  "tMachineSummaries\022(.viam.app.v1.ListMach"
+  "ineSummariesRequest\032).viam.app.v1.ListMa"
+  "chineSummariesResponse\022e\n\022GetFragmentHis"
+  "tory\022&.viam.app.v1.GetFragmentHistoryReq"
+  "uest\032\'.viam.app.v1.GetFragmentHistoryRes"
+  "ponse\022_\n\020GetFragmentUsage\022$.viam.app.v1."
+  "GetFragmentUsageRequest\032%.viam.app.v1.Ge"
+  "tFragmentUsageResponse\022Y\n\016SetFragmentTag"
+  "\022\".viam.app.v1.SetFragmentTagRequest\032#.v"
+  "iam.app.v1.SetFragmentTagResponse\022b\n\021Del"
+  "eteFragmentTag\022%.viam.app.v1.DeleteFragm"
+  "entTagRequest\032&.viam.app.v1.DeleteFragme"
+  "ntTagResponse\022D\n\007AddRole\022\033.viam.app.v1.A"
+  "ddRoleRequest\032\034.viam.app.v1.AddRoleRespo"
+  "nse\022M\n\nRemoveRole\022\036.viam.app.v1.RemoveRo"
+  "leRequest\032\037.viam.app.v1.RemoveRoleRespon"
+  "se\022M\n\nChangeRole\022\036.viam.app.v1.ChangeRol"
+  "eRequest\032\037.viam.app.v1.ChangeRoleRespons"
+  "e\022e\n\022ListAuthorizations\022&.viam.app.v1.Li"
+  "stAuthorizationsRequest\032\'.viam.app.v1.Li"
+  "stAuthorizationsResponse\022_\n\020CheckPermiss"
+  "ions\022$.viam.app.v1.CheckPermissionsReque"
+  "st\032%.viam.app.v1.CheckPermissionsRespons"
+  "e\022\\\n\017GetRegistryItem\022#.viam.app.v1.GetRe"
+  "gistryItemRequest\032$.viam.app.v1.GetRegis"
+  "tryItemResponse\022e\n\022CreateRegistryItem\022&."
+  "viam.app.v1.CreateRegistryItemRequest\032\'."
+  "viam.app.v1.CreateRegistryItemResponse\022e"
+  "\n\022UpdateRegistryItem\022&.viam.app.v1.Updat"
+  "eRegistryItemRequest\032\'.viam.app.v1.Updat"
+  "eRegistryItemResponse\022b\n\021ListRegistryIte"
+  "ms\022%.viam.app.v1.ListRegistryItemsReques"
+  "t\032&.viam.app.v1.ListRegistryItemsRespons"
+  "e\022e\n\022DeleteRegistryItem\022&.viam.app.v1.De"
+  "leteRegistryItemRequest\032\'.viam.app.v1.De"
+  "leteRegistryItemResponse\022e\n\022RenameRegist"
+  "ryItem\022&.viam.app.v1.RenameRegistryItemR"
+  "equest\032\'.viam.app.v1.RenameRegistryItemR"
+  "esponse\022k\n\024TransferRegistryItem\022(.viam.a"
+  "pp.v1.TransferRegistryItemRequest\032).viam"
+  ".app.v1.TransferRegistryItemResponse\022n\n\025"
+  "DeprecateRegistryItem\022).viam.app.v1.Depr"
+  "ecateRegistryItemRequest\032*.viam.app.v1.D"
+  "eprecateRegistryItemResponse\022t\n\027Undeprec"
+  "ateRegistryItem\022+.viam.app.v1.Undeprecat"
+  "eRegistryItemRequest\032,.viam.app.v1.Undep"
+  "recateRegistryItemResponse\022S\n\014CreateModu"
+  "le\022 .viam.app.v1.CreateModuleRequest\032!.v"
+  "iam.app.v1.CreateModuleResponse\022S\n\014Updat"
+  "eModule\022 .viam.app.v1.UpdateModuleReques"
+  "t\032!.viam.app.v1.UpdateModuleResponse\022a\n\020"
+  "UploadModuleFile\022$.viam.app.v1.UploadMod"
+  "uleFileRequest\032%.viam.app.v1.UploadModul"
+  "eFileResponse(\001\022J\n\tGetModule\022\035.viam.app."
+  "v1.GetModuleRequest\032\036.viam.app.v1.GetMod"
+  "uleResponse\022P\n\013ListModules\022\037.viam.app.v1"
+  ".ListModulesRequest\032 .viam.app.v1.ListMo"
+  "dulesResponse\022\203\001\n\034DeprecateRegistryItemV"
+  "ersion\0220.viam.app.v1.DeprecateRegistryIt"
+  "emVersionRequest\0321.viam.app.v1.Deprecate"
+  "RegistryItemVersionResponse\022\211\001\n\036Undeprec"
+  "ateRegistryItemVersion\0222.viam.app.v1.Und"
+  "eprecateRegistryItemVersionRequest\0323.via"
+  "m.app.v1.UndeprecateRegistryItemVersionR"
+  "esponse\022J\n\tCreateKey\022\035.viam.app.v1.Creat"
+  "eKeyRequest\032\036.viam.app.v1.CreateKeyRespo"
+  "nse\022J\n\tDeleteKey\022\035.viam.app.v1.DeleteKey"
+  "Request\032\036.viam.app.v1.DeleteKeyResponse\022"
+  "G\n\010ListKeys\022\034.viam.app.v1.ListKeysReques"
+  "t\032\035.viam.app.v1.ListKeysResponse\022J\n\tRena"
+  "meKey\022\035.viam.app.v1.RenameKeyRequest\032\036.v"
+  "iam.app.v1.RenameKeyResponse\022J\n\tRotateKe"
+  "y\022\035.viam.app.v1.RotateKeyRequest\032\036.viam."
+  "app.v1.RotateKeyResponse\022\241\001\n&CreateKeyFr"
+  "omExistingKeyAuthorizations\022:.viam.app.v"
+  "1.CreateKeyFromExistingKeyAuthorizations"
+  "Request\032;.viam.app.v1.CreateKeyFromExist"
+  "ingKeyAuthorizationsResponse\022V\n\rGetAppCo"
+  "ntent\022!.viam.app.v1.GetAppContentRequest"
+  "\032\".viam.app.v1.GetAppContentResponse\022Y\n\016"
+  "GetAppBranding\022\".viam.app.v1.GetAppBrand"
+  "ingRequest\032#.viam.app.v1.GetAppBrandingR"
+  "esponse\022n\n\025UploadDevicePushToken\022).viam."
+  "app.v1.UploadDevicePushTokenRequest\032*.vi"
+  "am.app.v1.UploadDevicePushTokenResponse\022"
+  "n\n\025DeleteDevicePushToken\022).viam.app.v1.D"
+  "eleteDevicePushTokenRequest\032*.viam.app.v"
+  "1.DeleteDevicePushTokenResponse\022h\n\023GetDe"
+  "vicePushTokens\022\'.viam.app.v1.GetDevicePu"
+  "shTokensRequest\032(.viam.app.v1.GetDeviceP"
+  "ushTokensResponse\022b\n\021SetFirebaseConfig\022%"
+  ".viam.app.v1.SetFirebaseConfigRequest\032&."
+  "viam.app.v1.SetFirebaseConfigResponse\022b\n"
+  "\021GetFirebaseConfig\022%.viam.app.v1.GetFire"
+  "baseConfigRequest\032&.viam.app.v1.GetFireb"
+  "aseConfigResponse\022k\n\024DeleteFirebaseConfi"
+  "g\022(.viam.app.v1.DeleteFirebaseConfigRequ"
+  "est\032).viam.app.v1.DeleteFirebaseConfigRe"
+  "sponse\022j\n\023StreamAssistantTurn\022\'.viam.app"
+  ".v1.StreamAssistantTurnRequest\032(.viam.ap"
+  "p.v1.StreamAssistantTurnResponse0\001\022b\n\021St"
+  "opAssistantTurn\022%.viam.app.v1.StopAssist"
+  "antTurnRequest\032&.viam.app.v1.StopAssista"
+  "ntTurnResponse\022}\n\032ListAssistantConversat"
+  "ions\022..viam.app.v1.ListAssistantConversa"
+  "tionsRequest\032/.viam.app.v1.ListAssistant"
+  "ConversationsResponse\022w\n\030GetAssistantCon"
+  "versation\022,.viam.app.v1.GetAssistantConv"
+  "ersationRequest\032-.viam.app.v1.GetAssista"
+  "ntConversationResponse\022h\n\023ListAssistantM"
+  "odels\022\'.viam.app.v1.ListAssistantModelsR"
+  "equest\032(.viam.app.v1.ListAssistantModels"
+  "Response\022t\n\027SubmitAssistantFeedback\022+.vi"
+  "am.app.v1.SubmitAssistantFeedbackRequest"
+  "\032,.viam.app.v1.SubmitAssistantFeedbackRe"
+  "sponse\022b\n\021GetAssistantUsage\022%.viam.app.v"
+  "1.GetAssistantUsageRequest\032&.viam.app.v1"
+  ".GetAssistantUsageResponseB\030Z\026go.viam.co"
+  "m/api/app/v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_app_2fv1_2fapp_2eproto_deps[7] = {
   &::descriptor_table_app_2fmltraining_2fv1_2fml_5ftraining_2eproto,
@@ -9288,7 +9306,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_app_2fv1_2fapp_2epr
 };
 static ::_pbi::once_flag descriptor_table_app_2fv1_2fapp_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_app_2fv1_2fapp_2eproto = {
-    false, false, 57830, descriptor_table_protodef_app_2fv1_2fapp_2eproto,
+    false, false, 58020, descriptor_table_protodef_app_2fv1_2fapp_2eproto,
     "app/v1/app.proto",
     &descriptor_table_app_2fv1_2fapp_2eproto_once, descriptor_table_app_2fv1_2fapp_2eproto_deps, 7, 318,
     schemas, file_default_instances, TableStruct_app_2fv1_2fapp_2eproto::offsets,
@@ -35462,18 +35480,31 @@ void GetRobotAPIKeysRequest::InternalSwap(GetRobotAPIKeysRequest* other) {
 
 class APIKey::_Internal {
  public:
+  using HasBits = decltype(std::declval<APIKey>()._has_bits_);
   static const ::PROTOBUF_NAMESPACE_ID::Timestamp& created_on(const APIKey* msg);
+  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& last_used(const APIKey* msg);
+  static void set_has_last_used(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
 };
 
 const ::PROTOBUF_NAMESPACE_ID::Timestamp&
 APIKey::_Internal::created_on(const APIKey* msg) {
   return *msg->created_on_;
 }
+const ::PROTOBUF_NAMESPACE_ID::Timestamp&
+APIKey::_Internal::last_used(const APIKey* msg) {
+  return *msg->last_used_;
+}
 void APIKey::clear_created_on() {
   if (GetArenaForAllocation() == nullptr && created_on_ != nullptr) {
     delete created_on_;
   }
   created_on_ = nullptr;
+}
+void APIKey::clear_last_used() {
+  if (last_used_ != nullptr) last_used_->Clear();
+  _has_bits_[0] &= ~0x00000001u;
 }
 APIKey::APIKey(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
@@ -35482,7 +35513,8 @@ APIKey::APIKey(::PROTOBUF_NAMESPACE_ID::Arena* arena,
   // @@protoc_insertion_point(arena_constructor:viam.app.v1.APIKey)
 }
 APIKey::APIKey(const APIKey& from)
-  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      _has_bits_(from._has_bits_) {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   id_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -35513,6 +35545,25 @@ APIKey::APIKey(const APIKey& from)
   } else {
     created_on_ = nullptr;
   }
+  if (from._internal_has_last_used()) {
+    last_used_ = new ::PROTOBUF_NAMESPACE_ID::Timestamp(*from.last_used_);
+  } else {
+    last_used_ = nullptr;
+  }
+  clear_has_created_by();
+  switch (from.created_by_case()) {
+    case kCreatedByUserId: {
+      _internal_set_created_by_user_id(from._internal_created_by_user_id());
+      break;
+    }
+    case kCreatedByApiKeyId: {
+      _internal_set_created_by_api_key_id(from._internal_created_by_api_key_id());
+      break;
+    }
+    case CREATED_BY_NOT_SET: {
+      break;
+    }
+  }
   // @@protoc_insertion_point(copy_constructor:viam.app.v1.APIKey)
 }
 
@@ -35529,7 +35580,11 @@ name_.InitDefault();
 #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
   name_.Set("", GetArenaForAllocation());
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-created_on_ = nullptr;
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&created_on_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&last_used_) -
+    reinterpret_cast<char*>(&created_on_)) + sizeof(last_used_));
+clear_has_created_by();
 }
 
 APIKey::~APIKey() {
@@ -35547,11 +35602,34 @@ inline void APIKey::SharedDtor() {
   key_.Destroy();
   name_.Destroy();
   if (this != internal_default_instance()) delete created_on_;
+  if (this != internal_default_instance()) delete last_used_;
+  if (has_created_by()) {
+    clear_created_by();
+  }
 }
 
 void APIKey::SetCachedSize(int size) const {
   _cached_size_.Set(size);
 }
+
+void APIKey::clear_created_by() {
+// @@protoc_insertion_point(one_of_clear_start:viam.app.v1.APIKey)
+  switch (created_by_case()) {
+    case kCreatedByUserId: {
+      created_by_.created_by_user_id_.Destroy();
+      break;
+    }
+    case kCreatedByApiKeyId: {
+      created_by_.created_by_api_key_id_.Destroy();
+      break;
+    }
+    case CREATED_BY_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[0] = CREATED_BY_NOT_SET;
+}
+
 
 void APIKey::Clear() {
 // @@protoc_insertion_point(message_clear_start:viam.app.v1.APIKey)
@@ -35566,11 +35644,19 @@ void APIKey::Clear() {
     delete created_on_;
   }
   created_on_ = nullptr;
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    GOOGLE_DCHECK(last_used_ != nullptr);
+    last_used_->Clear();
+  }
+  clear_created_by();
+  _has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
 const char* APIKey::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
 #define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
   while (!ctx->Done(&ptr)) {
     uint32_t tag;
     ptr = ::_pbi::ReadTag(ptr, &tag);
@@ -35613,6 +35699,34 @@ const char* APIKey::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
         } else
           goto handle_unusual;
         continue;
+      // string created_by_user_id = 5 [json_name = "createdByUserId"];
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
+          auto str = _internal_mutable_created_by_user_id();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "viam.app.v1.APIKey.created_by_user_id"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+          auto str = _internal_mutable_created_by_api_key_id();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "viam.app.v1.APIKey.created_by_api_key_id"));
+        } else
+          goto handle_unusual;
+        continue;
+      // optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 58)) {
+          ptr = ctx->ParseMessage(_internal_mutable_last_used(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -35629,6 +35743,7 @@ const char* APIKey::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
     CHK_(ptr != nullptr);
   }  // while
 message_done:
+  _has_bits_.Or(has_bits);
   return ptr;
 failure:
   ptr = nullptr;
@@ -35679,6 +35794,33 @@ uint8_t* APIKey::_InternalSerialize(
         _Internal::created_on(this).GetCachedSize(), target, stream);
   }
 
+  // string created_by_user_id = 5 [json_name = "createdByUserId"];
+  if (_internal_has_created_by_user_id()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_created_by_user_id().data(), static_cast<int>(this->_internal_created_by_user_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "viam.app.v1.APIKey.created_by_user_id");
+    target = stream->WriteStringMaybeAliased(
+        5, this->_internal_created_by_user_id(), target);
+  }
+
+  // string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];
+  if (_internal_has_created_by_api_key_id()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_created_by_api_key_id().data(), static_cast<int>(this->_internal_created_by_api_key_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "viam.app.v1.APIKey.created_by_api_key_id");
+    target = stream->WriteStringMaybeAliased(
+        6, this->_internal_created_by_api_key_id(), target);
+  }
+
+  // optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];
+  if (_internal_has_last_used()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(7, _Internal::last_used(this),
+        _Internal::last_used(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -35723,6 +35865,33 @@ size_t APIKey::ByteSizeLong() const {
         *created_on_);
   }
 
+  // optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *last_used_);
+  }
+
+  switch (created_by_case()) {
+    // string created_by_user_id = 5 [json_name = "createdByUserId"];
+    case kCreatedByUserId: {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_created_by_user_id());
+      break;
+    }
+    // string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];
+    case kCreatedByApiKeyId: {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_created_by_api_key_id());
+      break;
+    }
+    case CREATED_BY_NOT_SET: {
+      break;
+    }
+  }
   return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
 }
 
@@ -35757,6 +35926,22 @@ void APIKey::MergeFrom(const APIKey& from) {
   if (from._internal_has_created_on()) {
     _internal_mutable_created_on()->::PROTOBUF_NAMESPACE_ID::Timestamp::MergeFrom(from._internal_created_on());
   }
+  if (from._internal_has_last_used()) {
+    _internal_mutable_last_used()->::PROTOBUF_NAMESPACE_ID::Timestamp::MergeFrom(from._internal_last_used());
+  }
+  switch (from.created_by_case()) {
+    case kCreatedByUserId: {
+      _internal_set_created_by_user_id(from._internal_created_by_user_id());
+      break;
+    }
+    case kCreatedByApiKeyId: {
+      _internal_set_created_by_api_key_id(from._internal_created_by_api_key_id());
+      break;
+    }
+    case CREATED_BY_NOT_SET: {
+      break;
+    }
+  }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -35776,6 +35961,7 @@ void APIKey::InternalSwap(APIKey* other) {
   auto* lhs_arena = GetArenaForAllocation();
   auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_has_bits_[0], other->_has_bits_[0]);
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
       &id_, lhs_arena,
       &other->id_, rhs_arena
@@ -35788,7 +35974,14 @@ void APIKey::InternalSwap(APIKey* other) {
       &name_, lhs_arena,
       &other->name_, rhs_arena
   );
-  swap(created_on_, other->created_on_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(APIKey, last_used_)
+      + sizeof(APIKey::last_used_)
+      - PROTOBUF_FIELD_OFFSET(APIKey, created_on_)>(
+          reinterpret_cast<char*>(&created_on_),
+          reinterpret_cast<char*>(&other->created_on_));
+  swap(created_by_, other->created_by_);
+  swap(_oneof_case_[0], other->_oneof_case_[0]);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata APIKey::GetMetadata() const {

@@ -20874,6 +20874,12 @@ class APIKey final :
   static const APIKey& default_instance() {
     return *internal_default_instance();
   }
+  enum CreatedByCase {
+    kCreatedByUserId = 5,
+    kCreatedByApiKeyId = 6,
+    CREATED_BY_NOT_SET = 0,
+  };
+
   static inline const APIKey* internal_default_instance() {
     return reinterpret_cast<const APIKey*>(
                &_APIKey_default_instance_);
@@ -20954,6 +20960,9 @@ class APIKey final :
     kKeyFieldNumber = 2,
     kNameFieldNumber = 3,
     kCreatedOnFieldNumber = 4,
+    kLastUsedFieldNumber = 7,
+    kCreatedByUserIdFieldNumber = 5,
+    kCreatedByApiKeyIdFieldNumber = 6,
   };
   // string id = 1 [json_name = "id"];
   void clear_id();
@@ -21015,18 +21024,89 @@ class APIKey final :
       ::PROTOBUF_NAMESPACE_ID::Timestamp* created_on);
   ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_created_on();
 
+  // optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];
+  bool has_last_used() const;
+  private:
+  bool _internal_has_last_used() const;
+  public:
+  void clear_last_used();
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& last_used() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Timestamp* release_last_used();
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* mutable_last_used();
+  void set_allocated_last_used(::PROTOBUF_NAMESPACE_ID::Timestamp* last_used);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& _internal_last_used() const;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _internal_mutable_last_used();
+  public:
+  void unsafe_arena_set_allocated_last_used(
+      ::PROTOBUF_NAMESPACE_ID::Timestamp* last_used);
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_last_used();
+
+  // string created_by_user_id = 5 [json_name = "createdByUserId"];
+  bool has_created_by_user_id() const;
+  private:
+  bool _internal_has_created_by_user_id() const;
+  public:
+  void clear_created_by_user_id();
+  const std::string& created_by_user_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_created_by_user_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_created_by_user_id();
+  PROTOBUF_NODISCARD std::string* release_created_by_user_id();
+  void set_allocated_created_by_user_id(std::string* created_by_user_id);
+  private:
+  const std::string& _internal_created_by_user_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_created_by_user_id(const std::string& value);
+  std::string* _internal_mutable_created_by_user_id();
+  public:
+
+  // string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];
+  bool has_created_by_api_key_id() const;
+  private:
+  bool _internal_has_created_by_api_key_id() const;
+  public:
+  void clear_created_by_api_key_id();
+  const std::string& created_by_api_key_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_created_by_api_key_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_created_by_api_key_id();
+  PROTOBUF_NODISCARD std::string* release_created_by_api_key_id();
+  void set_allocated_created_by_api_key_id(std::string* created_by_api_key_id);
+  private:
+  const std::string& _internal_created_by_api_key_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_created_by_api_key_id(const std::string& value);
+  std::string* _internal_mutable_created_by_api_key_id();
+  public:
+
+  void clear_created_by();
+  CreatedByCase created_by_case() const;
   // @@protoc_insertion_point(class_scope:viam.app.v1.APIKey)
  private:
   class _Internal;
+  void set_has_created_by_user_id();
+  void set_has_created_by_api_key_id();
+
+  inline bool has_created_by() const;
+  inline void clear_has_created_by();
 
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr id_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr key_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr name_;
   ::PROTOBUF_NAMESPACE_ID::Timestamp* created_on_;
-  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* last_used_;
+  union CreatedByUnion {
+    constexpr CreatedByUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr created_by_user_id_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr created_by_api_key_id_;
+  } created_by_;
+  uint32_t _oneof_case_[1];
+
   friend struct ::TableStruct_app_2fv1_2fapp_2eproto;
 };
 // -------------------------------------------------------------------
@@ -69410,6 +69490,256 @@ inline void APIKey::set_allocated_created_on(::PROTOBUF_NAMESPACE_ID::Timestamp*
   // @@protoc_insertion_point(field_set_allocated:viam.app.v1.APIKey.created_on)
 }
 
+// string created_by_user_id = 5 [json_name = "createdByUserId"];
+inline bool APIKey::_internal_has_created_by_user_id() const {
+  return created_by_case() == kCreatedByUserId;
+}
+inline bool APIKey::has_created_by_user_id() const {
+  return _internal_has_created_by_user_id();
+}
+inline void APIKey::set_has_created_by_user_id() {
+  _oneof_case_[0] = kCreatedByUserId;
+}
+inline void APIKey::clear_created_by_user_id() {
+  if (_internal_has_created_by_user_id()) {
+    created_by_.created_by_user_id_.Destroy();
+    clear_has_created_by();
+  }
+}
+inline const std::string& APIKey::created_by_user_id() const {
+  // @@protoc_insertion_point(field_get:viam.app.v1.APIKey.created_by_user_id)
+  return _internal_created_by_user_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline void APIKey::set_created_by_user_id(ArgT0&& arg0, ArgT... args) {
+  if (!_internal_has_created_by_user_id()) {
+    clear_created_by();
+    set_has_created_by_user_id();
+    created_by_.created_by_user_id_.InitDefault();
+  }
+  created_by_.created_by_user_id_.Set( static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:viam.app.v1.APIKey.created_by_user_id)
+}
+inline std::string* APIKey::mutable_created_by_user_id() {
+  std::string* _s = _internal_mutable_created_by_user_id();
+  // @@protoc_insertion_point(field_mutable:viam.app.v1.APIKey.created_by_user_id)
+  return _s;
+}
+inline const std::string& APIKey::_internal_created_by_user_id() const {
+  if (_internal_has_created_by_user_id()) {
+    return created_by_.created_by_user_id_.Get();
+  }
+  return ::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited();
+}
+inline void APIKey::_internal_set_created_by_user_id(const std::string& value) {
+  if (!_internal_has_created_by_user_id()) {
+    clear_created_by();
+    set_has_created_by_user_id();
+    created_by_.created_by_user_id_.InitDefault();
+  }
+  created_by_.created_by_user_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* APIKey::_internal_mutable_created_by_user_id() {
+  if (!_internal_has_created_by_user_id()) {
+    clear_created_by();
+    set_has_created_by_user_id();
+    created_by_.created_by_user_id_.InitDefault();
+  }
+  return created_by_.created_by_user_id_.Mutable(      GetArenaForAllocation());
+}
+inline std::string* APIKey::release_created_by_user_id() {
+  // @@protoc_insertion_point(field_release:viam.app.v1.APIKey.created_by_user_id)
+  if (_internal_has_created_by_user_id()) {
+    clear_has_created_by();
+    return created_by_.created_by_user_id_.Release();
+  } else {
+    return nullptr;
+  }
+}
+inline void APIKey::set_allocated_created_by_user_id(std::string* created_by_user_id) {
+  if (has_created_by()) {
+    clear_created_by();
+  }
+  if (created_by_user_id != nullptr) {
+    set_has_created_by_user_id();
+    created_by_.created_by_user_id_.InitAllocated(created_by_user_id, GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(field_set_allocated:viam.app.v1.APIKey.created_by_user_id)
+}
+
+// string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];
+inline bool APIKey::_internal_has_created_by_api_key_id() const {
+  return created_by_case() == kCreatedByApiKeyId;
+}
+inline bool APIKey::has_created_by_api_key_id() const {
+  return _internal_has_created_by_api_key_id();
+}
+inline void APIKey::set_has_created_by_api_key_id() {
+  _oneof_case_[0] = kCreatedByApiKeyId;
+}
+inline void APIKey::clear_created_by_api_key_id() {
+  if (_internal_has_created_by_api_key_id()) {
+    created_by_.created_by_api_key_id_.Destroy();
+    clear_has_created_by();
+  }
+}
+inline const std::string& APIKey::created_by_api_key_id() const {
+  // @@protoc_insertion_point(field_get:viam.app.v1.APIKey.created_by_api_key_id)
+  return _internal_created_by_api_key_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline void APIKey::set_created_by_api_key_id(ArgT0&& arg0, ArgT... args) {
+  if (!_internal_has_created_by_api_key_id()) {
+    clear_created_by();
+    set_has_created_by_api_key_id();
+    created_by_.created_by_api_key_id_.InitDefault();
+  }
+  created_by_.created_by_api_key_id_.Set( static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:viam.app.v1.APIKey.created_by_api_key_id)
+}
+inline std::string* APIKey::mutable_created_by_api_key_id() {
+  std::string* _s = _internal_mutable_created_by_api_key_id();
+  // @@protoc_insertion_point(field_mutable:viam.app.v1.APIKey.created_by_api_key_id)
+  return _s;
+}
+inline const std::string& APIKey::_internal_created_by_api_key_id() const {
+  if (_internal_has_created_by_api_key_id()) {
+    return created_by_.created_by_api_key_id_.Get();
+  }
+  return ::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited();
+}
+inline void APIKey::_internal_set_created_by_api_key_id(const std::string& value) {
+  if (!_internal_has_created_by_api_key_id()) {
+    clear_created_by();
+    set_has_created_by_api_key_id();
+    created_by_.created_by_api_key_id_.InitDefault();
+  }
+  created_by_.created_by_api_key_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* APIKey::_internal_mutable_created_by_api_key_id() {
+  if (!_internal_has_created_by_api_key_id()) {
+    clear_created_by();
+    set_has_created_by_api_key_id();
+    created_by_.created_by_api_key_id_.InitDefault();
+  }
+  return created_by_.created_by_api_key_id_.Mutable(      GetArenaForAllocation());
+}
+inline std::string* APIKey::release_created_by_api_key_id() {
+  // @@protoc_insertion_point(field_release:viam.app.v1.APIKey.created_by_api_key_id)
+  if (_internal_has_created_by_api_key_id()) {
+    clear_has_created_by();
+    return created_by_.created_by_api_key_id_.Release();
+  } else {
+    return nullptr;
+  }
+}
+inline void APIKey::set_allocated_created_by_api_key_id(std::string* created_by_api_key_id) {
+  if (has_created_by()) {
+    clear_created_by();
+  }
+  if (created_by_api_key_id != nullptr) {
+    set_has_created_by_api_key_id();
+    created_by_.created_by_api_key_id_.InitAllocated(created_by_api_key_id, GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(field_set_allocated:viam.app.v1.APIKey.created_by_api_key_id)
+}
+
+// optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];
+inline bool APIKey::_internal_has_last_used() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  PROTOBUF_ASSUME(!value || last_used_ != nullptr);
+  return value;
+}
+inline bool APIKey::has_last_used() const {
+  return _internal_has_last_used();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& APIKey::_internal_last_used() const {
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = last_used_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
+      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& APIKey::last_used() const {
+  // @@protoc_insertion_point(field_get:viam.app.v1.APIKey.last_used)
+  return _internal_last_used();
+}
+inline void APIKey::unsafe_arena_set_allocated_last_used(
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* last_used) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(last_used_);
+  }
+  last_used_ = last_used;
+  if (last_used) {
+    _has_bits_[0] |= 0x00000001u;
+  } else {
+    _has_bits_[0] &= ~0x00000001u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:viam.app.v1.APIKey.last_used)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* APIKey::release_last_used() {
+  _has_bits_[0] &= ~0x00000001u;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = last_used_;
+  last_used_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* APIKey::unsafe_arena_release_last_used() {
+  // @@protoc_insertion_point(field_release:viam.app.v1.APIKey.last_used)
+  _has_bits_[0] &= ~0x00000001u;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = last_used_;
+  last_used_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* APIKey::_internal_mutable_last_used() {
+  _has_bits_[0] |= 0x00000001u;
+  if (last_used_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
+    last_used_ = p;
+  }
+  return last_used_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* APIKey::mutable_last_used() {
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_last_used();
+  // @@protoc_insertion_point(field_mutable:viam.app.v1.APIKey.last_used)
+  return _msg;
+}
+inline void APIKey::set_allocated_last_used(::PROTOBUF_NAMESPACE_ID::Timestamp* last_used) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(last_used_);
+  }
+  if (last_used) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(last_used));
+    if (message_arena != submessage_arena) {
+      last_used = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, last_used, submessage_arena);
+    }
+    _has_bits_[0] |= 0x00000001u;
+  } else {
+    _has_bits_[0] &= ~0x00000001u;
+  }
+  last_used_ = last_used;
+  // @@protoc_insertion_point(field_set_allocated:viam.app.v1.APIKey.last_used)
+}
+
+inline bool APIKey::has_created_by() const {
+  return created_by_case() != CREATED_BY_NOT_SET;
+}
+inline void APIKey::clear_has_created_by() {
+  _oneof_case_[0] = CREATED_BY_NOT_SET;
+}
+inline APIKey::CreatedByCase APIKey::created_by_case() const {
+  return APIKey::CreatedByCase(_oneof_case_[0]);
+}
 // -------------------------------------------------------------------
 
 // GetRobotAPIKeysResponse
