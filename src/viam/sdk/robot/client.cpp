@@ -298,8 +298,11 @@ RobotClient::~RobotClient() {
 }
 
 void RobotClient::close() {
-    should_refresh_.store(false);
-    should_check_connection_.store(false);
+    {
+        const std::lock_guard<std::mutex> lock(closed_mutex_);
+        closed_ = true;
+    }
+    closed_cv_.notify_all();
 
     if (refresh_thread_.joinable()) {
         refresh_thread_.join();
@@ -376,12 +379,15 @@ void RobotClient::refresh() {
     this->resource_manager_.replace_all(new_resources);
 }
 
-void RobotClient::refresh_every() {
-    while (should_refresh_.load()) {
-        try {
-            std::this_thread::sleep_for(refresh_interval_);
-            refresh();
+bool RobotClient::closed_within(std::chrono::milliseconds interval) {
+    std::unique_lock<std::mutex> lock(closed_mutex_);
+    return closed_cv_.wait_for(lock, interval, [this] { return closed_; });
+}
 
+void RobotClient::refresh_every() {
+    while (!closed_within(refresh_interval_)) {
+        try {
+            refresh();
         } catch (std::exception&) {
             break;
         }
@@ -394,16 +400,18 @@ void RobotClient::check_connection() {
     if (check_every == std::chrono::seconds{0}) {
         check_every = reconnect_every;
     }
-    if (check_every == std::chrono::seconds{0} && reconnect_every == std::chrono::seconds{0}) {
-        should_check_connection_.store(false);
+    if (check_every == std::chrono::seconds{0}) {
+        return;
     }
     bool connected(true);
-    while (should_check_connection_) {
+    while (true) {
         std::exception_ptr connection_error;
         std::string what;
         for (int i = 0; i < 3; ++i) {
+            if (closed_within(check_every)) {
+                return;
+            }
             try {
-                std::this_thread::sleep_for(check_every);
                 impl::client_helper(impl_, &RobotService::Stub::ResourceNames).invoke([](auto&) {
                     return;
                 });
@@ -413,7 +421,9 @@ void RobotClient::check_connection() {
                 connected = false;
                 connection_error = std::current_exception();
                 what = e.what();
-                std::this_thread::sleep_for(std::chrono::milliseconds{100});
+                if (closed_within(std::chrono::milliseconds{100})) {
+                    return;
+                }
             }
         }
         if (connected) {
@@ -433,13 +443,18 @@ void RobotClient::check_connection() {
                     RobotService::NewStub(viam_channel_.channel()), viam_channel_);
                 refresh();
                 connected = true;
+                break;
             } catch (const std::exception& e) {
                 viam_channel_.close();
-                std::this_thread::sleep_for(reconnect_every);
+                if (closed_within(reconnect_every)) {
+                    return;
+                }
             }
         }
         if (!connected) {
-            close();
+            VIAM_SDK_LOG(error) << "Unable to reconnect to machine at address " << uri
+                                << "; no longer checking connection";
+            return;
         }
     }
 }
@@ -509,12 +524,9 @@ std::shared_ptr<RobotClient> RobotClient::with_channel(ViamChannel channel,
                                                        const Options& options) {
     auto robot = std::make_shared<RobotClient>(std::move(channel));
     robot->refresh_interval_ = std::chrono::seconds{options.refresh_interval()};
-    robot->should_refresh_ = (robot->refresh_interval_ > std::chrono::seconds{0});
-    if (robot->should_refresh_) {
+    if (robot->refresh_interval_ > std::chrono::seconds{0}) {
         robot->refresh_thread_ = std::thread{&RobotClient::refresh_every, robot.get()};
     }
-
-    robot->should_check_connection_ = true;
 
     robot->check_every_interval_ = options.check_every_interval();
     robot->reconnect_every_interval_ = options.reconnect_every_interval();
