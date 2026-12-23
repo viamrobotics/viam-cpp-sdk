@@ -10352,6 +10352,7 @@ class PackageStatus final :
     kStateFieldNumber = 3,
     kBytesDownloadedFieldNumber = 7,
     kTotalBytesFieldNumber = 8,
+    kConsecutiveFailuresFieldNumber = 9,
   };
   // string name = 1 [json_name = "name"];
   void clear_name();
@@ -10449,6 +10450,15 @@ class PackageStatus final :
   void _internal_set_total_bytes(uint64_t value);
   public:
 
+  // uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];
+  void clear_consecutive_failures();
+  uint32_t consecutive_failures() const;
+  void set_consecutive_failures(uint32_t value);
+  private:
+  uint32_t _internal_consecutive_failures() const;
+  void _internal_set_consecutive_failures(uint32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:viam.robot.v1.PackageStatus)
  private:
   class _Internal;
@@ -10464,6 +10474,7 @@ class PackageStatus final :
   int state_;
   uint64_t bytes_downloaded_;
   uint64_t total_bytes_;
+  uint32_t consecutive_failures_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_robot_2fv1_2frobot_2eproto;
 };
@@ -17195,6 +17206,26 @@ inline void PackageStatus::_internal_set_total_bytes(uint64_t value) {
 inline void PackageStatus::set_total_bytes(uint64_t value) {
   _internal_set_total_bytes(value);
   // @@protoc_insertion_point(field_set:viam.robot.v1.PackageStatus.total_bytes)
+}
+
+// uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];
+inline void PackageStatus::clear_consecutive_failures() {
+  consecutive_failures_ = 0u;
+}
+inline uint32_t PackageStatus::_internal_consecutive_failures() const {
+  return consecutive_failures_;
+}
+inline uint32_t PackageStatus::consecutive_failures() const {
+  // @@protoc_insertion_point(field_get:viam.robot.v1.PackageStatus.consecutive_failures)
+  return _internal_consecutive_failures();
+}
+inline void PackageStatus::_internal_set_consecutive_failures(uint32_t value) {
+  
+  consecutive_failures_ = value;
+}
+inline void PackageStatus::set_consecutive_failures(uint32_t value) {
+  _internal_set_consecutive_failures(value);
+  // @@protoc_insertion_point(field_set:viam.robot.v1.PackageStatus.consecutive_failures)
 }
 
 // -------------------------------------------------------------------

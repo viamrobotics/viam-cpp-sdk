@@ -808,7 +808,8 @@ PROTOBUF_CONSTEXPR PackageStatus::PackageStatus(
   , state_(0)
 
   , bytes_downloaded_(uint64_t{0u})
-  , total_bytes_(uint64_t{0u}){}
+  , total_bytes_(uint64_t{0u})
+  , consecutive_failures_(0u){}
 struct PackageStatusDefaultTypeInternal {
   PROTOBUF_CONSTEXPR PackageStatusDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -1392,6 +1393,7 @@ const uint32_t TableStruct_robot_2fv1_2frobot_2eproto::offsets[] PROTOBUF_SECTIO
   PROTOBUF_FIELD_OFFSET(::viam::robot::v1::PackageStatus, version_),
   PROTOBUF_FIELD_OFFSET(::viam::robot::v1::PackageStatus, bytes_downloaded_),
   PROTOBUF_FIELD_OFFSET(::viam::robot::v1::PackageStatus, total_bytes_),
+  PROTOBUF_FIELD_OFFSET(::viam::robot::v1::PackageStatus, consecutive_failures_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::viam::robot::v1::ConfigStatus, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1496,11 +1498,11 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 453, 467, -1, sizeof(::viam::robot::v1::ResourceStatus)},
   { 475, -1, -1, sizeof(::viam::robot::v1::ModuleStatus)},
   { 487, -1, -1, sizeof(::viam::robot::v1::PackageStatus)},
-  { 501, -1, -1, sizeof(::viam::robot::v1::ConfigStatus)},
-  { 509, -1, -1, sizeof(::viam::robot::v1::GetVersionRequest)},
-  { 515, -1, -1, sizeof(::viam::robot::v1::GetVersionResponse)},
-  { 524, -1, -1, sizeof(::viam::robot::v1::GetPoseRequest)},
-  { 534, -1, -1, sizeof(::viam::robot::v1::GetPoseResponse)},
+  { 502, -1, -1, sizeof(::viam::robot::v1::ConfigStatus)},
+  { 510, -1, -1, sizeof(::viam::robot::v1::GetVersionRequest)},
+  { 516, -1, -1, sizeof(::viam::robot::v1::GetVersionResponse)},
+  { 525, -1, -1, sizeof(::viam::robot::v1::GetPoseRequest)},
+  { 535, -1, -1, sizeof(::viam::robot::v1::GetPoseResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -1749,7 +1751,7 @@ const char descriptor_table_protodef_robot_2fv1_2frobot_2eproto[] PROTOBUF_SECTI
   "ion\"~\n\005State\022\025\n\021STATE_UNSPECIFIED\020\000\022\021\n\rS"
   "TATE_PENDING\020\001\022\022\n\016STATE_STARTING\020\002\022\017\n\013ST"
   "ATE_READY\020\003\022\023\n\017STATE_UNHEALTHY\020\004\022\021\n\rSTAT"
-  "E_CLOSING\020\005\"\322\003\n\rPackageStatus\022\022\n\004name\030\001 "
+  "E_CLOSING\020\005\"\205\004\n\rPackageStatus\022\022\n\004name\030\001 "
   "\001(\tR\004name\0225\n\004type\030\002 \001(\0162!.viam.app.packa"
   "ges.v1.PackageTypeR\004type\0228\n\005state\030\003 \001(\0162"
   "\".viam.robot.v1.PackageStatus.StateR\005sta"
@@ -1757,112 +1759,113 @@ const char descriptor_table_protodef_robot_2fv1_2frobot_2eproto[] PROTOBUF_SECTI
   "\030\005 \001(\0132\032.google.protobuf.TimestampR\013last"
   "Updated\022\030\n\007version\030\006 \001(\tR\007version\022)\n\020byt"
   "es_downloaded\030\007 \001(\004R\017bytesDownloaded\022\037\n\013"
-  "total_bytes\030\010 \001(\004R\ntotalBytes\"\200\001\n\005State\022"
-  "\025\n\021STATE_UNSPECIFIED\020\000\022\025\n\021STATE_DOWNLOAD"
-  "ING\020\001\022\021\n\rSTATE_LOADING\020\002\022\023\n\017STATE_FIRST_"
-  "RUN\020\003\022\017\n\013STATE_READY\020\004\022\020\n\014STATE_FAILED\020\005"
-  "\"i\n\014ConfigStatus\022\032\n\010revision\030\001 \001(\tR\010revi"
-  "sion\022=\n\014last_updated\030\002 \001(\0132\032.google.prot"
-  "obuf.TimestampR\013lastUpdated\"\023\n\021GetVersio"
-  "nRequest\"k\n\022GetVersionResponse\022\032\n\010platfo"
-  "rm\030\001 \001(\tR\010platform\022\030\n\007version\030\002 \001(\tR\007ver"
-  "sion\022\037\n\013api_version\030\003 \001(\tR\napiVersion\"\347\001"
-  "\n\016GetPoseRequest\022%\n\016component_name\030\001 \001(\t"
-  "R\rcomponentName\022+\n\021destination_frame\030\002 \001"
-  "(\tR\020destinationFrame\022R\n\027supplemental_tra"
-  "nsforms\030\003 \003(\0132\031.viam.common.v1.Transform"
-  "R\026supplementalTransforms\022-\n\005extra\030c \001(\0132"
-  "\027.google.protobuf.StructR\005extra\"B\n\017GetPo"
-  "seResponse\022/\n\004pose\030\001 \001(\0132\033.viam.common.v"
-  "1.PoseInFrameR\004pose*z\n\022PeerConnectionTyp"
-  "e\022$\n PEER_CONNECTION_TYPE_UNSPECIFIED\020\000\022"
-  "\035\n\031PEER_CONNECTION_TYPE_GRPC\020\001\022\037\n\033PEER_C"
-  "ONNECTION_TYPE_WEBRTC\020\0022\210\032\n\014RobotService"
-  "\022\200\001\n\rGetOperations\022#.viam.robot.v1.GetOp"
-  "erationsRequest\032$.viam.robot.v1.GetOpera"
-  "tionsResponse\"$\202\323\344\223\002\036\022\034/viam/api/v1/oper"
-  "ations/list\022x\n\013GetSessions\022!.viam.robot."
-  "v1.GetSessionsRequest\032\".viam.robot.v1.Ge"
-  "tSessionsResponse\"\"\202\323\344\223\002\034\022\032/viam/api/v1/"
-  "sessions/list\022\177\n\rResourceNames\022#.viam.ro"
-  "bot.v1.ResourceNamesRequest\032$.viam.robot"
-  ".v1.ResourceNamesResponse\"#\202\323\344\223\002\035\022\033/viam"
-  "/api/v1/resources/list\022\235\001\n\023ResourceRPCSu"
-  "btypes\022).viam.robot.v1.ResourceRPCSubtyp"
-  "esRequest\032*.viam.robot.v1.ResourceRPCSub"
-  "typesResponse\"/\202\323\344\223\002)\022\'/viam/api/v1/reso"
-  "urce_rpc_subtypes/list\022\210\001\n\017CancelOperati"
-  "on\022%.viam.robot.v1.CancelOperationReques"
-  "t\032&.viam.robot.v1.CancelOperationRespons"
-  "e\"&\202\323\344\223\002 \"\036/viam/api/v1/operations/cance"
-  "l\022\215\001\n\021BlockForOperation\022\'.viam.robot.v1."
-  "BlockForOperationRequest\032(.viam.robot.v1"
-  ".BlockForOperationResponse\"%\202\323\344\223\002\037\"\035/via"
-  "m/api/v1/operations/block\022\223\001\n\024GetModelsF"
-  "romModules\022*.viam.robot.v1.GetModelsFrom"
-  "ModulesRequest\032+.viam.robot.v1.GetModels"
-  "FromModulesResponse\"\"\202\323\344\223\002\034\022\032/viam/api/v"
-  "1/module_models\022n\n\tGetStatus\022\037.viam.robo"
-  "t.v1.GetStatusRequest\032 .viam.robot.v1.Ge"
-  "tStatusResponse\"\036\210\002\001\202\323\344\223\002\025\022\023/viam/api/v1"
-  "/status\022\200\001\n\014StreamStatus\022\".viam.robot.v1"
-  ".StreamStatusRequest\032#.viam.robot.v1.Str"
-  "eamStatusResponse\"%\210\002\001\202\323\344\223\002\034\022\032/viam/api/"
-  "v1/status/stream0\001\022g\n\007StopAll\022\035.viam.rob"
-  "ot.v1.StopAllRequest\032\036.viam.robot.v1.Sto"
-  "pAllResponse\"\035\202\323\344\223\002\027\022\025/viam/api/v1/stop_"
-  "all\022v\n\014StartSession\022\".viam.robot.v1.Star"
-  "tSessionRequest\032#.viam.robot.v1.StartSes"
-  "sionResponse\"\035\202\323\344\223\002\027\"\025/viam/api/v1/sessi"
-  "ons\022\235\001\n\024SendSessionHeartbeat\022*.viam.robo"
-  "t.v1.SendSessionHeartbeatRequest\032+.viam."
-  "robot.v1.SendSessionHeartbeatResponse\",\202"
-  "\323\344\223\002&\"$/viam/api/v1/sessions/{id}/heartb"
-  "eat\022V\n\003Log\022\031.viam.robot.v1.LogRequest\032\032."
-  "viam.robot.v1.LogResponse\"\030\202\323\344\223\002\022\"\020/viam"
-  "/api/v1/log\022\210\001\n\020GetCloudMetadata\022&.viam."
-  "robot.v1.GetCloudMetadataRequest\032\'.viam."
-  "robot.v1.GetCloudMetadataResponse\"#\202\323\344\223\002"
-  "\035\022\033/viam/api/v1/cloud_metadata\022\177\n\rRestar"
-  "tModule\022#.viam.robot.v1.RestartModuleReq"
-  "uest\032$.viam.robot.v1.RestartModuleRespon"
-  "se\"#\202\323\344\223\002\035\"\033/viam/api/v1/restart_module\022"
-  "j\n\010Shutdown\022\036.viam.robot.v1.ShutdownRequ"
-  "est\032\037.viam.robot.v1.ShutdownResponse\"\035\202\323"
-  "\344\223\002\027\"\025/viam/api/v1/shutdown\022\210\001\n\020GetMachi"
-  "neStatus\022&.viam.robot.v1.GetMachineStatu"
-  "sRequest\032\'.viam.robot.v1.GetMachineStatu"
-  "sResponse\"#\202\323\344\223\002\035\022\033/viam/api/v1/machine_"
-  "status\022o\n\nGetVersion\022 .viam.robot.v1.Get"
-  "VersionRequest\032!.viam.robot.v1.GetVersio"
-  "nResponse\"\034\202\323\344\223\002\026\022\024/viam/api/v1/version\022"
-  "I\n\006Tunnel\022\034.viam.robot.v1.TunnelRequest\032"
-  "\035.viam.robot.v1.TunnelResponse(\0010\001\022w\n\013Li"
-  "stTunnels\022!.viam.robot.v1.ListTunnelsReq"
-  "uest\032\".viam.robot.v1.ListTunnelsResponse"
-  "\"!\202\323\344\223\002\033\022\031/viam/api/v1/list_tunnels\022\220\001\n\021"
-  "FrameSystemConfig\022\'.viam.robot.v1.FrameS"
-  "ystemConfigRequest\032(.viam.robot.v1.Frame"
-  "SystemConfigResponse\"(\202\323\344\223\002\"\022 /viam/api/"
-  "v1/frame_system/config\022p\n\007GetPose\022\035.viam"
-  ".robot.v1.GetPoseRequest\032\036.viam.robot.v1"
-  ".GetPoseResponse\"&\202\323\344\223\002 \022\036/viam/api/v1/f"
-  "rame_system/pose\022\214\001\n\rTransformPose\022#.via"
-  "m.robot.v1.TransformPoseRequest\032$.viam.r"
-  "obot.v1.TransformPoseResponse\"0\202\323\344\223\002*\022(/"
-  "viam/api/v1/frame_system/transform_pose\022"
-  "\210\001\n\014TransformPCD\022\".viam.robot.v1.Transfo"
-  "rmPCDRequest\032#.viam.robot.v1.TransformPC"
-  "DResponse\"/\202\323\344\223\002)\022\'/viam/api/v1/frame_sy"
-  "stem/transform_pcd\022n\n\nSendTraces\022 .viam."
-  "robot.v1.SendTracesRequest\032!.viam.robot."
-  "v1.SendTracesResponse\"\033\202\323\344\223\002\025\"\023/viam/api"
-  "/v1/traces\022\225\001\n\022UploadDataFromPath\022(.viam"
-  ".robot.v1.UploadDataFromPathRequest\032).vi"
-  "am.robot.v1.UploadDataFromPathResponse\"*"
-  "\202\323\344\223\002$\"\"/viam/api/v1/upload_data_from_pa"
-  "thB-\n\021com.viam.robot.v1Z\030go.viam.com/api"
-  "/robot/v1b\006proto3"
+  "total_bytes\030\010 \001(\004R\ntotalBytes\0221\n\024consecu"
+  "tive_failures\030\t \001(\rR\023consecutiveFailures"
+  "\"\200\001\n\005State\022\025\n\021STATE_UNSPECIFIED\020\000\022\025\n\021STA"
+  "TE_DOWNLOADING\020\001\022\021\n\rSTATE_LOADING\020\002\022\023\n\017S"
+  "TATE_FIRST_RUN\020\003\022\017\n\013STATE_READY\020\004\022\020\n\014STA"
+  "TE_FAILED\020\005\"i\n\014ConfigStatus\022\032\n\010revision\030"
+  "\001 \001(\tR\010revision\022=\n\014last_updated\030\002 \001(\0132\032."
+  "google.protobuf.TimestampR\013lastUpdated\"\023"
+  "\n\021GetVersionRequest\"k\n\022GetVersionRespons"
+  "e\022\032\n\010platform\030\001 \001(\tR\010platform\022\030\n\007version"
+  "\030\002 \001(\tR\007version\022\037\n\013api_version\030\003 \001(\tR\nap"
+  "iVersion\"\347\001\n\016GetPoseRequest\022%\n\016component"
+  "_name\030\001 \001(\tR\rcomponentName\022+\n\021destinatio"
+  "n_frame\030\002 \001(\tR\020destinationFrame\022R\n\027suppl"
+  "emental_transforms\030\003 \003(\0132\031.viam.common.v"
+  "1.TransformR\026supplementalTransforms\022-\n\005e"
+  "xtra\030c \001(\0132\027.google.protobuf.StructR\005ext"
+  "ra\"B\n\017GetPoseResponse\022/\n\004pose\030\001 \001(\0132\033.vi"
+  "am.common.v1.PoseInFrameR\004pose*z\n\022PeerCo"
+  "nnectionType\022$\n PEER_CONNECTION_TYPE_UNS"
+  "PECIFIED\020\000\022\035\n\031PEER_CONNECTION_TYPE_GRPC\020"
+  "\001\022\037\n\033PEER_CONNECTION_TYPE_WEBRTC\020\0022\210\032\n\014R"
+  "obotService\022\200\001\n\rGetOperations\022#.viam.rob"
+  "ot.v1.GetOperationsRequest\032$.viam.robot."
+  "v1.GetOperationsResponse\"$\202\323\344\223\002\036\022\034/viam/"
+  "api/v1/operations/list\022x\n\013GetSessions\022!."
+  "viam.robot.v1.GetSessionsRequest\032\".viam."
+  "robot.v1.GetSessionsResponse\"\"\202\323\344\223\002\034\022\032/v"
+  "iam/api/v1/sessions/list\022\177\n\rResourceName"
+  "s\022#.viam.robot.v1.ResourceNamesRequest\032$"
+  ".viam.robot.v1.ResourceNamesResponse\"#\202\323"
+  "\344\223\002\035\022\033/viam/api/v1/resources/list\022\235\001\n\023Re"
+  "sourceRPCSubtypes\022).viam.robot.v1.Resour"
+  "ceRPCSubtypesRequest\032*.viam.robot.v1.Res"
+  "ourceRPCSubtypesResponse\"/\202\323\344\223\002)\022\'/viam/"
+  "api/v1/resource_rpc_subtypes/list\022\210\001\n\017Ca"
+  "ncelOperation\022%.viam.robot.v1.CancelOper"
+  "ationRequest\032&.viam.robot.v1.CancelOpera"
+  "tionResponse\"&\202\323\344\223\002 \"\036/viam/api/v1/opera"
+  "tions/cancel\022\215\001\n\021BlockForOperation\022\'.via"
+  "m.robot.v1.BlockForOperationRequest\032(.vi"
+  "am.robot.v1.BlockForOperationResponse\"%\202"
+  "\323\344\223\002\037\"\035/viam/api/v1/operations/block\022\223\001\n"
+  "\024GetModelsFromModules\022*.viam.robot.v1.Ge"
+  "tModelsFromModulesRequest\032+.viam.robot.v"
+  "1.GetModelsFromModulesResponse\"\"\202\323\344\223\002\034\022\032"
+  "/viam/api/v1/module_models\022n\n\tGetStatus\022"
+  "\037.viam.robot.v1.GetStatusRequest\032 .viam."
+  "robot.v1.GetStatusResponse\"\036\210\002\001\202\323\344\223\002\025\022\023/"
+  "viam/api/v1/status\022\200\001\n\014StreamStatus\022\".vi"
+  "am.robot.v1.StreamStatusRequest\032#.viam.r"
+  "obot.v1.StreamStatusResponse\"%\210\002\001\202\323\344\223\002\034\022"
+  "\032/viam/api/v1/status/stream0\001\022g\n\007StopAll"
+  "\022\035.viam.robot.v1.StopAllRequest\032\036.viam.r"
+  "obot.v1.StopAllResponse\"\035\202\323\344\223\002\027\022\025/viam/a"
+  "pi/v1/stop_all\022v\n\014StartSession\022\".viam.ro"
+  "bot.v1.StartSessionRequest\032#.viam.robot."
+  "v1.StartSessionResponse\"\035\202\323\344\223\002\027\"\025/viam/a"
+  "pi/v1/sessions\022\235\001\n\024SendSessionHeartbeat\022"
+  "*.viam.robot.v1.SendSessionHeartbeatRequ"
+  "est\032+.viam.robot.v1.SendSessionHeartbeat"
+  "Response\",\202\323\344\223\002&\"$/viam/api/v1/sessions/"
+  "{id}/heartbeat\022V\n\003Log\022\031.viam.robot.v1.Lo"
+  "gRequest\032\032.viam.robot.v1.LogResponse\"\030\202\323"
+  "\344\223\002\022\"\020/viam/api/v1/log\022\210\001\n\020GetCloudMetad"
+  "ata\022&.viam.robot.v1.GetCloudMetadataRequ"
+  "est\032\'.viam.robot.v1.GetCloudMetadataResp"
+  "onse\"#\202\323\344\223\002\035\022\033/viam/api/v1/cloud_metadat"
+  "a\022\177\n\rRestartModule\022#.viam.robot.v1.Resta"
+  "rtModuleRequest\032$.viam.robot.v1.RestartM"
+  "oduleResponse\"#\202\323\344\223\002\035\"\033/viam/api/v1/rest"
+  "art_module\022j\n\010Shutdown\022\036.viam.robot.v1.S"
+  "hutdownRequest\032\037.viam.robot.v1.ShutdownR"
+  "esponse\"\035\202\323\344\223\002\027\"\025/viam/api/v1/shutdown\022\210"
+  "\001\n\020GetMachineStatus\022&.viam.robot.v1.GetM"
+  "achineStatusRequest\032\'.viam.robot.v1.GetM"
+  "achineStatusResponse\"#\202\323\344\223\002\035\022\033/viam/api/"
+  "v1/machine_status\022o\n\nGetVersion\022 .viam.r"
+  "obot.v1.GetVersionRequest\032!.viam.robot.v"
+  "1.GetVersionResponse\"\034\202\323\344\223\002\026\022\024/viam/api/"
+  "v1/version\022I\n\006Tunnel\022\034.viam.robot.v1.Tun"
+  "nelRequest\032\035.viam.robot.v1.TunnelRespons"
+  "e(\0010\001\022w\n\013ListTunnels\022!.viam.robot.v1.Lis"
+  "tTunnelsRequest\032\".viam.robot.v1.ListTunn"
+  "elsResponse\"!\202\323\344\223\002\033\022\031/viam/api/v1/list_t"
+  "unnels\022\220\001\n\021FrameSystemConfig\022\'.viam.robo"
+  "t.v1.FrameSystemConfigRequest\032(.viam.rob"
+  "ot.v1.FrameSystemConfigResponse\"(\202\323\344\223\002\"\022"
+  " /viam/api/v1/frame_system/config\022p\n\007Get"
+  "Pose\022\035.viam.robot.v1.GetPoseRequest\032\036.vi"
+  "am.robot.v1.GetPoseResponse\"&\202\323\344\223\002 \022\036/vi"
+  "am/api/v1/frame_system/pose\022\214\001\n\rTransfor"
+  "mPose\022#.viam.robot.v1.TransformPoseReque"
+  "st\032$.viam.robot.v1.TransformPoseResponse"
+  "\"0\202\323\344\223\002*\022(/viam/api/v1/frame_system/tran"
+  "sform_pose\022\210\001\n\014TransformPCD\022\".viam.robot"
+  ".v1.TransformPCDRequest\032#.viam.robot.v1."
+  "TransformPCDResponse\"/\202\323\344\223\002)\022\'/viam/api/"
+  "v1/frame_system/transform_pcd\022n\n\nSendTra"
+  "ces\022 .viam.robot.v1.SendTracesRequest\032!."
+  "viam.robot.v1.SendTracesResponse\"\033\202\323\344\223\002\025"
+  "\"\023/viam/api/v1/traces\022\225\001\n\022UploadDataFrom"
+  "Path\022(.viam.robot.v1.UploadDataFromPathR"
+  "equest\032).viam.robot.v1.UploadDataFromPat"
+  "hResponse\"*\202\323\344\223\002$\"\"/viam/api/v1/upload_d"
+  "ata_from_pathB-\n\021com.viam.robot.v1Z\030go.v"
+  "iam.com/api/robot/v1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_robot_2fv1_2frobot_2eproto_deps[8] = {
   &::descriptor_table_app_2fdatasync_2fv1_2fdata_5fsync_2eproto,
@@ -1876,7 +1879,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_robot_2fv1_2frobot_
 };
 static ::_pbi::once_flag descriptor_table_robot_2fv1_2frobot_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_robot_2fv1_2frobot_2eproto = {
-    false, false, 11537, descriptor_table_protodef_robot_2fv1_2frobot_2eproto,
+    false, false, 11588, descriptor_table_protodef_robot_2fv1_2frobot_2eproto,
     "robot/v1/robot.proto",
     &descriptor_table_robot_2fv1_2frobot_2eproto_once, descriptor_table_robot_2fv1_2frobot_2eproto_deps, 8, 67,
     schemas, file_default_instances, TableStruct_robot_2fv1_2frobot_2eproto::offsets,
@@ -13422,8 +13425,8 @@ PackageStatus::PackageStatus(const PackageStatus& from)
     last_updated_ = nullptr;
   }
   ::memcpy(&type_, &from.type_,
-    static_cast<size_t>(reinterpret_cast<char*>(&total_bytes_) -
-    reinterpret_cast<char*>(&type_)) + sizeof(total_bytes_));
+    static_cast<size_t>(reinterpret_cast<char*>(&consecutive_failures_) -
+    reinterpret_cast<char*>(&type_)) + sizeof(consecutive_failures_));
   // @@protoc_insertion_point(copy_constructor:viam.robot.v1.PackageStatus)
 }
 
@@ -13442,8 +13445,8 @@ version_.InitDefault();
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
     reinterpret_cast<char*>(&last_updated_) - reinterpret_cast<char*>(this)),
-    0, static_cast<size_t>(reinterpret_cast<char*>(&total_bytes_) -
-    reinterpret_cast<char*>(&last_updated_)) + sizeof(total_bytes_));
+    0, static_cast<size_t>(reinterpret_cast<char*>(&consecutive_failures_) -
+    reinterpret_cast<char*>(&last_updated_)) + sizeof(consecutive_failures_));
 }
 
 PackageStatus::~PackageStatus() {
@@ -13481,8 +13484,8 @@ void PackageStatus::Clear() {
   }
   last_updated_ = nullptr;
   ::memset(&type_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&total_bytes_) -
-      reinterpret_cast<char*>(&type_)) + sizeof(total_bytes_));
+      reinterpret_cast<char*>(&consecutive_failures_) -
+      reinterpret_cast<char*>(&type_)) + sizeof(consecutive_failures_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -13560,6 +13563,14 @@ const char* PackageStatus::_InternalParse(const char* ptr, ::_pbi::ParseContext*
       case 8:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
           total_bytes_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 72)) {
+          consecutive_failures_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -13656,6 +13667,12 @@ uint8_t* PackageStatus::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteUInt64ToArray(8, this->_internal_total_bytes(), target);
   }
 
+  // uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];
+  if (this->_internal_consecutive_failures() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(9, this->_internal_consecutive_failures(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -13722,6 +13739,11 @@ size_t PackageStatus::ByteSizeLong() const {
     total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_total_bytes());
   }
 
+  // uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];
+  if (this->_internal_consecutive_failures() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_consecutive_failures());
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
 }
 
@@ -13768,6 +13790,9 @@ void PackageStatus::MergeFrom(const PackageStatus& from) {
   if (from._internal_total_bytes() != 0) {
     _internal_set_total_bytes(from._internal_total_bytes());
   }
+  if (from._internal_consecutive_failures() != 0) {
+    _internal_set_consecutive_failures(from._internal_consecutive_failures());
+  }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -13800,8 +13825,8 @@ void PackageStatus::InternalSwap(PackageStatus* other) {
       &other->version_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(PackageStatus, total_bytes_)
-      + sizeof(PackageStatus::total_bytes_)
+      PROTOBUF_FIELD_OFFSET(PackageStatus, consecutive_failures_)
+      + sizeof(PackageStatus::consecutive_failures_)
       - PROTOBUF_FIELD_OFFSET(PackageStatus, last_updated_)>(
           reinterpret_cast<char*>(&last_updated_),
           reinterpret_cast<char*>(&other->last_updated_));
