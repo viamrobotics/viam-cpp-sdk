@@ -144,6 +144,7 @@ class RobotClient {
         std::string version;
         std::uint64_t bytes_downloaded;
         std::uint64_t total_bytes;
+        std::uint32_t consecutive_failures;
         friend bool operator==(const package_status&, const package_status&) = default;
     };
 
